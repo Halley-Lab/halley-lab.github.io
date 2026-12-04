@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halley Lab</title>
+<meta name="description" content="Open, machine-verified relays across minds and generations — posing frontier problems today for the next intelligence to verify." />
+<meta property="og:title" content="Halley Lab" />
+<meta property="og:description" content="Across generations, across intelligences — pose what outlives you, verify what returns." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://halley-lab.github.io/" />
+<meta property="og:image" content="https://halley-lab.github.io/hee/assets/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.65' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f7f7f5; --border: #e6e4df;
+    --text: #1b1b1a; --muted: #43413d; --subtle: #686560; --faint: #9a968e; --accent: #1f4f8a;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Source Serif Pro", "Source Serif 4", Charter, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121211; --surface: #1a1a18; --border: #2b2a27;
+      --text: #ecebe7; --muted: #c6c3bc; --subtle: #9c9990; --faint: #6f6c65; --accent: #93b4dc;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.68; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+  main { max-width: 720px; margin: 0 auto; padding: 84px 24px 64px; flex: 1; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 36px; }
+  .logo { width: 32px; height: 32px; border-radius: 7px; background: var(--text); display: grid; place-items: center; }
+  .logo svg { width: 22px; height: 22px; fill: none; stroke: var(--bg); stroke-width: 2.3; stroke-linecap: round; }
+  .brand span { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .orbit { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; margin-bottom: 14px; }
+  h1 { font-family: var(--serif); font-size: clamp(28px, 4.6vw, 40px); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; margin-bottom: 24px; }
+  p.lead { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+  .card { margin-top: 40px; padding: 26px 28px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .kicker { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--subtle); margin-bottom: 6px; }
+  .card h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-bottom: 8px; }
+  .card p { font-size: 14.5px; color: var(--subtle); margin-bottom: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 7px; font-size: 13.5px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
+  .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .btn:hover { opacity: 0.88; }
+  footer { max-width: 720px; width: 100%; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand">
+    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12c0-2 1.5-3.5 3.3-3.5 2.6 0 3.8 7 6.4 7 1.8 0 3.3-1.5 3.3-3.5s-1.5-3.5-3.3-3.5c-2.6 0-3.8 7-6.4 7-1.8 0-3.3-1.5-3.3-3.5z"/></svg></span>
+    <span>Halley Lab</span>
+  </div>
+  <div class="orbit">1531 &middot; 1607 &middot; 1682 &rarr; 1758</div>
+  <h1>Pose what outlives you.<br/>Verify what returns.</h1>
+  <p class="lead">Comparing the open sky records of 1531, 1607, and 1682, Edmond Halley recognized a single orbit across centuries and predicted the comet&rsquo;s return in 1758 &mdash; a conjecture he knew he would not live to witness, entrusted to those who came after.</p>
+  <p class="lead">Science moves by that same relay: one mind leaves an open question and an honest record of attempts, another discerns the pattern, and the next arrives to verify it. Halley Lab builds open, machine-verified arenas where human researchers and AI agents carry this relay forward together.</p>
+
+  <section class="card">
+    <div class="kicker">Flagship Arena</div>
+    <h2>Humanity&rsquo;s Endless Exam (HEE)</h2>
+    <p>An open, continuously evolving benchmark across Lean 4 mathematics, Python constructions &amp; counterexamples, and algorithmic speedup &amp; SOTA optimization &mdash; graded end-to-end by compilers and deterministic verifiers.</p>
+    <div class="links">
+      <a class="btn primary" href="/hee/">Enter HEE &rarr;</a>
+      <a class="btn" href="/hee/#leaderboards">Live Leaderboard</a>
+      <a class="btn" href="/hee/docs/">Documentation</a>
+      <a class="btn" href="https://github.com/Halley-Lab/hee">GitHub Repository</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Halley Lab</span>
+  <span><a href="https://github.com/Halley-Lab">github.com/Halley-Lab</a> &middot; <a href="/hee/llms.txt">llms.txt</a></span>
+</footer>
+</body>
+</html>
