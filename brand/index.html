@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Brand Assets — Halley-Lab</title>
+<meta name="description" content="Official high-resolution logos, LaTeX vector PDFs, and SVG marks for Halley-Lab." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.65' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f7f7f5; --border: #e6e4df;
+    --text: #1b1b1a; --muted: #43413d; --subtle: #686560; --faint: #9a968e;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Source Serif Pro", "Source Serif 4", Charter, Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121211; --surface: #1a1a18; --border: #2b2a27;
+      --text: #ecebe7; --muted: #c6c3bc; --subtle: #9c9990; --faint: #6f6c65;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+  main { max-width: 740px; width: 100%; margin: 0 auto; padding: 64px 24px 64px; flex: 1; }
+  .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--subtle); text-decoration: none; margin-bottom: 28px; }
+  .back:hover { color: var(--text); }
+  h1 { font-family: var(--serif); font-size: clamp(28px, 4.4vw, 38px); font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
+  p.lead { font-size: 15.5px; color: var(--muted); margin-bottom: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; }
+  .preview { aspect-ratio: 1.35; border-radius: 8px; background: #ffffff; border: 1px solid #e6e4df; display: grid; place-items: center; padding: 20px; }
+  .preview.checker { background-image: linear-gradient(45deg, #f3f3f1 25%, transparent 25%), linear-gradient(-45deg, #f3f3f1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f3f3f1 75%), linear-gradient(-45deg, transparent 75%, #f3f3f1 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; background-color: #ffffff; }
+  .preview img { max-height: 128px; width: auto; display: block; }
+  .card h2 { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+  .card p { font-size: 13.5px; color: var(--subtle); }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  .btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 12px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
+  .btn:hover { opacity: 0.85; }
+  .note { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13.5px; color: var(--subtle); }
+  .note code { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  footer { max-width: 740px; width: 100%; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">&larr; Halley-Lab</a>
+  <h1>Brand Assets</h1>
+  <p class="lead">Official high-resolution (4096&times;4096) and vector logos for academic papers, slides, and collaborative releases. Written in prose as <strong>Halley-Lab</strong>.</p>
+
+  <div class="grid">
+    <section class="card">
+      <div class="preview"><img src="halley-lab-logo.svg" alt="Halley-Lab Logo (White Background)" /></div>
+      <div>
+        <h2>Standard Logo (White Background)</h2>
+        <p>Default emblem for avatars, slides, and white-page headers.</p>
+      </div>
+      <div class="links">
+        <a class="btn" href="halley-lab-logo.png" download>4K PNG</a>
+        <a class="btn" href="halley-lab-logo.pdf" download>Vector PDF</a>
+        <a class="btn" href="halley-lab-logo.svg" download>SVG</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="preview checker"><img src="halley-lab-logo-transparent.svg" alt="Halley-Lab Logo (Transparent)" /></div>
+      <div>
+        <h2>Paper Header Logo (Transparent)</h2>
+        <p>Transparent background for LaTeX affiliation banners and posters.</p>
+      </div>
+      <div class="links">
+        <a class="btn" href="halley-lab-logo-transparent.pdf" download>LaTeX PDF</a>
+        <a class="btn" href="halley-lab-logo-transparent.png" download>4K PNG</a>
+        <a class="btn" href="halley-lab-logo-transparent.svg" download>SVG</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="note">
+    <strong>Small-size symbol only (&le; 32px):</strong>
+    <a href="halley-lab-mark.png" download><code>halley-lab-mark.png</code></a> &middot;
+    <a href="halley-lab-mark.svg" download><code>halley-lab-mark.svg</code></a>
+    <br />
+    <strong>LaTeX paper header usage:</strong> <code>\includegraphics[height=1.15cm]{halley-lab-logo-transparent.pdf}</code>
+  </div>
+</main>
+<footer>
+  <span>Halley-Lab</span>
+  <span><a href="/">Home</a> &middot; <a href="https://github.com/Halley-Lab">github.com/Halley-Lab</a></span>
+</footer>
+</body>
+</html>
