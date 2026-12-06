@@ -10,7 +10,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/" />
 <meta property="og:image" content="https://halley-lab.github.io/brand/halley-lab-logo-dark.png" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.65' stroke-linecap='round'/%3E%3C/svg%3E" />
+<link rel="icon" type="image/svg+xml" href="/brand/halley-lab-mark-dark.svg" />
+<link rel="apple-touch-icon" href="/brand/halley-lab-logo-dark.png" />
 <style>
   :root {
     --bg: #ffffff; --surface: #f7f7f5; --border: #e6e4df;
@@ -28,10 +29,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.68; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
   main { max-width: 740px; margin: 0 auto; padding: 80px 24px 64px; flex: 1; }
-  .brand { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 36px; }
-  .logo { width: 32px; height: 32px; border-radius: 7px; background: var(--text); display: grid; place-items: center; }
-  .logo svg { width: 22px; height: 22px; fill: none; stroke: var(--bg); stroke-width: 2.3; stroke-linecap: round; }
-  .brand span { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .brand { display: inline-flex; align-items: center; margin-bottom: 30px; }
+  .brand-emblem { width: 80px; height: 80px; border-radius: 15px; display: block; border: 1px solid var(--border); box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.28); }
   .orbit { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; margin-bottom: 14px; }
   h1 { font-family: var(--serif); font-size: clamp(30px, 4.8vw, 42px); font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; margin-bottom: 20px; }
   p.lead { font-size: 16.5px; color: var(--muted); margin-bottom: 14px; }
@@ -55,8 +54,7 @@
 <body>
 <main>
   <div class="brand">
-    <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12c0-2 1.5-3.5 3.3-3.5 2.6 0 3.8 7 6.4 7 1.8 0 3.3-1.5 3.3-3.5s-1.5-3.5-3.3-3.5c-2.6 0-3.8 7-6.4 7-1.8 0-3.3-1.5-3.3-3.5z"/></svg></span>
-    <span>Halley-Lab</span>
+    <img class="brand-emblem" src="/brand/halley-lab-logo-dark.svg" alt="Halley-Lab" />
   </div>
   <div class="orbit">1531 &middot; 1607 &middot; 1682 &rarr; 1758 &middot; OPEN-SOURCE AI</div>
   <h1>Build the world. Predict the future.</h1>
