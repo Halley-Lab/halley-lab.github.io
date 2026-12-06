@@ -22,25 +22,26 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.65; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
-  main { max-width: 740px; width: 100%; margin: 0 auto; padding: 64px 24px 64px; flex: 1; }
+  main { max-width: 820px; width: 100%; margin: 0 auto; padding: 64px 24px 64px; flex: 1; }
   .back { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--subtle); text-decoration: none; margin-bottom: 28px; }
   .back:hover { color: var(--text); }
   h1 { font-family: var(--serif); font-size: clamp(28px, 4.4vw, 38px); font-weight: 600; letter-spacing: -0.015em; margin-bottom: 10px; }
   p.lead { font-size: 15.5px; color: var(--muted); margin-bottom: 32px; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-  .card { padding: 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 14px; }
-  .preview { aspect-ratio: 1.35; border-radius: 8px; background: #ffffff; border: 1px solid #e6e4df; display: grid; place-items: center; padding: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  .card { padding: 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+  .preview { aspect-ratio: 1.15; border-radius: 8px; background: #ffffff; border: 1px solid #e6e4df; display: grid; place-items: center; padding: 18px; }
+  .preview.dark { background: #121211; border-color: #2b2a27; }
   .preview.checker { background-image: linear-gradient(45deg, #f3f3f1 25%, transparent 25%), linear-gradient(-45deg, #f3f3f1 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f3f3f1 75%), linear-gradient(-45deg, transparent 75%, #f3f3f1 75%); background-size: 16px 16px; background-position: 0 0, 0 8px, 8px -8px, -8px 0; background-color: #ffffff; }
-  .preview img { max-height: 128px; width: auto; display: block; }
-  .card h2 { font-family: var(--serif); font-size: 18px; font-weight: 600; }
-  .card p { font-size: 13.5px; color: var(--subtle); }
-  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-  .btn { display: inline-flex; align-items: center; padding: 6px 12px; border-radius: 6px; font-family: var(--mono); font-size: 12px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
+  .preview img { max-height: 124px; width: auto; display: block; }
+  .card h2 { font-family: var(--serif); font-size: 17px; font-weight: 600; }
+  .card p { font-size: 13px; color: var(--subtle); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+  .btn { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 6px; font-family: var(--mono); font-size: 11.5px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
   .btn:hover { opacity: 0.85; }
-  .note { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13.5px; color: var(--subtle); }
+  .note { margin-top: 22px; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 13.5px; color: var(--subtle); }
   .note code { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
-  footer { max-width: 740px; width: 100%; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
+  footer { max-width: 820px; width: 100%; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
   footer a { color: inherit; text-decoration: none; }
   footer a:hover { color: var(--text); }
 </style>
@@ -49,18 +50,31 @@
 <main>
   <a class="back" href="/">&larr; Halley-Lab</a>
   <h1>Brand Assets</h1>
-  <p class="lead">Official high-resolution (4096&times;4096) and vector logos for academic papers, slides, and collaborative releases. Written in prose as <strong>Halley-Lab</strong>.</p>
+  <p class="lead">Official 4K (4096&times;4096) and vector marks for avatars, slides, and academic paper headers. Written in prose as <strong>Halley-Lab</strong>.</p>
 
   <div class="grid">
     <section class="card">
-      <div class="preview"><img src="halley-lab-logo.svg" alt="Halley-Lab Logo (White Background)" /></div>
+      <div class="preview dark"><img src="halley-lab-logo-dark.svg" alt="Halley-Lab Logo (Obsidian Dark)" /></div>
       <div>
-        <h2>Standard Logo (White Background)</h2>
-        <p>Default emblem for avatars, slides, and white-page headers.</p>
+        <h2>Obsidian Dark</h2>
+        <p>Primary avatar, social cards, and dark-background presentations.</p>
+      </div>
+      <div class="links">
+        <a class="btn" href="halley-lab-logo-dark.png" download>4K PNG</a>
+        <a class="btn" href="halley-lab-logo-dark.pdf" download>PDF</a>
+        <a class="btn" href="halley-lab-logo-dark.svg" download>SVG</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="preview"><img src="halley-lab-logo.svg" alt="Halley-Lab Logo (White)" /></div>
+      <div>
+        <h2>Standard White</h2>
+        <p>Light-theme badges, documents, and white-page slides.</p>
       </div>
       <div class="links">
         <a class="btn" href="halley-lab-logo.png" download>4K PNG</a>
-        <a class="btn" href="halley-lab-logo.pdf" download>Vector PDF</a>
+        <a class="btn" href="halley-lab-logo.pdf" download>PDF</a>
         <a class="btn" href="halley-lab-logo.svg" download>SVG</a>
       </div>
     </section>
@@ -68,8 +82,8 @@
     <section class="card">
       <div class="preview checker"><img src="halley-lab-logo-transparent.svg" alt="Halley-Lab Logo (Transparent)" /></div>
       <div>
-        <h2>Paper Header Logo (Transparent)</h2>
-        <p>Transparent background for LaTeX affiliation banners and posters.</p>
+        <h2>Paper Header (Transparent)</h2>
+        <p>Transparent background for LaTeX affiliation banners alongside institutional seals.</p>
       </div>
       <div class="links">
         <a class="btn" href="halley-lab-logo-transparent.pdf" download>LaTeX PDF</a>
@@ -81,8 +95,8 @@
 
   <div class="note">
     <strong>Small-size symbol only (&le; 32px):</strong>
-    <a href="halley-lab-mark.png" download><code>halley-lab-mark.png</code></a> &middot;
-    <a href="halley-lab-mark.svg" download><code>halley-lab-mark.svg</code></a>
+    Dark <a href="halley-lab-mark-dark.png" download><code>PNG</code></a> / <a href="halley-lab-mark-dark.svg" download><code>SVG</code></a> &middot;
+    White <a href="halley-lab-mark.png" download><code>PNG</code></a> / <a href="halley-lab-mark.svg" download><code>SVG</code></a>
     <br />
     <strong>LaTeX paper header usage:</strong> <code>\includegraphics[height=1.15cm]{halley-lab-logo-transparent.pdf}</code>
   </div>

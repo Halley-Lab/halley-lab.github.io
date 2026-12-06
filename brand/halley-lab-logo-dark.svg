@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="4096" height="4096">
+  <rect width="256" height="256" fill="#121211"/>
+  <defs>
+    <clipPath id="hldk-cc"><circle cx="128.0" cy="102.0" r="27.4"/></clipPath>
+    <mask id="hldk-m" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect width="256" height="256" fill="white"/>
+      <g clip-path="url(#hldk-cc)">
+        <path d="M 80.40 49.36 C 119.60 49.36, 136.40 154.64, 175.60 154.64" fill="none" stroke="black" stroke-width="29.9" stroke-linecap="butt"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#hldk-m)">
+    <path d="M 31.12 102.00 C 31.12 71.76, 53.52 49.36, 80.40 49.36 C 119.60 49.36, 136.40 154.64, 175.60 154.64 C 202.48 154.64, 224.88 132.24, 224.88 102.00 C 224.88 71.76, 202.48 49.36, 175.60 49.36 C 136.40 49.36, 119.60 154.64, 80.40 154.64 C 53.52 154.64, 31.12 132.24, 31.12 102.00 Z" fill="none" stroke="#FFFFFF" stroke-width="25.5" stroke-linecap="round"/>
+  </g>
+  <path d="M 80.40 49.36 C 119.60 49.36, 136.40 154.64, 175.60 154.64" fill="none" stroke="#FFFFFF" stroke-width="25.5" stroke-linecap="round"/>
+  <line x1="42" y1="180" x2="214" y2="180" stroke="#FFFFFF" stroke-width="2.1" stroke-opacity="0.28"/>
+  <text x="128" y="217" text-anchor="middle"
+        font-family="'Iowan Old Style', 'Palatino', 'Book Antiqua', 'Georgia', serif"
+        font-size="34.5" font-weight="700" letter-spacing="-0.2" fill="#FFFFFF">Halley-Lab</text>
+</svg>
