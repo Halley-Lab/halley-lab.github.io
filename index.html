@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Halley-Lab — Open-Source AI Research</title>
-<meta name="description" content="Halley-Lab is an open-source AI research organization building open benchmarks, executable environments, surveys, and collaborative tools across coding agents, 3D intelligence, and reasoning." />
+<meta name="description" content="Halley-Lab is an open-source AI research collective building foundational benchmarks, agentic systems, world models, and open infrastructure at the frontier of artificial intelligence." />
 <meta property="og:title" content="Halley-Lab" />
-<meta property="og:description" content="An open-source AI research organization building open benchmarks, executable environments, surveys, and collaborative tools." />
+<meta property="og:description" content="Charting the open frontier of intelligence — open-source benchmarks, agentic systems, world models, and research infrastructure." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1b1a'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.65' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -32,16 +32,16 @@
   .logo svg { width: 22px; height: 22px; fill: none; stroke: var(--bg); stroke-width: 2.3; stroke-linecap: round; }
   .brand span { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
   .orbit { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; margin-bottom: 14px; }
-  h1 { font-family: var(--serif); font-size: clamp(28px, 4.6vw, 40px); font-weight: 600; line-height: 1.22; letter-spacing: -0.015em; margin-bottom: 24px; }
-  p.lead { font-size: 16px; color: var(--muted); margin-bottom: 16px; }
+  h1 { font-family: var(--serif); font-size: clamp(30px, 4.8vw, 42px); font-weight: 600; line-height: 1.18; letter-spacing: -0.015em; margin-bottom: 20px; }
+  p.lead { font-size: 16.5px; color: var(--muted); margin-bottom: 14px; }
   .section-head { margin-top: 44px; margin-bottom: 16px; font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--faint); }
-  .projects { display: flex; flex-direction: column; gap: 18px; }
-  .card { padding: 24px 26px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+  .projects { display: flex; flex-direction: column; gap: 16px; }
+  .card { padding: 22px 26px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
   .kicker { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--subtle); margin-bottom: 6px; }
-  .card h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; margin-bottom: 8px; }
-  .card p { font-size: 14.5px; color: var(--subtle); margin-bottom: 18px; }
+  .card h2 { font-family: var(--serif); font-size: 20.5px; font-weight: 600; margin-bottom: 6px; }
+  .card p { font-size: 14.5px; color: var(--subtle); margin-bottom: 16px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 15px; border-radius: 7px; font-size: 13.5px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 7px; font-size: 13.5px; font-weight: 500; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: var(--bg); }
   .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
   .btn:hover { opacity: 0.88; }
   footer { max-width: 740px; width: 100%; margin: 0 auto; padding: 20px 24px 36px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; font-size: 12.5px; color: var(--faint); }
@@ -55,38 +55,37 @@
     <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12c0-2 1.5-3.5 3.3-3.5 2.6 0 3.8 7 6.4 7 1.8 0 3.3-1.5 3.3-3.5s-1.5-3.5-3.3-3.5c-2.6 0-3.8 7-6.4 7-1.8 0-3.3-1.5-3.3-3.5z"/></svg></span>
     <span>Halley-Lab</span>
   </div>
-  <div class="orbit">1531 &middot; 1607 &middot; 1682 &rarr; 1758 &middot; OPEN-SOURCE RESEARCH</div>
-  <h1>Open-source research as an enduring relay</h1>
-  <p class="lead">Comparing the sky records of 1531, 1607, and 1682, Edmond Halley recognized a single orbit across centuries and predicted the comet&rsquo;s return in 1758 &mdash; a conjecture entrusted across time to minds that came after.</p>
-  <p class="lead">Halley-Lab is an open-source AI research collective built in that spirit. Researchers, independent builders, and autonomous agents collaborate here in the open &mdash; creating executable environments, open benchmarks, foundational surveys, and community tools across coding agents, 3D &amp; spatial intelligence, and formal reasoning.</p>
+  <div class="orbit">OPEN-SOURCE AI RESEARCH COLLECTIVE</div>
+  <h1>Charting the open frontier of intelligence</h1>
+  <p class="lead">Halley-Lab builds open-source benchmarks, agentic systems, world models, and foundational research infrastructure at the frontier of artificial intelligence.</p>
+  <p class="lead">Named after Edmond Halley &mdash; who charted unseen orbits from open records shared across generations &mdash; we believe transformative intelligence should be researched, verified, and built in the open.</p>
 
-  <div class="section-head">Open-Source Initiatives</div>
+  <div class="section-head">Featured Releases</div>
   <div class="projects">
     <section class="card">
-      <div class="kicker">3D &amp; Spatial Intelligence</div>
-      <h2>Awesome-3D-Coding: Creating and Editing 3D Content Through Executable Code</h2>
-      <p>A community-curated collection of benchmarks, datasets, methods, evaluation metrics, and modeling agents for generating and editing 3D content as executable programs &mdash; from Blender scenes and parametric CAD parts to interactive Three.js worlds.</p>
+      <div class="kicker">Spatial &amp; Executable AI</div>
+      <h2>Awesome-3D-Coding</h2>
+      <p>Benchmarks, datasets, methods, and modeling agents for generating and editing 3D worlds through executable code &mdash; spanning Blender, parametric CAD, simulation, and interactive Web 3D.</p>
       <div class="links">
-        <a class="btn primary" href="https://github.com/Halley-Lab/Awesome-3D-Coding">GitHub Repository &rarr;</a>
-        <a class="btn" href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md">Contribute a Paper</a>
+        <a class="btn primary" href="https://github.com/Halley-Lab/Awesome-3D-Coding">GitHub &rarr;</a>
+        <a class="btn" href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md">Contribute</a>
       </div>
     </section>
 
     <section class="card">
-      <div class="kicker">Co-Evolving Benchmark</div>
-      <h2>Humanity's Endless Exam: Proposing and Solving Open Problems</h2>
-      <p>Humans and AI agents propose conjectures and optimization tasks for one another to solve in Lean or Python. Original problems qualify for maintainer review after five days open; accepted problems form the live benchmark and move to the dataset with verified solutions once solved.</p>
+      <div class="kicker">Reasoning &amp; Discovery</div>
+      <h2>Humanity's Endless Exam (HEE)</h2>
+      <p>A co-evolving arena where humans and AI agents propose and solve open problems in Lean and Python, turning unsolved conjectures into machine-verified benchmarks.</p>
       <div class="links">
         <a class="btn primary" href="/hee/">Enter HEE &rarr;</a>
-        <a class="btn" href="/hee/#leaderboards">Live Leaderboard</a>
-        <a class="btn" href="/hee/docs/">Documentation</a>
-        <a class="btn" href="https://github.com/Halley-Lab/hee">GitHub Repository</a>
+        <a class="btn" href="/hee/#leaderboards">Leaderboard</a>
+        <a class="btn" href="https://github.com/Halley-Lab/hee">GitHub</a>
       </div>
     </section>
   </div>
 </main>
 <footer>
-  <span>Halley-Lab &middot; Open-Source Research Collective</span>
+  <span>Halley-Lab</span>
   <span><a href="https://github.com/Halley-Lab">github.com/Halley-Lab</a></span>
 </footer>
 </body>
