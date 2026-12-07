@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="4096" height="4096">
-  <rect width="256" height="256" fill="#FFFFFF"/>
+  <rect width="256" height="256" rx="48" fill="#FFFFFF"/>
   <defs>
-    <clipPath id="hlmw-cc"><circle cx="128.0" cy="128.0" r="28.2"/></clipPath>
+    <clipPath id="hlmw-cc"><circle cx="128.0" cy="128.0" r="28.5"/></clipPath>
     <mask id="hlmw-m" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
       <rect width="256" height="256" fill="white"/>
       <g clip-path="url(#hlmw-cc)">
-        <path d="M 79.12 73.95 C 119.38 73.95, 136.62 182.05, 176.88 182.05" fill="none" stroke="black" stroke-width="31.4" stroke-linecap="butt"/>
+        <path d="M 88.90 84.76 C 121.10 84.76, 134.90 171.24, 167.10 171.24" fill="none" stroke="black" stroke-width="25.4" stroke-linecap="butt"/>
       </g>
     </mask>
   </defs>
   <g mask="url(#hlmw-m)">
-    <path d="M 28.52 128.00 C 28.52 96.95, 51.52 73.95, 79.12 73.95 C 119.38 73.95, 136.62 182.05, 176.88 182.05 C 204.47 182.05, 227.47 159.05, 227.47 128.00 C 227.47 96.95, 204.47 73.95, 176.88 73.95 C 136.62 73.95, 119.38 182.05, 79.12 182.05 C 51.52 182.05, 28.52 159.05, 28.52 128.00 Z" fill="none" stroke="#162947" stroke-width="27.0" stroke-linecap="round"/>
+    <path d="M 48.42 128.00 C 48.42 103.16, 66.82 84.76, 88.90 84.76 C 121.10 84.76, 134.90 171.24, 167.10 171.24 C 189.18 171.24, 207.58 152.84, 207.58 128.00 C 207.58 103.16, 189.18 84.76, 167.10 84.76 C 134.90 84.76, 121.10 171.24, 88.90 171.24 C 66.82 171.24, 48.42 152.84, 48.42 128.00 Z" fill="none" stroke="#162947" stroke-width="21.0" stroke-linecap="round"/>
   </g>
-  <path d="M 79.12 73.95 C 119.38 73.95, 136.62 182.05, 176.88 182.05" fill="none" stroke="#162947" stroke-width="27.0" stroke-linecap="round"/>
+  <path d="M 88.90 84.76 C 121.10 84.76, 134.90 171.24, 167.10 171.24" fill="none" stroke="#162947" stroke-width="21.0" stroke-linecap="round"/>
 </svg>
