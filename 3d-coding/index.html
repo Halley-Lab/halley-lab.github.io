@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
+<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 datasets, and 630+ works." />
+<meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
+<meta property="og:description" content="Comprehensive monograph & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 datasets, and 630+ works." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
+<meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
+<meta name="twitter:description" content="Comprehensive monograph & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 630+ works." />
+<meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #faf9fc;
+    --surface-2: #f3f0f8;
+    --card: #ffffff;
+    --border: #e6e2ee;
+    --border-strong: #d4cce2;
+    --text: #18161f;
+    --muted: #464152;
+    --subtle: #6c667a;
+    --faint: #958fa3;
+    --brand: #732d8d;
+    --brand-deep: #561d6d;
+    --brand-blue: #3468b2;
+    --brand-soft: #f5eef9;
+    --brand-line: #dec8ea;
+    --teal: #1d695b;
+    --teal-soft: #eaf5f2;
+    --ochre: #8c5a18;
+    --ochre-soft: #faf2e4;
+    --indigo: #2c4c8e;
+    --indigo-soft: #edf1fa;
+    --rust: #99392b;
+    --rust-soft: #fbeee9;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --serif: "Iowan Old Style", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --shadow-sm: 0 1px 3px rgba(24, 22, 31, 0.04), 0 1px 2px rgba(24, 22, 31, 0.03);
+    --shadow-md: 0 8px 28px rgba(45, 24, 68, 0.07), 0 2px 6px rgba(24, 22, 31, 0.04);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font: inherit; color: inherit; }
+  code, pre, .mono { font-family: var(--mono); }
+
+  /* Top Sticky Navigation */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+  .nav-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--brand-deep);
+    display: grid;
+    place-items: center;
+    flex: none;
+  }
+  .nav-logo svg { width: 19px; height: 19px; fill: none; stroke: #fff; stroke-width: 2.3; stroke-linecap: round; }
+  .nav-sep { color: var(--border-strong); font-weight: 400; }
+  .nav-proj { color: var(--brand-deep); font-family: var(--serif); font-size: 16px; font-weight: 700; }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 13.5px;
+    color: var(--subtle);
+  }
+  .nav-links a {
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+    white-space: nowrap;
+  }
+  .nav-links a:hover { color: var(--text); background: var(--surface-2); }
+  .nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .nav-pill:hover { border-color: var(--brand); color: var(--brand); }
+  .nav-pill.primary {
+    background: var(--brand-deep);
+    color: #fff;
+    border-color: var(--brand-deep);
+  }
+  .nav-pill.primary:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
+
+  @media (max-width: 980px) { .nav-links { display: none; } }
+  @media (max-width: 560px) { .nav-pill.hide-xs { display: none; } .nav-inner { padding: 10px 16px; } }
+
+  /* Hero Header */
+  .hero-wrap {
+    background: radial-gradient(1100px 420px at 50% -80px, #f4ebf9 0%, #faf9fc 55%, #ffffff 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 28px 24px 48px;
+  }
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .inst-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px 20px;
+    padding: 8px 14px 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 26px;
+  }
+  .inst-strip img {
+    height: 29px;
+    width: auto;
+    max-width: 105px;
+    object-fit: contain;
+    opacity: 0.9;
+    transition: opacity 0.15s, transform 0.15s;
+  }
+  .inst-strip img.inst-sm { height: 23px; }
+  .inst-strip img.inst-xs { height: 19px; }
+  .inst-strip img:hover { opacity: 1; transform: translateY(-1px); }
+
+  .kicker-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    border: 1px solid var(--brand-line);
+    color: var(--brand-deep);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1.paper-title {
+    font-family: var(--serif);
+    font-size: clamp(28px, 4.1vw, 46px);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    max-width: 980px;
+    margin: 0 auto 22px;
+    text-wrap: balance;
+  }
+  .grad-text {
+    background: linear-gradient(95deg, #6d2488 0%, #86369b 48%, #3468b2 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Authors & Affiliations */
+  .authors-block {
+    max-width: 960px;
+    margin: 0 auto 14px;
+    font-size: 15.5px;
+    line-height: 1.75;
+    color: var(--text);
+  }
+  .author {
+    display: inline-block;
+    margin: 0 7px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .author sup {
+    font-size: 11px;
+    color: var(--brand);
+    font-weight: 600;
+    margin-left: 1px;
+  }
+  .senior-row {
+    margin-top: 4px;
+    font-size: 15.5px;
+  }
+  .senior-row .author { font-weight: 600; }
+  .affil-block {
+    max-width: 940px;
+    margin: 10px auto 8px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--subtle);
+  }
+  .affil-item {
+    display: inline-block;
+    margin: 0 7px;
+    white-space: nowrap;
+  }
+  .affil-item sup { color: var(--brand); font-weight: 600; margin-right: 1px; }
+  .contrib-notes {
+    font-size: 12.5px;
+    color: var(--faint);
+    margin-bottom: 24px;
+  }
+  .contrib-notes a { color: var(--subtle); text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Hero CTA Buttons */
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--text);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.16s ease;
+  }
+  .cta-btn svg { width: 16px; height: 16px; flex: none; }
+  .cta-btn:hover {
+    border-color: var(--brand);
+    color: var(--brand-deep);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+  }
+  .cta-btn.primary {
+    background: linear-gradient(135deg, #5d2173 0%, #7a3195 100%);
+    color: #fff;
+    border-color: transparent;
+  }
+  .cta-btn.primary:hover {
+    background: linear-gradient(135deg, #4d1961 0%, #6b2885 100%);
+    color: #fff;
+  }
+  .cta-btn.repo {
+    background: #18161f;
+    color: #fff;
+    border-color: #18161f;
+  }
+  .cta-btn.repo:hover { background: #2c2838; color: #fff; border-color: #2c2838; }
+
+  /* Teaser Card & Metrics Strip */
+  .teaser-card {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 14px 14px 16px;
+    box-shadow: var(--shadow-md);
+    text-align: left;
+  }
+  .teaser-img-wrap {
+    position: relative;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: zoom-in;
+    background: #fff;
+  }
+  .teaser-img-wrap img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(24, 22, 31, 0.76);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .teaser-caption {
+    margin-top: 12px;
+    padding: 0 6px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.58;
+  }
+  .teaser-caption strong { color: var(--text); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .stat-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 14px 14px;
+    text-align: left;
+    box-shadow: var(--shadow-sm);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--brand-deep);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-label {
+    margin-top: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .stat-sub {
+    font-size: 11.5px;
+    color: var(--subtle);
+    margin-top: 2px;
+  }
+  @media (max-width: 860px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Page Sections */
+  .section {
+    padding: 56px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section.alt { background: var(--surface); }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+  .sec-header {
+    margin-bottom: 28px;
+  }
+  .sec-eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--brand);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-family: var(--serif);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.015em;
+  }
+  .sec-desc {
+    margin-top: 8px;
+    max-width: 780px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  /* Abstract & Formulation Two-Column */
+  .abstract-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  @media (max-width: 920px) { .abstract-grid { grid-template-columns: 1fr; } }
+  .abstract-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+  .abstract-box h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    margin-bottom: 12px;
+    color: var(--brand-deep);
+  }
+  .abstract-box p {
+    color: var(--muted);
+    font-size: 14.8px;
+    line-height: 1.72;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .wall-list {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 10px;
+  }
+  .wall-item {
+    display: flex;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.52;
+  }
+  .wall-tag {
+    flex: none;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--rust-soft);
+    color: var(--rust);
+    height: fit-content;
+    margin-top: 2px;
+  }
+
+  .formula-stack { display: grid; gap: 14px; }
+  .formula-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-left: 3.5px solid var(--brand);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .formula-card.teal { border-left-color: var(--teal); }
+  .formula-card.indigo { border-left-color: var(--indigo); }
+  .formula-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .formula-head span.sec-ref {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--brand);
+    background: var(--brand-soft);
+    padding: 1px 7px;
+    border-radius: 4px;
+  }
+  .formula-eq {
+    font-family: var(--mono);
+    font-size: 12.8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 11px;
+    margin: 7px 0;
+    color: var(--brand-deep);
+    overflow-x: auto;
+  }
+  .formula-card p { font-size: 13.2px; color: var(--subtle); line-height: 1.55; }
+
+  /* Interactive Visual Tour (Figure Gallery) */
+  .fig-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+  .fig-tab {
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .fig-tab:hover { border-color: var(--brand); color: var(--brand-deep); }
+  .fig-tab.active {
+    background: var(--brand-deep);
+    color: #fff;
+    border-color: var(--brand-deep);
+  }
+  .fig-stage {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .fig-stage-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .fig-meta-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fig-badge {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+  }
+  .fig-stage-top h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 700;
+  }
+  .fig-nav-btns { display: flex; gap: 6px; }
+  .fig-nav-btn {
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .fig-nav-btn:hover { border-color: var(--brand); color: var(--brand-deep); }
+  .fig-canvas {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+    cursor: zoom-in;
+    display: grid;
+    place-items: center;
+    min-height: 280px;
+  }
+  .fig-canvas img {
+    display: block;
+    width: 100%;
+    max-height: 690px;
+    object-fit: contain;
+  }
+  .fig-stage-caption {
+    margin-top: 12px;
+    font-size: 13.8px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* 8 Executable Representations Grid */
+  .band-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .rep-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .rep-grid { grid-template-columns: 1fr; } }
+  .rep-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .rep-card:hover { border-color: var(--brand-line); box-shadow: var(--shadow-md); }
+  .rep-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .rep-title-wrap { display: flex; align-items: center; gap: 9px; }
+  .rep-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    flex: none;
+  }
+  .rep-num.teal { background: var(--teal); }
+  .rep-num.ochre { background: var(--ochre); }
+  .rep-num.indigo { background: var(--indigo); }
+  .rep-card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+  .rep-sec { font-family: var(--mono); font-size: 11.5px; color: var(--subtle); }
+  .host-icons { display: flex; align-items: center; gap: 6px; flex: none; }
+  .host-icons img { height: 20px; width: auto; max-width: 28px; object-fit: contain; }
+  .rep-kv {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 5px 10px;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .rep-k { color: var(--subtle); font-weight: 600; }
+  .rep-v { color: var(--text); }
+  .rep-v.hazard { color: var(--rust); }
+
+  /* 10 Learning & Agent Paradigms */
+  .par-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 860px) { .par-grid { grid-template-columns: 1fr; } }
+  .par-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .par-group-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .par-group-head h3 { font-family: var(--serif); font-size: 17.5px; font-weight: 700; }
+  .par-list { display: grid; gap: 10px; }
+  .par-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .par-item-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .par-name { font-size: 13.8px; font-weight: 700; color: var(--text); }
+  .par-cost {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    white-space: nowrap;
+  }
+  .par-desc { font-size: 12.8px; color: var(--muted); line-height: 1.48; }
+  .par-sys { margin-top: 5px; font-size: 12px; color: var(--subtle); }
+  .par-sys strong { color: var(--text); font-weight: 600; }
+
+  /* Flagship Interactive Explorer */
+  .explorer-shell {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 14px;
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+  }
+  .exp-top-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 10px 14px 0;
+    gap: 6px;
+  }
+  .exp-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 9px 9px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--subtle);
+    border: 1px solid transparent;
+    border-bottom: none;
+    cursor: pointer;
+    background: transparent;
+  }
+  .exp-tab:hover { color: var(--text); }
+  .exp-tab.active {
+    background: var(--card);
+    color: var(--brand-deep);
+    border-color: var(--border);
+    margin-bottom: -1px;
+    padding-bottom: 11px;
+  }
+  .exp-count {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--brand-deep);
+  }
+  .exp-controls {
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    gap: 12px;
+    background: var(--card);
+  }
+  .exp-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .exp-search {
+    flex: 1 1 260px;
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13.8px;
+  }
+  .exp-search:focus, .exp-select:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+    background: #fff;
+  }
+  .exp-select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+  .exp-reset {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    cursor: pointer;
+  }
+  .exp-reset:hover { color: var(--text); border-color: var(--border-strong); }
+
+  .chip-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .chip-label {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--subtle);
+    margin-right: 4px;
+  }
+  .filter-chip {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .filter-chip:hover { border-color: var(--brand); color: var(--brand-deep); }
+  .filter-chip.active {
+    background: var(--brand-deep);
+    color: #fff;
+    border-color: var(--brand-deep);
+  }
+  .exp-status {
+    font-size: 12.5px;
+    color: var(--subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .table-scroll {
+    overflow-x: auto;
+    max-height: 660px;
+    overflow-y: auto;
+  }
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: left;
+  }
+  table.data-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border-strong);
+    white-space: nowrap;
+  }
+  table.data-table thead th.ch-col { text-align: center; padding: 10px 6px; }
+  table.data-table tbody tr { border-bottom: 1px solid var(--border); }
+  table.data-table tbody tr:hover { background: var(--surface); }
+  table.data-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+    line-height: 1.45;
+  }
+  table.data-table td.ch-cell { text-align: center; padding: 10px 5px; }
+
+  .ch-pill {
+    display: inline-grid;
+    place-items: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+  .ch-Y { background: var(--teal-soft); color: var(--teal); }
+  .ch-P { background: var(--ochre-soft); color: var(--ochre); }
+  .ch-N { color: #c3bdd0; font-weight: 500; }
+  .ch-NA { color: var(--faint); background: var(--surface-2); font-size: 10.5px; }
+
+  .row-title { font-weight: 700; color: var(--text); font-size: 13.5px; }
+  .row-sub { font-size: 11.8px; color: var(--subtle); margin-top: 2px; }
+  .tier-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .cur-tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    background: var(--brand-soft);
+    color: var(--brand-deep);
+    white-space: nowrap;
+  }
+  .host-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .host-mini img { height: 17px; width: auto; max-width: 24px; object-fit: contain; }
+  .link-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+  .l-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    color: var(--brand-deep);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .l-pill:hover { background: var(--brand-soft); border-color: var(--brand); }
+  .sec-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+  .sec-b {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .show-more-bar {
+    padding: 14px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .show-more-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong);
+    background: var(--card);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .show-more-btn:hover { border-color: var(--brand); color: var(--brand-deep); }
+
+  /* Section 6: Empirical Audit & Counterfactual Protocol */
+  .audit-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  @media (max-width: 900px) { .audit-grid { grid-template-columns: 1fr; } }
+  .audit-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .audit-card h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    margin-bottom: 14px;
+  }
+  .bar-list { display: grid; gap: 11px; }
+  .bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 56px; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-name { font-weight: 600; color: var(--text); }
+  .bar-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6e2988, #3b6db3); }
+  .bar-fill.warn { background: var(--rust); }
+  .bar-pct { font-family: var(--mono); font-size: 12px; font-weight: 700; text-align: right; color: var(--muted); }
+  .bar-pct.warn { color: var(--rust); }
+
+  .protocol-steps { display: grid; gap: 12px; margin-top: 8px; }
+  .p-step {
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .p-step strong { color: var(--brand-deep); font-size: 13.8px; display: block; margin-bottom: 3px; }
+  .p-step p { font-size: 13px; color: var(--muted); line-height: 1.52; }
+
+  /* Dual Release & BibTeX */
+  .dual-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+  @media (max-width: 780px) { .dual-cards { grid-template-columns: 1fr; } }
+  .dual-card {
+    background: var(--card);
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .dual-card h3 { font-family: var(--serif); font-size: 19px; }
+  .dual-card p { font-size: 13.8px; color: var(--muted); }
+
+  .bib-box {
+    position: relative;
+    background: #17151f;
+    color: #ebe7f3;
+    border-radius: 12px;
+    padding: 20px 22px;
+    overflow-x: auto;
+  }
+  .bib-box pre {
+    font-size: 12.6px;
+    line-height: 1.62;
+    white-space: pre;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    padding: 6px 13px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
+
+  /* Footer */
+  footer {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 28px 24px 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--subtle);
+  }
+  footer a { color: var(--brand-deep); font-weight: 500; }
+  footer a:hover { text-decoration: underline; }
+
+  /* Lightbox & BibTeX Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(16, 14, 22, 0.84);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-content {
+    position: relative;
+    max-width: 95vw;
+    max-height: 92vh;
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px;
+    overflow: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  }
+  .modal-content img {
+    display: block;
+    max-width: 100%;
+    max-height: 82vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+  }
+  .modal-caption {
+    margin-top: 10px;
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 960px;
+    text-align: center;
+  }
+  .modal-close {
+    position: fixed;
+    top: 18px;
+    right: 22px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #18161f;
+    font-size: 13px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+  }
+  .bib-modal-card {
+    width: min(720px, 94vw);
+    background: #17151f;
+    color: #ebe7f3;
+    border-radius: 12px;
+    padding: 22px;
+    position: relative;
+  }
+  .bib-modal-card h4 { font-size: 15px; margin-bottom: 12px; padding-right: 90px; color: #fff; }
+  .bib-modal-card pre {
+    font-size: 12.4px;
+    line-height: 1.58;
+    overflow-x: auto;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 14px;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Sticky Navigation -->
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <a href="https://halley-lab.github.io/" title="Halley-Lab Home" style="display:inline-flex;align-items:center;gap:8px;">
+        <span class="nav-logo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12c0-2 1.5-3.5 3.3-3.5 2.6 0 3.8 7 6.4 7 1.8 0 3.3-1.5 3.3-3.5s-1.5-3.5-3.3-3.5c-2.6 0-3.8 7-6.4 7-1.8 0-3.3-1.5-3.3-3.5z"/></svg>
+        </span>
+        <span>Halley-Lab</span>
+      </a>
+      <span class="nav-sep">/</span>
+      <a href="#top" class="nav-proj">3D Coding</a>
+    </div>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#abstract">Overview</a>
+      <a href="#figures">Visual Tour</a>
+      <a href="#representations">Representations</a>
+      <a href="#paradigms">Paradigms &amp; Agents</a>
+      <a href="#explorer">Interactive Explorer</a>
+      <a href="#audit">Audit &amp; Protocol</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-pill primary" href="#explorer">Explorer</a>
+      <a class="nav-pill hide-xs" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        Awesome-3D-Coding
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero-wrap" id="top">
+  <div class="hero">
+    <div class="inst-strip" aria-label="Participating Institutions">
+      <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
+      <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
+      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
+      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
+      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
+      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
+      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
+      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
+      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
+      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
+      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
+      <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
+      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
+      <img src="assets/inst/eitech.png" class="inst-xs" alt="EITECH" title="Eastern Institute of Technology (EITECH)" />
+      <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
+    </div>
+
+    <div class="kicker-badge">Monograph &amp; Empirical Benchmark Audit · Dec 2026</div>
+    <h1 class="paper-title">
+      <span class="grad-text">3D Coding</span>: Foundations, Representations, Methods, Benchmarks, and Applications
+    </h1>
+
+    <div class="authors-block">
+      <div>
+        <span class="author">Zhe Cao<sup>1</sup></span>
+        <span class="author">Dubing Chen<sup>2</sup></span>
+        <span class="author">Xiao Cui<sup>3</sup></span>
+        <span class="author">Liaoyuan Fan<sup>4</sup></span>
+        <span class="author">Shuangkang Fang<sup>5</sup></span>
+        <span class="author">Junwei He<sup>6,&dagger;</sup></span>
+        <span class="author">Jiakui Hu<sup>7</sup></span>
+        <span class="author">Jie Huang<sup>7,8</sup></span>
+        <span class="author">Heyuan Li<sup>9</sup></span>
+        <span class="author">Meng Luo<sup>10</sup></span>
+        <span class="author">Hongbo Ma<sup>11,12</sup></span>
+        <span class="author">Yapeng Mi<sup>3</sup></span>
+        <span class="author">Yuanhao Su<sup>13</sup></span>
+        <span class="author">Sibo Wang<sup>14</sup></span>
+        <span class="author">Song Wang<sup>15</sup></span>
+        <span class="author">Qinfeng Xiao<sup>16</sup></span>
+        <span class="author">Runyi Yang<sup>17</sup></span>
+        <span class="author">Xiangchen Yin<sup>3</sup></span>
+        <span class="author">Yanjun Zhao<sup>12</sup></span>
+      </div>
+      <div class="senior-row">
+        <span class="author">Houqiang Li<sup>3,&ddagger;</sup></span>
+        <span class="author">Ping Luo<sup>18,&ddagger;</sup></span>
+        <span class="author">Luc Van Gool<sup>17,&ddagger;</sup></span>
+      </div>
+    </div>
+
+    <div class="affil-block">
+      <span class="affil-item"><sup>1</sup>NJU</span>
+      <span class="affil-item"><sup>2</sup>UM</span>
+      <span class="affil-item"><sup>3</sup>USTC</span>
+      <span class="affil-item"><sup>4</sup>HKUST</span>
+      <span class="affil-item"><sup>5</sup>EITECH</span>
+      <span class="affil-item"><sup>6</sup>Halley-Lab</span>
+      <span class="affil-item"><sup>7</sup>PKU</span>
+      <span class="affil-item"><sup>8</sup>OpenEnvision</span>
+      <span class="affil-item"><sup>9</sup>CUHK-SZ</span>
+      <span class="affil-item"><sup>10</sup>NUS</span>
+      <span class="affil-item"><sup>11</sup>THU</span>
+      <span class="affil-item"><sup>12</sup>UIUC</span>
+      <span class="affil-item"><sup>13</sup>FZU</span>
+      <span class="affil-item"><sup>14</sup>ICT, CAS</span>
+      <span class="affil-item"><sup>15</sup>ZJU</span>
+      <span class="affil-item"><sup>16</sup>PolyU</span>
+      <span class="affil-item"><sup>17</sup>INSAIT</span>
+      <span class="affil-item"><sup>18</sup>HKU</span>
+    </div>
+    <div class="contrib-notes">
+      Alphabetical order (except <sup>&ddagger;</sup>) &nbsp;&middot;&nbsp;
+      <sup>&dagger;</sup>Corresponding author (<a href="mailto:halleylab.ai@gmail.com">halleylab.ai@gmail.com</a>) &nbsp;&middot;&nbsp;
+      <sup>&ddagger;</sup>Senior advisors
+    </div>
+
+    <div class="cta-row">
+      <a class="cta-btn primary" href="#abstract" title="arXiv v1 releasing Dec 2026">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Paper (arXiv Soon)
+      </a>
+      <a class="cta-btn repo" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub Repo (Awesome-3D-Coding)
+      </a>
+      <a class="cta-btn" href="#explorer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Interactive Explorer (72 Benchmarks · 634 Papers)
+      </a>
+      <a class="cta-btn" href="#figures">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Architecture Figures
+      </a>
+      <a class="cta-btn" href="#citation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <div class="teaser-card">
+      <div class="teaser-img-wrap" onclick="openLightbox('assets/figures/teaser.webp', 'Teaser Overview — Executable 3D representations, closed-loop code synthesis, and interactive 3D world modeling.')">
+        <img src="assets/figures/teaser.webp" alt="3D Coding Teaser Figure" width="2400" height="944" />
+        <span class="zoom-hint">Click to zoom</span>
+      </div>
+      <p class="teaser-caption">
+        <strong>From Static Surfaces to Executable 3D Worlds.</strong> Rather than collapsing spatial structure and appearance into uneditable triangle meshes, NeRFs, or Gaussian splats, <em>3D coding</em> delegates geometry, materials, articulation, and interaction rules to executable programs authored, verified, and refined inside deterministic CAD, DCC, physics, and game-engine runtimes.
+      </p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Representation Families</div>
+        <div class="stat-sub">Sketches &amp; CAD to World State (§2)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Learning &amp; Search Paradigms</div>
+        <div class="stat-sub">Pretraining, RLVR, Search &amp; Agents (§4–5)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">72</div>
+        <div class="stat-label">Audited Benchmarks</div>
+        <div class="stat-sub">Scored across 8 verification channels (§6–7)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">50</div>
+        <div class="stat-label">Training Corpora</div>
+        <div class="stat-sub">4 curation stages &amp; lineage units (§6)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">634</div>
+        <div class="stat-label">Surveyed Works</div>
+        <div class="stat-sub">Searchable 1968–2026 catalog</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 1: Abstract & Unified Formulation -->
+<section class="section" id="abstract">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">§1 · Motivation &amp; Unified Formulation</div>
+      <h2 class="sec-title">Why Executable Code Is Emerging as a Unified 3D Substrate</h2>
+    </div>
+    <div class="abstract-grid">
+      <div class="abstract-box">
+        <h3>Abstract</h3>
+        <p>
+          Modern 3D generative models produce realistic triangle meshes, neural radiance fields, and Gaussian splats, yet these surface and volumetric outputs lack explicit structure for editing, physical simulation, and engineering manufacturing. <em>3D coding</em> represents spatial and dynamic content as executable programs, covering constrained sketches, parametric CAD histories, procedural geometry, material graphs, articulated physics descriptions, scene and animation scripts, and world-state transition code. This paper presents a unified formulation and systematic analysis of the foundations, methods, benchmarks, and applications of 3D coding. We first examine executable representations alongside generation and reconstruction from text, images, 3D shapes, and video, interactive code editing, and library induction. On the modeling side, we connect code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search with multi-turn coding agents that interact with live engines through tool interfaces and persistent Code World Models. We further audit datasets and benchmarks from mechanical CAD to interactive worlds, quantify evaluation confounders across agentic and synthetic benchmarks, and formulate counterfactual protocols that test whether generated programs remain editable. Finally, we examine deployments in computer-aided engineering, architectural digital twins, robotics, Web 3D, and visual media, and identify open problems for future research.
+        </p>
+        <div class="wall-list">
+          <div class="wall-item">
+            <span class="wall-tag">CAD Tolerance</span>
+            <span>Stretching a static mesh flange along one axis shears circular bolt holes into ellipses instead of preserving coaxial bores and margin clearances.</span>
+          </div>
+          <div class="wall-item">
+            <span class="wall-tag">PBR Relighting</span>
+            <span>Baked UV textures conflate cast shadows with surface albedo, breaking material reuse and look-development edits under novel illumination.</span>
+          </div>
+          <div class="wall-item">
+            <span class="wall-tag">Articulation</span>
+            <span>Swinging a cabinet door on a fused surface mesh tears vertices apart when no parent-local hinge axis, joint limit, or clearance envelope exists.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="formula-stack">
+        <div class="formula-card">
+          <div class="formula-head">
+            <span>Executable Spatial Programs &amp; Host Semantics</span>
+            <span class="sec-ref">Eq. (1) · §1.2</span>
+          </div>
+          <div class="formula-eq">E(P(S, &theta;, t)) &rarr; (G, M, &Sigma;)</div>
+          <p>
+            A symbolic program couples discrete structural operators <code>S</code> (sketch constraints, Boolean trees, shader DAGs, kinematic chains, scene graphs) with continuous parameters <code>&theta; &isin; &Ropf;<sup>d</sup></code>. Deterministic host execution <code>E</code> compiles exact geometry <code>G</code>, procedural appearance <code>M</code>, and physical/interactive state <code>&Sigma;</code>.
+          </p>
+        </div>
+
+        <div class="formula-card teal">
+          <div class="formula-head">
+            <span>Closed-Loop Coding Agents &amp; MCP Harnesses</span>
+            <span class="sec-ref">Eq. (20) · §5.2</span>
+          </div>
+          <div class="formula-eq">o<sub>t</sub> = Obs<sub>t</sub>(E(P<sub>t</sub>), x), &nbsp; P<sub>t+1</sub> ~ &pi;<sub>agent</sub>(&middot; | x, P<sub>1:t</sub>, o<sub>1:t</sub>)</div>
+          <p>
+            Agent harnesses expose live CAD kernels, Blender, and physics engines over MCP/JSON-RPC, returning compiler tracebacks, B-rep/Betti probes, and multi-view VQA critiques for iterative program repair.
+          </p>
+        </div>
+
+        <div class="formula-card indigo">
+          <div class="formula-head">
+            <span>Persistent Code World Models (&ldquo;World Brain&rdquo;)</span>
+            <span class="sec-ref">Eq. (21) · §5.5</span>
+          </div>
+          <div class="formula-eq">&Sigma;<sub>t+1</sub> = f<sub>code</sub>(&Sigma;<sub>t</sub>, a<sub>t</sub>), &nbsp; I<sub>t+1</sub> = R<sub>render</sub>(&Pi;(&Sigma;<sub>t+1</sub>))</div>
+          <p>
+            Explicit code-mediated state transitions preserve permanent object identities, inventory logic, and contact physics over long horizons while projecting structural 3D proxies <code>&Pi;(&Sigma;<sub>t+1</sub>)</code> to deterministic or neural generative renderers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 2: Interactive Visual Tour -->
+<section class="section alt" id="figures">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Architecture &amp; Synthesis Diagrams</div>
+      <h2 class="sec-title">Interactive Visual Tour of the Monograph</h2>
+      <p class="sec-desc">Explore the 10 core architecture, taxonomy, paradigm, and empirical audit figures from the paper. Click any diagram to inspect at full 2400px resolution.</p>
+    </div>
+
+    <div class="fig-tabs" id="figTabs" role="tablist"></div>
+
+    <div class="fig-stage">
+      <div class="fig-stage-top">
+        <div class="fig-meta-title">
+          <span class="fig-badge" id="figSecBadge">§1</span>
+          <h3 id="figTitle">End-to-End Landscape of 3D Coding</h3>
+        </div>
+        <div class="fig-nav-btns">
+          <button class="fig-nav-btn" type="button" onclick="stepFigure(-1)">&larr; Prev</button>
+          <button class="fig-nav-btn" type="button" onclick="stepFigure(1)">Next &rarr;</button>
+        </div>
+      </div>
+      <div class="fig-canvas" id="figCanvas" onclick="zoomCurrentFigure()">
+        <img id="figImg" src="assets/figures/landscape.webp" alt="End-to-End Landscape of 3D Coding" />
+        <span class="zoom-hint">Click to zoom (2400px)</span>
+      </div>
+      <p class="fig-stage-caption" id="figCaption"></p>
+    </div>
+  </div>
+</section>
+
+<!-- Section 3: Eight Executable Representation Ecosystems -->
+<section class="section" id="representations">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">§2 · Table 2</div>
+      <h2 class="sec-title">Eight Executable Representation Ecosystems</h2>
+      <p class="sec-desc">Spanning 2D constrained sketches and B-rep CAD kernels to shader DAGs, articulated physics specs, interactive Web/game scenes, 4D cinematography, and persistent world-state code.</p>
+    </div>
+
+    <div class="band-filters" id="repFilters">
+      <button class="filter-chip active" type="button" onclick="filterReps('all', this)">All 8 Ecosystems</button>
+      <button class="filter-chip" type="button" onclick="filterReps('geom', this)">Geometric &amp; Solid Construction (§2.1–2.3)</button>
+      <button class="filter-chip" type="button" onclick="filterReps('phys', this)">Appearance, Articulation &amp; Physics (§2.4–2.5)</button>
+      <button class="filter-chip" type="button" onclick="filterReps('world', this)">Scenes, 4D Animation &amp; World State (§2.6–2.8)</button>
+    </div>
+
+    <div class="rep-grid" id="repGrid"></div>
+  </div>
+</section>
+
+<!-- Section 4: Learning, Search & Agentic Paradigms -->
+<section class="section alt" id="paradigms">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">§4 &amp; §5 · Table 4</div>
+      <h2 class="sec-title">Ten Learning, Optimization, and Agentic Paradigms</h2>
+      <p class="sec-desc">Organizing how foundation models acquire 3D programmatic priors, align with execution verifiers via RL, search hybrid discrete–continuous spaces at test time, and close runtime loops over MCP.</p>
+    </div>
+
+    <div class="par-grid">
+      <div class="par-group">
+        <div class="par-group-head">
+          <h3>I. Pretraining, SFT &amp; Distillation (§4.1–4.2)</h3>
+          <span class="fig-badge">Feed-Forward O(1)</span>
+        </div>
+        <div class="par-list">
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">1. Code Pretraining &amp; Multimodal Encoders</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-desc">Transfers general Python/JS/XML priors while aligning point-cloud, B-rep, drawing, and multi-view encoders to symbolic tokens.</div>
+            <div class="par-sys"><strong>Systems:</strong> CAD-Recode, MeshCoder, OmniSVG, Ortho2CAD, Point2CAD</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">2. Supervised Fine-Tuning (SFT)</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-desc">Token cross-entropy on curated prompt/render/mesh-to-code corpora; fast deployment but sensitive to many-to-one program equivalence.</div>
+            <div class="par-sys"><strong>Systems:</strong> DeepCAD, Text2CAD, BlenderLLM, StarVector, Shape2Program</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">O(1)–O(T)</span></div>
+            <div class="par-desc">Compresses verified multi-turn agent repair traces and procedural factory rollouts into compact student policies.</div>
+            <div class="par-sys"><strong>Systems:</strong> Zero-to-CAD, IterCAD, 3DCodeData, BlenderLore</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="par-group">
+        <div class="par-group-head">
+          <h3>II. Execution RL &amp; Post-Training (§4.3)</h3>
+          <span class="fig-badge">Verifiable Rewards</span>
+        </div>
+        <div class="par-list">
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">4. Autoregressive RLVR &amp; Preference (GRPO / DPO)</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-desc">Directly optimizes kernel compilation, 3D IoU/Chamfer, topology, and visual rewards without critic networks; guards against hardcoded reward hacking.</div>
+            <div class="par-sys"><strong>Systems:</strong> CSGNet, CAD-Coder, cadrille, PartPO, Reason-SVG, MesaTask</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">5. Diffusion &amp; Flow Trajectory RL</span><span class="par-cost">O(T<sub>den</sub>) steps</span></div>
+            <div class="par-desc">Casts continuous parameter, layout, and 3D latent denoising as an MDP optimized via Diff-DPO and Flow-GRPO.</div>
+            <div class="par-sys"><strong>Systems:</strong> DreamReward, DreamDPO, Nabla-R2D3, Flow-GRPO, Flow3D-Pro</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">6. Beyond-RL Model Merging &amp; Steering</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-desc">Training-free task-vector / null-space merging and activation steering to fuse spatial reasoning and curb API hallucinations.</div>
+            <div class="par-sys"><strong>Systems:</strong> S³, VLM-Merge, Code-Merge, Code-Steer, VLM-3DShape</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="par-group">
+        <div class="par-group-head">
+          <h3>III. Differentiable &amp; Symbolic Search (§4.4)</h3>
+          <span class="fig-badge">Test-Time Scaling</span>
+        </div>
+        <div class="par-list">
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">7. Differentiable &amp; Surrogate Fitting</span><span class="par-cost">O(K) grad steps</span></div>
+            <div class="par-desc">Refines continuous parameters <code>&theta;</code> through differentiable renderers, material evaluators, or smooth SDF/CSG surrogates <code>&tilde;E</code>.</div>
+            <div class="par-sys"><strong>Systems:</strong> DiffVG, MATch, LayoutVLM, UCSG-Net, SECAD-Net, SweepNet</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">8. Probabilistic &amp; Equivalence Search</span><span class="par-cost">O(K)–O(B<sup>D</sup>)</span></div>
+            <div class="par-desc">RJMCMC/SMC posterior sampling and e-graph equality saturation for loop synthesis and MDL CAD refactoring.</div>
+            <div class="par-sys"><strong>Systems:</strong> Metropolis-Proc, SMC-Proc, Szalinski, CarpentryCompiler</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">9. Hybrid &amp; Execution-Guided Search</span><span class="par-cost">O(K)–O(B<sup>D</sup>)</span></div>
+            <div class="par-desc">Couples discrete tree/genetic search, SAT stability checks, and MCTS pruning with live CAD/Blender/brick kernel verification.</div>
+            <div class="par-sys"><strong>Systems:</strong> PyTorchGeoNodes, PhyScene, CADFit, StepCAD, BrickGPT, CAD-Consensus</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="par-group">
+        <div class="par-group-head">
+          <h3>IV. Coding Agents &amp; World Models (§5)</h3>
+          <span class="fig-badge">Closed-Loop O(T)</span>
+        </div>
+        <div class="par-list">
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">O(T) turns</span></div>
+            <div class="par-desc">Spatial plan graphs (§5.1), live MCP tool inspection (§5.2), API RAG &amp; MDL macro libraries (§5.3), and multi-agent studios (§5.4) lift execution pass rates toward 98–100%.</div>
+            <div class="par-sys"><strong>Systems:</strong> MCP-Blender, CADCodeVerify, CADSmith, VIGA, BlenderAlchemy, SceneCraft, ShapeLib</div>
+          </div>
+          <div class="par-item">
+            <div class="par-item-top"><span class="par-name">10b. Persistent Code World Models (§5.5)</span><span class="par-cost">Stateful rollout</span></div>
+            <div class="par-desc">Maintains drift-free symbolic state across 4 families: pure transition/MPC, 3D proxy-to-video generative renderers, compiled physics simulators, and Real2Sim code recovery.</div>
+            <div class="par-sys"><strong>Systems:</strong> WorldCoder, CodeWM, CodeWM 2.0, Programmable World Model, Video2Game, PhysTalk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 5: Flagship Interactive Explorer -->
+<section class="section" id="explorer">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Interactive Database · Tables 7 &amp; 8 + Full Survey Bibliography</div>
+      <h2 class="sec-title">Benchmarks, Training Corpora &amp; Literature Explorer</h2>
+      <p class="sec-desc">Filter all 72 audited benchmarks by verification channel, inspect natural lineage units across 50 training datasets, or search 634 surveyed works (1968–2026) with one-click paper, code, and BibTeX access.</p>
+    </div>
+
+    <div class="explorer-shell">
+      <div class="exp-top-tabs" role="tablist">
+        <button class="exp-tab active" type="button" id="tabBtnBench" onclick="switchExpTab('benchmarks')">
+          Audited Benchmarks <span class="exp-count" id="cntBench">72</span>
+        </button>
+        <button class="exp-tab" type="button" id="tabBtnCorp" onclick="switchExpTab('corpora')">
+          Training Datasets &amp; Corpora <span class="exp-count" id="cntCorp">50</span>
+        </button>
+        <button class="exp-tab" type="button" id="tabBtnPapers" onclick="switchExpTab('papers')">
+          Surveyed Literature Directory <span class="exp-count" id="cntPapers">634</span>
+        </button>
+      </div>
+
+      <div class="exp-controls">
+        <div class="exp-search-row">
+          <input type="search" id="expSearch" class="exp-search" placeholder="Search benchmarks by name, host (e.g. Blender, CadQuery, Three.js), task, or bottleneck..." oninput="renderExplorer(true)" />
+          <select id="expSelect1" class="exp-select" onchange="renderExplorer(true)"></select>
+          <select id="expSelect2" class="exp-select" onchange="renderExplorer(true)" style="display:none;"></select>
+          <button type="button" class="exp-reset" onclick="resetExplorerFilters()">Reset Filters</button>
+        </div>
+        <div class="chip-bar" id="expChipBar"></div>
+        <div class="exp-status">
+          <span id="expStatusText">Loading interactive database...</span>
+          <span> Want to add a new benchmark, dataset, or paper? <a href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener" style="color:var(--brand-deep);font-weight:600;text-decoration:underline;">Open a PR on Awesome-3D-Coding &rarr;</a></span>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead id="expThead"></thead>
+          <tbody id="expTbody"></tbody>
+        </table>
+      </div>
+      <div class="show-more-bar" id="showMoreBar" style="display:none;">
+        <button type="button" class="show-more-btn" id="showMoreBtn" onclick="loadMoreRows()">Show more</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 6: Empirical Audit Highlights & Counterfactual Editability Protocol -->
+<section class="section alt" id="audit">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">§7 &amp; §9 · Verification Audit, Confounders &amp; Open Frontiers</div>
+      <h2 class="sec-title">What Today&rsquo;s 72 Benchmarks Measure &mdash; and What They Miss</h2>
+      <p class="sec-desc">Auditing released evaluation harnesses reveals high execution checking but critical blind spots in mesh/B-rep topology, budget reporting, and counterfactual editability of newly synthesized programs.</p>
+    </div>
+
+    <div class="audit-grid">
+      <div class="audit-card">
+        <h3>Verification Channel Coverage Across 72 Benchmarks</h3>
+        <div class="bar-list">
+          <div class="bar-row"><span class="bar-name">Exec (66 code suites)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">100%</span></div>
+          <div class="bar-row"><span class="bar-name">Rendered Vis (2D/VLM)</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-pct">61%</span></div>
+          <div class="bar-row"><span class="bar-name">Resting 3D Geometry</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-pct">61%</span></div>
+          <div class="bar-row"><span class="bar-name">Runtime / Physics State</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-pct">40%</span></div>
+          <div class="bar-row"><span class="bar-name">Cost / Token Efficiency</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><span class="bar-pct">39%</span></div>
+          <div class="bar-row"><span class="bar-name">Edit Supplied Code</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-pct">22%</span></div>
+          <div class="bar-row"><span class="bar-name">Mesh / B-rep Topology</span><div class="bar-track"><div class="bar-fill warn" style="width:10%"></div></div><span class="bar-pct warn">10%</span></div>
+          <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:2.5%"></div></div><span class="bar-pct warn">1 / 72</span></div>
+        </div>
+        <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
+          <strong>Three quantified confounders (§7.2):</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition <code>q&#772;<sub>all</sub> = r&middot;q&#772;<sub>valid</sub> + (1&minus;r)q<sub>0</sub></code> and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
+        </p>
+      </div>
+
+      <div class="audit-card">
+        <h3>Counterfactual Design-Intent Protocol (§7.3)</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
+          Resting Chamfer/IoU and rendered VLM judges cannot distinguish a well-parameterized CAD/Blender program from hardcoded coordinates that shatter on the first edit. Trustworthy evaluation tests causal structure:
+        </p>
+        <div class="protocol-steps">
+          <div class="p-step">
+            <strong>1. Bind Design-Intent Contract (x, I)</strong>
+            <p>Pair multimodal observation <code>x</code> with a held-out family of structural relations or semantic edit specifications <code>I</code> (e.g., coaxial bore margins, hinge clearance, albedo invariance).</p>
+          </div>
+          <div class="p-step">
+            <strong>2. Apply Counterfactual Intervention &Delta;I to Inferred Code P&#770;</strong>
+            <p>Execute proportional parameter sweeps, localized edit instructions, or physical perturbations on the model&rsquo;s <em>own</em> synthesized program <code>P&#770; &rarr; P&#770;&prime;</code> rather than clean human-written seed code.</p>
+          </div>
+          <div class="p-step">
+            <strong>3. Verify Re-Compiled Geometry, Topology &amp; State</strong>
+            <p>Audit <code>E(P&#770;&prime;) &rarr; (G&#770;&prime;, M&#770;&prime;, &Sigma;&#770;&prime;)</code> against reference targets and invariant predicates (Betti number <code>&beta;<sub>1</sub></code>, manifold validity, collision-free actuation) across matched compute budgets.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Section 7: Dual Release & Citation -->
+<section class="section" id="citation">
+  <div class="container">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Open-Source Ecosystem &amp; Citation</div>
+      <h2 class="sec-title">Project Page, Community Repository &amp; BibTeX</h2>
+    </div>
+
+    <div class="dual-cards">
+      <div class="dual-card">
+        <div>
+          <div class="sec-eyebrow">Monograph Homepage (You Are Here)</div>
+          <h3>halley-lab.github.io/3d-coding</h3>
+          <p style="margin-top:6px;">Dedicated companion site for the paper featuring high-resolution architecture diagrams, the 8-channel audit explorer across 72 benchmarks, 50 training corpora, and the searchable 634-paper bibliography.</p>
+        </div>
+        <div>
+          <a class="nav-pill primary" href="#explorer">Launch Interactive Explorer &uarr;</a>
+        </div>
+      </div>
+
+      <div class="dual-card">
+        <div>
+          <div class="sec-eyebrow">Continuously Updated GitHub Catalog</div>
+          <h3>Halley-Lab / Awesome-3D-Coding</h3>
+          <p style="margin-top:6px;">Living open-source repository tracking newly released 3D coding benchmarks, datasets, foundation models, MCP modeling harnesses, and Code World Models. Community Pull Requests are warmly welcome.</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="nav-pill" style="background:#18161f;color:#fff;border-color:#18161f;" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">Star &amp; Browse on GitHub &rarr;</a>
+          <a class="nav-pill" href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener">Submit a Paper / PR</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="bib-box">
+      <button type="button" class="copy-btn" onclick="copyMainBib(this)">Copy BibTeX</button>
+<pre id="mainBibtex">@article{cao20263dcoding,
+  title   = {3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
+  author  = {Cao, Zhe and Chen, Dubing and Cui, Xiao and Fan, Liaoyuan and Fang, Shuangkang and He, Junwei and Hu, Jiakui and Huang, Jie and Li, Heyuan and Luo, Meng and Ma, Hongbo and Mi, Yapeng and Su, Yuanhao and Wang, Sibo and Wang, Song and Xiao, Qinfeng and Yang, Runyi and Yin, Xiangchen and Zhao, Yanjun and Li, Houqiang and Luo, Ping and Van Gool, Luc},
+  journal = {arXiv preprint},
+  year    = {2026},
+  url     = {https://halley-lab.github.io/3d-coding/}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <strong>Halley-Lab</strong> &nbsp;&middot;&nbsp; Open-Source Physical &amp; Spatial Intelligence Research
+  </div>
+  <div>
+    <a href="https://halley-lab.github.io/">Halley-Lab Home</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">GitHub Repository</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:halleylab.ai@gmail.com">halleylab.ai@gmail.com</a>
+  </div>
+</footer>
+
+<!-- Image Lightbox Modal -->
+<div class="modal-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
+  <button type="button" class="modal-close" onclick="closeLightbox()">Close &times;</button>
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <img id="lightboxImg" src="" alt="Expanded figure" />
+    <p class="modal-caption" id="lightboxCap"></p>
+  </div>
+</div>
+
+<!-- Per-Paper BibTeX Modal -->
+<div class="modal-backdrop" id="bibModal" onclick="closeBibModal(event)">
+  <div class="bib-modal-card" onclick="event.stopPropagation()">
+    <button type="button" class="copy-btn" id="modalCopyBtn" onclick="copyPaperBib(this)">Copy BibTeX</button>
+    <h4 id="bibModalTitle">BibTeX Entry</h4>
+    <pre id="bibModalPre"></pre>
+    <div style="margin-top:12px;text-align:right;">
+      <button type="button" class="exp-reset" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.2);" onclick="closeBibModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* --- 1. Visual Tour Figures --- */
+const FIGURES = [
+  {
+    tab: "1. Landscape",
+    sec: "§1 · Figure 1",
+    title: "End-to-End Architecture and Landscape of 3D Coding",
+    src: "assets/figures/landscape.webp",
+    caption: "Unifying multimodal input specifications (§3), four paradigm families from single-pass SFT and verifiable RL to test-time search and closed-loop coding agents (§4–§5), eight executable representation ecosystems (§2), and multi-channel counterfactual verification (§6–§8)."
+  },
+  {
+    tab: "2. Four-Era Roadmap",
+    sec: "§1.3 · Figure 2",
+    title: "Four-Era Evolution of 3D Coding (1968–2026)",
+    src: "assets/figures/fig2_roadmap.webp",
+    caption: "Tracing six decades from analytical CAD kernels and procedural grammars (1968–2014) through neurosymbolic program induction (2015–2021) and foundation-model single-pass synthesis (2022–2024) to execution-RL, MCP coding agents, and persistent Code World Models (2025–2026)."
+  },
+  {
+    tab: "3. Modular Taxonomy",
+    sec: "§1.5 · Figure 3",
+    title: "Modular Six-Pillar Taxonomy of the Monograph",
+    src: "assets/figures/fig3_taxonomy.webp",
+    caption: "Decoupling target executable representation (§2), multimodal task formulation (§3), learning and search optimization (§4), agentic runtime architecture (§5), datasets and verification protocols (§6–§7), and real-world deployments & open challenges (§8–§9)."
+  },
+  {
+    tab: "4. Eight Representations",
+    sec: "§2 · Figure 4",
+    title: "Programmatic Anatomy Across Eight Executable Representation Families",
+    src: "assets/figures/fig4_representations.webp",
+    caption: "Compact schematic mechanisms, exposed structural controls, and representative execution hosts spanning 2D constrained sketches (§2.1), B-rep/CSG solids (§2.2), procedural assemblies (§2.3), material graphs (§2.4), articulated URDF/MuJoCo physics (§2.5), interactive scenes (§2.6), 4D camera/animation tracks (§2.7), and persistent world state (§2.8)."
+  },
+  {
+    tab: "5. Learning & Search",
+    sec: "§4 · Figure 6",
+    title: "Ten Learning, Post-Training, and Test-Time Optimization Sub-Paradigms",
+    src: "assets/figures/fig5_paradigms.webp",
+    caption: "Comparing supervision interfaces, gradient/reward pathways, and test-time compute scaling across code pretraining, SFT, rollout distillation, RLVR (PPO/DPO/GRPO), diffusion/flow RL, model merging, differentiable surrogates, e-graph/SMC search, and hybrid execution-guided search."
+  },
+  {
+    tab: "6. Agents & World Models",
+    sec: "§5 · Figure 7",
+    title: "Closed-Loop Coding Agents, MCP Tool Harnesses & Code World Models",
+    src: "assets/figures/fig7_coding_agent.webp",
+    caption: "Architecture of modern agentic 3D coding: spatial plan graphs (§5.1), JSON-RPC/MCP execution & multi-oracle inspection (§5.2), API RAG, state snapshots & MDL skill libraries (§5.3), role-specialized multi-agent studios (§5.4), and drift-free persistent Code World Models (§5.5)."
+  },
+  {
+    tab: "7. Data & Benchmark Flywheel",
+    sec: "§6 · Figure 8",
+    title: "Six-Tier Ecosystem, Four-Stage Curation Flywheel & Lineage Leakage",
+    src: "assets/figures/sec6_data_bench_flywheel.webp",
+    caption: "Connecting the 72-benchmark verification tiers with the 4-stage corpus curation pipeline (human seeds -> multimodal relabeling -> procedural factories -> agentic rollouts) and illustrating why train/test splits must partition by natural lineage unit (up to 335x template expansion)."
+  },
+  {
+    tab: "8. Empirical Channel Audit",
+    sec: "§7.1–7.2 · Figure 9",
+    title: "Empirical Audit of 72 Benchmarks & Quantitative Evaluation Confounders",
+    src: "assets/figures/fig6_empirical_audit.webp",
+    caption: "(a) Verification-channel coverage across 72 public benchmarks showing severe under-coverage of topology (10%) and counterfactual editability (1/72); (b–c) empirical quantification of execution survivorship bias, multi-turn budget confounders, and synthetic lineage leakage."
+  },
+  {
+    tab: "9. Counterfactual Protocol",
+    sec: "§7.3 · Figure 10",
+    title: "Why Resting Metrics Miss Design Intent & Counterfactual Verification",
+    src: "assets/figures/plate.webp",
+    caption: "Two programs with identical resting geometry behave oppositely under proportional resizing, topological edits, or relighting. Our counterfactual protocol binds observation x to design-intent contract I and verifies re-executed outputs after held-out interventions ΔI."
+  },
+  {
+    tab: "10. Open Frontiers",
+    sec: "§9 · Figure 11",
+    title: "3D Coding Middleware Stack & Open Research Frontiers",
+    src: "assets/figures/atlas_p6_frontier_peaks.webp",
+    caption: "Connecting foundation-model spatial reasoning, hybrid symbolic–neural 3D representations, Embodied/VLA grounding, leak-free data scaling pipelines, and counterfactual budget-aware evaluation."
+  }
+];
+
+let curFigIdx = 0;
+function initFigures() {
+  const wrap = document.getElementById("figTabs");
+  wrap.innerHTML = FIGURES.map((f, i) =>
+    `<button type="button" class="fig-tab${i === 0 ? " active" : ""}" onclick="selectFigure(${i})">${f.tab}</button>`
+  ).join("");
+  selectFigure(0);
+}
+function selectFigure(idx) {
+  curFigIdx = (idx + FIGURES.length) % FIGURES.length;
+  const f = FIGURES[curFigIdx];
+  document.querySelectorAll("#figTabs .fig-tab").forEach((b, i) => b.classList.toggle("active", i === curFigIdx));
+  document.getElementById("figSecBadge").textContent = f.sec;
+  document.getElementById("figTitle").textContent = f.title;
+  const img = document.getElementById("figImg");
+  img.src = f.src;
+  img.alt = f.title;
+  document.getElementById("figCaption").textContent = f.caption;
+}
+function stepFigure(delta) { selectFigure(curFigIdx + delta); }
+function zoomCurrentFigure() {
+  const f = FIGURES[curFigIdx];
+  openLightbox(f.src, `${f.sec} — ${f.title}: ${f.caption}`);
+}
+
+/* --- 2. Eight Representation Ecosystems --- */
+const REPS = [
+  {
+    num: 1, band: "geom", color: "teal", sec: "§2.1",
+    name: "2D Sketches & Vector Graphics",
+    hosts: ["constraint", "svg"],
+    apis: "Constrained CAD sketches, SVG paths, TikZ / PGF diagrams",
+    runtimes: "Onshape / SolveSpace, browser / Cairo, LaTeX",
+    diff: "Differentiable vector rasterization (DiffVG)",
+    handles: "Coincidence/tangent constraints, Bezier handles, diagram nodes",
+    hazard: "Inconsistent constraint loops fail solver; ungrouped raw paths hinder edits"
+  },
+  {
+    num: 2, band: "geom", color: "teal", sec: "§2.2",
+    name: "Parametric & Implicit CAD Solids",
+    hosts: ["cad", "openscad"],
+    apis: "CSG, CadQuery, FeatureScript, OpenSCAD, F-Rep / SDF (Libfive, OpenVCAD)",
+    runtimes: "OpenCASCADE (OCCT), Parasolid, FreeCAD, CGAL, Libfive",
+    diff: "Interval / SDF relaxation (SECAD-Net, UCSG-Net)",
+    handles: "2D sketch relations, coaxial bores, feature history, implicit lattices",
+    hazard: "Non-unique histories yield equivalent solids; invalid fillets/loops fail kernel"
+  },
+  {
+    num: 3, band: "geom", color: "teal", sec: "§2.3",
+    name: "Procedural Geometry & Assembly Programs",
+    hosts: ["blender", "code"],
+    apis: "L-systems, CGA shape grammars, PlankAssembly DSLs, Blender Geometry Nodes, bpy",
+    runtimes: "Blender, Houdini, custom grammar / DSL interpreters",
+    diff: "Supported node subsets (PyTorchGeoNodes)",
+    handles: "Repetition counts, face-attachment coordinates, shared macro dimensions",
+    hazard: "Missing parameter bindings break co-variation; floating or intersecting parts"
+  },
+  {
+    num: 4, band: "phys", color: "ochre", sec: "§2.4",
+    name: "Appearance & Material Programs",
+    hosts: ["material", "glsl"],
+    apis: "Procedural shader DAGs, MaterialX, OSL, GLSL / HLSL, Blender shader scripts",
+    runtimes: "Cycles, Substance Designer, OpenGL / WebGL, Mitsuba",
+    diff: "Differentiable graph & path-tracing backends (MATch, Mitsuba)",
+    handles: "Procedural noise scales, UV/object coordinate bindings, shared roughness signals",
+    hazard: "Coordinate-frame mismatch under scaling; albedo–illumination ambiguity"
+  },
+  {
+    num: 5, band: "phys", color: "ochre", sec: "§2.5",
+    name: "Articulation & Physics Programs",
+    hosts: ["urdf", "mujoco"],
+    apis: "URDF, MJCF, USDPhysics, SDF, Genesis / Drake / FEA (COMSOL) simulation specs",
+    runtimes: "MuJoCo, Isaac Lab, Genesis, PyBullet, OpenFOAM / COMSOL",
+    diff: "Differentiable rigid/soft physics kernels (Warp, DiffTaichi, MJX)",
+    handles: "Parent-local joint axes, angular/prismatic limits, mass/inertia, contact pairs",
+    hazard: "Self-collision under actuation; uncalibrated mass/friction topples mechanisms"
+  },
+  {
+    num: 6, band: "world", color: "indigo", sec: "§2.6",
+    name: "Scene Composition & Interaction Programs",
+    hosts: ["scenegraph", "threejs"],
+    apis: "Declarative layout DSLs, OpenUSD scene graphs, Three.js / Godot / Unreal scripts",
+    runtimes: "WebGL / Three.js, Godot, Unreal Engine, Unity, Blender",
+    diff: "Differentiable layout constraint objectives (LayoutVLM, PhyScene)",
+    handles: "Parent-local transform hierarchies, support/clearance rules, event callbacks",
+    hazard: "Plausible resting layout without causal bindings; broken cross-file event logic"
+  },
+  {
+    num: 7, band: "world", color: "indigo", sec: "§2.7",
+    name: "4D Animation & Camera Programs",
+    hosts: ["spline", "python"],
+    apis: "Keyframe & spline tracks, procedural motion scripts, Manim, cinematography DSLs",
+    runtimes: "Blender animation engine, Manim, browser SVG/Canvas, game timelines",
+    diff: "Differentiable SDF camera trajectory optimization (CinemaTraj)",
+    handles: "Shared clock origins, smoothstep/spline curves, target-locked camera frusta",
+    hazard: "Prescribed kinematics ignore contact dynamics; temporal occlusion & clipping"
+  },
+  {
+    num: 8, band: "world", color: "indigo", sec: "§2.8",
+    name: "World State & Transition Programs",
+    hosts: ["trace", "video"],
+    apis: "Executable Python state machines f_code(Σ_t, a_t) + 3D structural proxy renderers",
+    runtimes: "Python sandboxes, physics/game steppers, proxy-conditioned video renderers",
+    diff: "Hybrid symbolic transition + neural video rendering",
+    handles: "Persistent entity IDs, off-screen inventory/logic, invariant rule assertions",
+    hazard: "Proxy granularity trade-off (visual cue leakage vs. appearance drift on re-entry)"
+  }
+];
+
+function filterReps(band, btn) {
+  if (btn) {
+    document.querySelectorAll("#repFilters .filter-chip").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const items = band === "all" ? REPS : REPS.filter(r => r.band === band);
+  document.getElementById("repGrid").innerHTML = items.map(r => `
+    <article class="rep-card">
+      <div class="rep-top">
+        <div class="rep-title-wrap">
+          <span class="rep-num ${r.color}">${r.num}</span>
+          <div>
+            <h3>${r.name}</h3>
+            <span class="rep-sec">${r.sec}</span>
+          </div>
+        </div>
+        <div class="host-icons">
+          ${r.hosts.map(h => `<img src="assets/hosts/${h}.png" alt="${h}" title="${h}" />`).join("")}
+        </div>
+      </div>
+      <div class="rep-kv">
+        <span class="rep-k">Program forms</span><span class="rep-v">${r.apis}</span>
+        <span class="rep-k">Runtimes</span><span class="rep-v">${r.runtimes}</span>
+        <span class="rep-k">Gradients &nabla;<sub>&theta;</sub>E</span><span class="rep-v">${r.diff}</span>
+        <span class="rep-k">Edit handles</span><span class="rep-v">${r.handles}</span>
+        <span class="rep-k">Failure mode</span><span class="rep-v hazard">${r.hazard}</span>
+      </div>
+    </article>
+  `).join("");
+}
+
+/* --- 3. Interactive Explorer (72 Benchmarks, 50 Corpora, 634 Papers) --- */
+let DB = { benchmarks: [], corpora: [], papers: [] };
+let expMode = "benchmarks";
+let activeChannels = new Set();
+let activeCuration = "all";
+let activeChapter = "all";
+let visibleLimit = 80;
+let lastFiltered = [];
+
+const CH_KEYS = [
+  { k: "exec", label: "Exec", tip: "Host execution or clean engine load" },
+  { k: "geom", label: "Geom", tip: "Resting 3D geometry metric" },
+  { k: "topo", label: "Topo", tip: "Mesh or B-rep topology check" },
+  { k: "vis",  label: "Vis",  tip: "Rendered 2D / VLM appearance" },
+  { k: "edit", label: "Edit", tip: "Editing supplied code with invariant retention" },
+  { k: "state",label: "State",tip: "Runtime interaction or physics state" },
+  { k: "eff",  label: "Eff",  tip: "Token, latency, or compute cost reported" },
+  { k: "cf",   label: "CF*",  tip: "Counterfactual interventions on newly inferred code" }
+];
+
+function esc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+async function loadDatabase() {
+  try {
+    const res = await fetch("data.json");
+    DB = await res.json();
+    document.getElementById("cntBench").textContent = DB.benchmarks.length;
+    document.getElementById("cntCorp").textContent = DB.corpora.length;
+    document.getElementById("cntPapers").textContent = DB.papers.length;
+    switchExpTab("benchmarks");
+  } catch (e) {
+    document.getElementById("expStatusText").textContent = "Failed to load data.json: " + e.message;
+  }
+}
+
+function switchExpTab(mode) {
+  expMode = mode;
+  document.getElementById("tabBtnBench").classList.toggle("active", mode === "benchmarks");
+  document.getElementById("tabBtnCorp").classList.toggle("active", mode === "corpora");
+  document.getElementById("tabBtnPapers").classList.toggle("active", mode === "papers");
+
+  const search = document.getElementById("expSearch");
+  const sel1 = document.getElementById("expSelect1");
+  const sel2 = document.getElementById("expSelect2");
+  const chipBar = document.getElementById("expChipBar");
+  search.value = "";
+  activeChannels.clear();
+  activeCuration = "all";
+  activeChapter = "all";
+
+  if (mode === "benchmarks") {
+    search.placeholder = "Search 72 benchmarks by name, host (Blender, CadQuery, Three.js, URDF...), task, or bottleneck...";
+    const tiers = [...new Set(DB.benchmarks.map(b => b.tier))];
+    sel1.innerHTML = `<option value="all">All 6 Benchmark Tiers (${DB.benchmarks.length})</option>` +
+      tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    sel1.style.display = "";
+    sel2.style.display = "none";
+    chipBar.innerHTML = `<span class="chip-label">Require Channel:</span>` +
+      CH_KEYS.map(c => `<button type="button" class="filter-chip" title="${esc(c.tip)}" onclick="toggleChannel('${c.k}', this)">${c.label}</button>`).join("");
+  } else if (mode === "corpora") {
+    search.placeholder = "Search 50 training corpora by name, format, downstream benchmark, or natural lineage unit...";
+    const tiers = [...new Set(DB.corpora.map(c => c.tier))];
+    sel1.innerHTML = `<option value="all">All Dataset Domains (${DB.corpora.length})</option>` +
+      tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    sel1.style.display = "";
+    sel2.style.display = "none";
+    const stages = ["all", "1 · Human / 3D Seed", "2 · Multimodal Relabel", "3 · Procedural Factory", "4 · Agent / Trace Rollout"];
+    chipBar.innerHTML = `<span class="chip-label">Curation Stage:</span>` +
+      stages.map(st => `<button type="button" class="filter-chip${st === "all" ? " active" : ""}" onclick="setCuration('${st}', this)">${st === "all" ? "All 4 Stages" : st}</button>`).join("");
+  } else {
+    search.placeholder = "Search 634 surveyed works by title, author, venue (CVPR, SIGGRAPH, NeurIPS...), or BibTeX key...";
+    sel1.innerHTML = `
+      <option value="all">All Years (1968–2026)</option>
+      <option value="2026">2026</option>
+      <option value="2025">2025</option>
+      <option value="2023-2024">2023 – 2024</option>
+      <option value="2019-2022">2019 – 2022</option>
+      <option value="classic">Classic (&le; 2018)</option>
+    `;
+    sel1.style.display = "";
+    sel2.style.display = "none";
+    const chaps = ["all", "§1 Intro", "§2 Representations", "§3 Tasks", "§4 Learning & Search", "§5 Agents & CWM", "§6 Datasets & Benchmarks", "§7 Evaluation", "§8 Applications", "§9–10 Frontiers"];
+    chipBar.innerHTML = `<span class="chip-label">Chapter:</span>` +
+      chaps.map(ch => `<button type="button" class="filter-chip${ch === "all" ? " active" : ""}" onclick="setChapter('${ch}', this)">${ch === "all" ? "All Chapters" : ch}</button>`).join("");
+  }
+  renderExplorer(true);
+}
+
+function toggleChannel(k, btn) {
+  if (activeChannels.has(k)) activeChannels.delete(k);
+  else activeChannels.add(k);
+  btn.classList.toggle("active", activeChannels.has(k));
+  renderExplorer(true);
+}
+function setCuration(st, btn) {
+  activeCuration = st;
+  document.querySelectorAll("#expChipBar .filter-chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderExplorer(true);
+}
+function setChapter(ch, btn) {
+  activeChapter = ch;
+  document.querySelectorAll("#expChipBar .filter-chip").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  renderExplorer(true);
+}
+function resetExplorerFilters() { switchExpTab(expMode); }
+function loadMoreRows() {
+  visibleLimit += 100;
+  renderExplorer(false);
+}
+
+function renderLinks(links, bibIdx) {
+  const pills = (links || []).map(l =>
+    `<a class="l-pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
+  );
+  if (typeof bibIdx === "number") {
+    pills.push(`<button type="button" class="l-pill" onclick="openPaperBib(${bibIdx})">BibTeX</button>`);
+  }
+  return `<div class="link-pills">${pills.join("")}</div>`;
+}
+
+function renderChBadge(v) {
+  if (v === "Y") return `<span class="ch-pill ch-Y" title="Audited: Yes">&check;</span>`;
+  if (v === "P") return `<span class="ch-pill ch-P" title="Partial / Parameter sweeps">&#9680;</span>`;
+  if (v === "NA") return `<span class="ch-pill ch-NA" title="Not applicable (non-code output)">&empty;</span>`;
+  return `<span class="ch-pill ch-N" title="Absent">&ndash;</span>`;
+}
+
+function renderExplorer(resetLimit) {
+  if (resetLimit) visibleLimit = 80;
+  const q = document.getElementById("expSearch").value.trim().toLowerCase();
+  const sel1 = document.getElementById("expSelect1").value;
+  const thead = document.getElementById("expThead");
+  const tbody = document.getElementById("expTbody");
+  const moreBar = document.getElementById("showMoreBar");
+
+  if (expMode === "benchmarks") {
+    thead.innerHTML = `<tr>
+      <th>Benchmark</th>
+      <th>Year</th>
+      <th>Host</th>
+      <th>Input &rarr; Task</th>
+      <th>Scale (GT)</th>
+      ${CH_KEYS.map(c => `<th class="ch-col" title="${esc(c.tip)}">${c.label}</th>`).join("")}
+      <th>Primary Bottleneck Diagnosed</th>
+      <th>Links</th>
+    </tr>`;
+
+    lastFiltered = DB.benchmarks.filter(b => {
+      if (sel1 !== "all" && b.tier !== sel1) return false;
+      for (const ck of activeChannels) {
+        if (b.channels[ck] !== "Y" && b.channels[ck] !== "P") return false;
+      }
+      if (!q) return true;
+      const hay = `${b.name} ${b.year} ${b.tier} ${b.hosts.join(" ")} ${b.task} ${b.scale} ${b.note} ${b.title}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    document.getElementById("expStatusText").textContent =
+      `Showing ${lastFiltered.length} of ${DB.benchmarks.length} audited benchmarks (✓ = verified, ◐ = partial, ∅ = N/A, – = absent)`;
+    moreBar.style.display = "none";
+
+    tbody.innerHTML = lastFiltered.map(b => `<tr>
+      <td>
+        <div class="row-title">${esc(b.name)}</div>
+        <div class="row-sub"><span class="tier-tag">${esc(b.tier)}</span></div>
+      </td>
+      <td class="mono">${esc(b.year)}</td>
+      <td><div class="host-mini">${b.hosts.map(h => `<img src="assets/hosts/${esc(h)}.png" alt="${esc(h)}" title="${esc(h)}" />`).join("")}</div></td>
+      <td>${esc(b.task)}</td>
+      <td style="white-space:nowrap;">${esc(b.scale)}</td>
+      ${CH_KEYS.map(c => `<td class="ch-cell">${renderChBadge(b.channels[c.k])}</td>`).join("")}
+      <td>${esc(b.note)}</td>
+      <td>${renderLinks(b.links)}</td>
+    </tr>`).join("");
+
+  } else if (expMode === "corpora") {
+    thead.innerHTML = `<tr>
+      <th>Dataset / Corpus</th>
+      <th>Year</th>
+      <th>Scale &amp; Unit</th>
+      <th>Format</th>
+      <th>Curation Stage</th>
+      <th>Bottleneck Addressed &amp; Target Benchmark</th>
+      <th>Natural Lineage Unit</th>
+      <th>Links</th>
+    </tr>`;
+
+    lastFiltered = DB.corpora.filter(c => {
+      if (sel1 !== "all" && c.tier !== sel1) return false;
+      if (activeCuration !== "all" && c.curation !== activeCuration) return false;
+      if (!q) return true;
+      const hay = `${c.name} ${c.year} ${c.tier} ${c.scale} ${c.hosts.join(" ")} ${c.curation} ${c.scope} ${c.lineage}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    document.getElementById("expStatusText").textContent =
+      `Showing ${lastFiltered.length} of ${DB.corpora.length} training corpora & structural reference datasets`;
+    moreBar.style.display = "none";
+
+    tbody.innerHTML = lastFiltered.map(c => `<tr>
+      <td>
+        <div class="row-title">${esc(c.name)}</div>
+        <div class="row-sub"><span class="tier-tag">${esc(c.tier)}</span></div>
+      </td>
+      <td class="mono">${esc(c.year)}</td>
+      <td>${esc(c.scale)}</td>
+      <td><div class="host-mini">${c.hosts.map(h => `<img src="assets/hosts/${esc(h)}.png" alt="${esc(h)}" title="${esc(h)}" />`).join("")}</div></td>
+      <td><span class="cur-tag">${esc(c.curation)}</span></td>
+      <td>${esc(c.scope)}</td>
+      <td style="font-weight:600;color:var(--brand-deep);">${esc(c.lineage)}</td>
+      <td>${renderLinks(c.links)}</td>
+    </tr>`).join("");
+
+  } else {
+    thead.innerHTML = `<tr>
+      <th>Title &amp; Authors</th>
+      <th>Year</th>
+      <th>Venue</th>
+      <th>Survey Chapters</th>
+      <th>Resources &amp; BibTeX</th>
+    </tr>`;
+
+    lastFiltered = [];
+    DB.papers.forEach((p, idx) => {
+      if (activeChapter !== "all" && !(p.sections || []).includes(activeChapter)) return;
+      if (sel1 === "2026" && p.year !== 2026) return;
+      if (sel1 === "2025" && p.year !== 2025) return;
+      if (sel1 === "2023-2024" && (p.year < 2023 || p.year > 2024)) return;
+      if (sel1 === "2019-2022" && (p.year < 2019 || p.year > 2022)) return;
+      if (sel1 === "classic" && (p.year > 2018 || p.year === 0)) return;
+      if (q) {
+        const hay = `${p.title} ${p.authors} ${p.year} ${p.venue} ${p.key} ${(p.sections || []).join(" ")}`.toLowerCase();
+        if (!hay.includes(q)) return;
+      }
+      lastFiltered.push({ p, idx });
+    });
+
+    const slice = lastFiltered.slice(0, visibleLimit);
+    document.getElementById("expStatusText").textContent =
+      `Showing ${slice.length} of ${lastFiltered.length} matching works (${DB.papers.length} total in monograph bibliography)`;
+
+    if (lastFiltered.length > visibleLimit) {
+      moreBar.style.display = "";
+      document.getElementById("showMoreBtn").textContent =
+        `Show more (${lastFiltered.length - visibleLimit} remaining)`;
+    } else {
+      moreBar.style.display = "none";
+    }
+
+    tbody.innerHTML = slice.map(({ p, idx }) => `<tr>
+      <td>
+        <div class="row-title">${p.links && p.links[0] ? `<a href="${esc(p.links[0].url)}" target="_blank" rel="noopener" style="text-decoration:none;">${esc(p.title)}</a>` : esc(p.title)}</div>
+        <div class="row-sub">${esc(p.authors)}</div>
+      </td>
+      <td class="mono">${p.year || "—"}</td>
+      <td><span class="tier-tag">${esc(p.venue || "Preprint")}</span></td>
+      <td><div class="sec-badges">${(p.sections || []).map(s => `<span class="sec-b">${esc(s)}</span>`).join("")}</div></td>
+      <td>${renderLinks(p.links, idx)}</td>
+    </tr>`).join("");
+  }
+}
+
+/* --- 4. Modals & Clipboard --- */
+function openLightbox(src, cap) {
+  document.getElementById("lightboxImg").src = src;
+  document.getElementById("lightboxCap").textContent = cap || "";
+  document.getElementById("lightboxModal").classList.add("open");
+}
+function closeLightbox(e) {
+  if (!e || e.target.id === "lightboxModal") {
+    document.getElementById("lightboxModal").classList.remove("open");
+  }
+}
+function openPaperBib(idx) {
+  const p = DB.papers[idx];
+  if (!p) return;
+  document.getElementById("bibModalTitle").textContent = p.title;
+  document.getElementById("bibModalPre").textContent = p.bibtex;
+  document.getElementById("modalCopyBtn").textContent = "Copy BibTeX";
+  document.getElementById("bibModal").classList.add("open");
+}
+function closeBibModal(e) {
+  if (!e || e.target.id === "bibModal") {
+    document.getElementById("bibModal").classList.remove("open");
+  }
+}
+function copyMainBib(btn) {
+  navigator.clipboard.writeText(document.getElementById("mainBibtex").textContent.trim());
+  btn.textContent = "Copied!";
+  setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
+}
+function copyPaperBib(btn) {
+  navigator.clipboard.writeText(document.getElementById("bibModalPre").textContent.trim());
+  btn.textContent = "Copied!";
+  setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
+}
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.getElementById("lightboxModal").classList.remove("open");
+    document.getElementById("bibModal").classList.remove("open");
+  }
+});
+
+initFigures();
+filterReps("all");
+loadDatabase();
+</script>
+</body>
+</html>
