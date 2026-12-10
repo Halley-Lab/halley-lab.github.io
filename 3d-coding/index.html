@@ -149,19 +149,84 @@
   @media (max-width: 560px) { .nav-pill.hide-xs { display: none; } .nav-inner { padding: 10px 16px; } }
 
   /* Survey cover */
-  .hero-wrap { padding: 0 24px 48px; border-bottom: 1px solid var(--border); background: #fbfaf8; }
+  .hero-wrap {
+    padding: 0 24px 48px;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(960px 380px at 50% 0%, #f5eff9 0%, #fbfaf8 68%);
+  }
   .hero { max-width: 1140px; margin: auto; }
-  .cover { display: grid; grid-template-columns: minmax(0, 1fr) 204px; align-items: center; gap: 36px; padding: clamp(34px, 5.2vw, 68px) 0 36px; }
-  .cover-kicker { font: 12px/1.5 var(--mono); color: var(--subtle); margin-bottom: 14px; }
-  .paper-title { font: 600 clamp(72px, 8.6vw, 118px)/.96 var(--serif); letter-spacing: -.05em; }
-  .paper-subtitle { display: block; margin-top: 12px; font: 500 clamp(20px, 2.25vw, 28px)/1.24 var(--serif); letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
-  .cover-intro { text-wrap: pretty; max-width: 60ch; margin: 18px 0 24px; color: var(--muted); font-size: 16px; }
-  .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
-  .cover-actions a { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 14px; }
-  .cover-actions a:first-child { padding: 10px 16px; background: var(--brand-deep); color: white; border-radius: 5px; }
-  .cover-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .cover-figure { width: 204px; flex: none; margin: 0; justify-self: end; }
-  .cover-figure img { display: block; width: 100%; height: auto; }
+  .cover {
+    max-width: 880px;
+    margin: 0 auto;
+    text-align: center;
+    padding: clamp(44px, 6.4vw, 82px) 0 clamp(34px, 4.8vw, 52px);
+  }
+  .cover-kicker {
+    font: 600 11.5px/1.5 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand);
+    margin-bottom: 18px;
+  }
+  .paper-title {
+    font: 600 clamp(58px, 7.6vw, 94px)/0.98 var(--serif);
+    letter-spacing: -0.045em;
+  }
+  .paper-title-main {
+    background: linear-gradient(98deg, #3f1552 0%, #6d2887 55%, #2d5591 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .paper-subtitle {
+    display: block;
+    margin: 16px auto 0;
+    max-width: 27ch;
+    font: 400 clamp(22px, 2.55vw, 33px)/1.25 var(--serif);
+    letter-spacing: -0.018em;
+    color: var(--text);
+    text-wrap: balance;
+  }
+  .cover-intro {
+    text-wrap: balance;
+    max-width: 60ch;
+    margin: 20px auto 30px;
+    color: var(--muted);
+    font-size: 16.5px;
+    line-height: 1.62;
+  }
+  .cover-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    align-items: center;
+    justify-content: center;
+  }
+  .cover-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 7px;
+    border: 1px solid var(--border-strong);
+    background: #ffffff;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .cover-actions a:hover { border-color: var(--brand); color: var(--brand-deep); }
+  .cover-actions a.primary-cta {
+    background: var(--brand-deep);
+    border-color: var(--brand-deep);
+    color: #ffffff;
+  }
+  .cover-actions a.primary-cta:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #ffffff;
+  }
+  @media (max-width: 640px) { .hide-sm-br { display: none; } }
   .credits { border-block: 1px solid var(--border-strong); }
   .credits summary { cursor: pointer; font-size: 15px; padding: 13px 0; font-weight: 600; }
   .credits small { color: var(--subtle); font: 12px var(--mono); margin-left: 12px; }
@@ -1068,8 +1133,6 @@
   .inst-strip { border: 0; margin: 0; }
   .exp-select, .exp-search { min-width: 0; max-width: 100%; }
   @media (max-width: 700px) {
-    .cover { grid-template-columns: 1fr; gap: 18px; }
-    .cover-figure { width: 136px; justify-self: start; order: -1; }
     .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
     .stat-box { padding-left: 8px; }
     .stat-num { font-size: 28px; }
@@ -1120,18 +1183,17 @@
 <section class="hero-wrap" id="top">
   <div class="hero">
     <div class="cover">
-      <div class="cover-copy">
-        <p class="cover-kicker">A research survey</p>
-        <h1 class="paper-title">3D Coding<span class="paper-subtitle">Foundations, Representations, Methods, Benchmarks, and Applications</span></h1>
-        <p class="cover-intro">A survey of how models write and edit programs that build 3D shapes, scenes, and interactive worlds.</p>
-        <div class="cover-actions">
-          <a href="#abstract">Read the overview <span aria-hidden="true">↓</span></a>
-          <a href="#explorer">Explore the data <span aria-hidden="true">↓</span></a>
-        </div>
+      <p class="cover-kicker">Halley-Lab &nbsp;&middot;&nbsp; Research Survey</p>
+      <h1 class="paper-title">
+        <span class="paper-title-main">3D Coding</span>
+        <span class="paper-subtitle">Foundations, Representations, Methods,<br class="hide-sm-br" /> Benchmarks, and Applications</span>
+      </h1>
+      <p class="cover-intro">How foundation models, search algorithms, and coding agents write, verify, and edit executable programs that build 3D shapes, scenes, and interactive physical worlds.</p>
+      <div class="cover-actions">
+        <a class="primary-cta" href="#abstract">Read the overview <span aria-hidden="true">&darr;</span></a>
+        <a href="#explorer">Explore 72 benchmarks &amp; 634 papers <span aria-hidden="true">&darr;</span></a>
+        <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">GitHub repository <span aria-hidden="true">&#8599;</span></a>
       </div>
-      <figure class="cover-figure">
-        <img src="assets/figures/hero-workbench.webp" alt="A pearl-white and violet coding robot inspecting a mechanical CAD flange transitioning from a glowing cobalt-blue parametric wireframe into brushed stainless steel." width="1018" height="781">
-      </figure>
     </div>
     <details class="credits">
       <summary>Authors &amp; affiliations <small>27 authors</small></summary>
