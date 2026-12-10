@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
-<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 datasets, and 630+ works." />
+<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 training corpora, and 634 surveyed works." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="Comprehensive monograph & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 datasets, and 630+ works." />
+<meta property="og:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 training corpora, and 634 surveyed works." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
@@ -14,8 +14,9 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="Comprehensive monograph & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 630+ works." />
+<meta name="twitter:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 634 surveyed works." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   :root {
@@ -174,22 +175,6 @@
   .inst-strip img.inst-xs { height: 19px; }
   .inst-strip img:hover { opacity: 1; transform: translateY(-1px); }
 
-  .kicker-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 4px 13px;
-    border-radius: 999px;
-    background: var(--brand-soft);
-    border: 1px solid var(--brand-line);
-    color: var(--brand-deep);
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-  }
   h1.paper-title {
     font-family: var(--serif);
     font-size: clamp(28px, 4.1vw, 46px);
@@ -466,47 +451,74 @@
     margin-top: 2px;
   }
 
-  .formula-stack { display: grid; gap: 14px; }
-  .formula-card {
-    background: var(--surface);
-    border: 1px solid var(--border-strong);
-    border-left: 3.5px solid var(--brand);
-    border-radius: 10px;
-    padding: 16px 18px;
-  }
-  .formula-card.teal { border-left-color: var(--teal); }
-  .formula-card.indigo { border-left-color: var(--indigo); }
-  .formula-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 6px;
-  }
-  .formula-head span.sec-ref {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--brand);
-    background: var(--brand-soft);
-    padding: 1px 7px;
-    border-radius: 4px;
-  }
-  .formula-eq {
-    font-family: var(--mono);
-    font-size: 12.8px;
+  /* Display-Equation Cards (KaTeX) */
+  .eq-stack { display: grid; gap: 16px; }
+  .eq-card {
+    position: relative;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 11px;
-    margin: 7px 0;
-    color: var(--brand-deep);
-    overflow-x: auto;
+    border-radius: 14px;
+    padding: 18px 22px 16px 26px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
-  .formula-card p { font-size: 13.2px; color: var(--subtle); line-height: 1.55; }
+  .eq-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--brand);
+    opacity: 0.85;
+  }
+  .eq-card.teal::before { background: var(--teal); }
+  .eq-card.indigo::before { background: var(--indigo); }
+  .eq-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .eq-kicker {
+    font-family: var(--mono);
+    font-size: 10.8px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  .eq-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--faint);
+    white-space: nowrap;
+  }
+  .eq-display {
+    margin: 10px 0 12px;
+    padding: 15px 10px 13px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--surface) 0%, transparent 100%);
+    text-align: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .eq-display .katex-display { margin: 0; }
+  .eq-display .katex { font-size: 1.13em; }
+  .eq-note {
+    font-size: 13.2px;
+    color: var(--subtle);
+    line-height: 1.62;
+  }
+  .katex { color: inherit; }
+  .eq-note .katex { font-size: 1.04em; }
+  @media (max-width: 560px) {
+    .eq-display .katex { font-size: 0.98em; }
+    .eq-card { padding: 16px 16px 14px 20px; }
+  }
 
   /* Interactive Visual Tour (Figure Gallery) */
   .fig-tabs {
@@ -1194,7 +1206,6 @@
       <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
     </div>
 
-    <div class="kicker-badge">Monograph &amp; Empirical Benchmark Audit · Dec 2026</div>
     <h1 class="paper-title">
       <span class="grad-text">3D Coding</span>: Foundations, Representations, Methods, Benchmarks, and Applications
     </h1>
@@ -1346,37 +1357,37 @@
         </div>
       </div>
 
-      <div class="formula-stack">
-        <div class="formula-card">
-          <div class="formula-head">
-            <span>Executable Spatial Programs &amp; Host Semantics</span>
-            <span class="sec-ref">Eq. (1) · §1.2</span>
+      <div class="eq-stack">
+        <div class="eq-card">
+          <div class="eq-head">
+            <span class="eq-kicker">Executable Spatial Programs &amp; Host Semantics</span>
+            <span class="eq-num">Eq. 1 &middot; §1.2</span>
           </div>
-          <div class="formula-eq">E(P(S, &theta;, t)) &rarr; (G, M, &Sigma;)</div>
-          <p>
-            A symbolic program couples discrete structural operators <code>S</code> (sketch constraints, Boolean trees, shader DAGs, kinematic chains, scene graphs) with continuous parameters <code>&theta; &isin; &Ropf;<sup>d</sup></code>. Deterministic host execution <code>E</code> compiles exact geometry <code>G</code>, procedural appearance <code>M</code>, and physical/interactive state <code>&Sigma;</code>.
+          <div class="eq-display">\[ \mathcal{E}\!\left(P(\mathcal{S},\, \theta,\, t)\right) \;=\; \left(G,\; \mathcal{M},\; \Sigma\right) \]</div>
+          <p class="eq-note">
+            A symbolic program couples discrete structural operators \( \mathcal{S} \) (sketch constraints, Boolean trees, shader DAGs, kinematic chains, scene graphs) with continuous parameters \( \theta \in \mathbb{R}^{d_{\mathcal{S}}} \). Deterministic host execution \( \mathcal{E} \) compiles exact geometry \( G \), procedural appearance \( \mathcal{M} \), and physical/interactive state \( \Sigma \).
           </p>
         </div>
 
-        <div class="formula-card teal">
-          <div class="formula-head">
-            <span>Closed-Loop Coding Agents &amp; MCP Harnesses</span>
-            <span class="sec-ref">Eq. (20) · §5.2</span>
+        <div class="eq-card teal">
+          <div class="eq-head">
+            <span class="eq-kicker">Closed-Loop Coding Agents &amp; MCP Harnesses</span>
+            <span class="eq-num">Eq. 20 &middot; §5.2</span>
           </div>
-          <div class="formula-eq">o<sub>t</sub> = Obs<sub>t</sub>(E(P<sub>t</sub>), x), &nbsp; P<sub>t+1</sub> ~ &pi;<sub>agent</sub>(&middot; | x, P<sub>1:t</sub>, o<sub>1:t</sub>)</div>
-          <p>
+          <div class="eq-display">\[ o_t = \operatorname{Obs}_t\!\left(\mathcal{E}(P_t),\, x\right), \qquad P_{t+1} \sim \pi_{\mathrm{agent}}\!\left(\cdot \mid x,\, P_{1:t},\, o_{1:t}\right) \]</div>
+          <p class="eq-note">
             Agent harnesses expose live CAD kernels, Blender, and physics engines over MCP/JSON-RPC, returning compiler tracebacks, B-rep/Betti probes, and multi-view VQA critiques for iterative program repair.
           </p>
         </div>
 
-        <div class="formula-card indigo">
-          <div class="formula-head">
-            <span>Persistent Code World Models (&ldquo;World Brain&rdquo;)</span>
-            <span class="sec-ref">Eq. (21) · §5.5</span>
+        <div class="eq-card indigo">
+          <div class="eq-head">
+            <span class="eq-kicker">Persistent Code World Models (&ldquo;World Brain&rdquo;)</span>
+            <span class="eq-num">Eq. 21 &middot; §5.5</span>
           </div>
-          <div class="formula-eq">&Sigma;<sub>t+1</sub> = f<sub>code</sub>(&Sigma;<sub>t</sub>, a<sub>t</sub>), &nbsp; I<sub>t+1</sub> = R<sub>render</sub>(&Pi;(&Sigma;<sub>t+1</sub>))</div>
-          <p>
-            Explicit code-mediated state transitions preserve permanent object identities, inventory logic, and contact physics over long horizons while projecting structural 3D proxies <code>&Pi;(&Sigma;<sub>t+1</sub>)</code> to deterministic or neural generative renderers.
+          <div class="eq-display">\[ \Sigma_{t+1} = f_{\mathrm{code}}\!\left(\Sigma_t,\, a_t\right), \qquad I_{t+1} = \mathcal{R}_{\mathrm{render}}\!\left(\Pi(\Sigma_{t+1})\right) \]</div>
+          <p class="eq-note">
+            Explicit code-mediated state transitions preserve permanent object identities, inventory logic, and contact physics over long horizons while projecting structural 3D proxies \( \Pi(\Sigma_{t+1}) \) to deterministic or neural generative renderers.
           </p>
         </div>
       </div>
@@ -1389,7 +1400,7 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">Architecture &amp; Synthesis Diagrams</div>
-      <h2 class="sec-title">Interactive Visual Tour of the Monograph</h2>
+      <h2 class="sec-title">Interactive Visual Tour of the Survey</h2>
       <p class="sec-desc">Explore the 10 core architecture, taxonomy, paradigm, and empirical audit figures from the paper. Click any diagram to inspect at full 2400px resolution.</p>
     </div>
 
@@ -1452,17 +1463,17 @@
         </div>
         <div class="par-list">
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">1. Code Pretraining &amp; Multimodal Encoders</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-item-top"><span class="par-name">1. Code Pretraining &amp; Multimodal Encoders</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Transfers general Python/JS/XML priors while aligning point-cloud, B-rep, drawing, and multi-view encoders to symbolic tokens.</div>
             <div class="par-sys"><strong>Systems:</strong> CAD-Recode, MeshCoder, OmniSVG, Ortho2CAD, Point2CAD</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">2. Supervised Fine-Tuning (SFT)</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-item-top"><span class="par-name">2. Supervised Fine-Tuning (SFT)</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Token cross-entropy on curated prompt/render/mesh-to-code corpora; fast deployment but sensitive to many-to-one program equivalence.</div>
             <div class="par-sys"><strong>Systems:</strong> DeepCAD, Text2CAD, BlenderLLM, StarVector, Shape2Program</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">O(1)–O(T)</span></div>
+            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">\(O(1)\)–\(O(T)\)</span></div>
             <div class="par-desc">Compresses verified multi-turn agent repair traces and procedural factory rollouts into compact student policies.</div>
             <div class="par-sys"><strong>Systems:</strong> Zero-to-CAD, IterCAD, 3DCodeData, BlenderLore</div>
           </div>
@@ -1476,17 +1487,17 @@
         </div>
         <div class="par-list">
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">4. Autoregressive RLVR &amp; Preference (GRPO / DPO)</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-item-top"><span class="par-name">4. Autoregressive RLVR &amp; Preference (GRPO / DPO)</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Directly optimizes kernel compilation, 3D IoU/Chamfer, topology, and visual rewards without critic networks; guards against hardcoded reward hacking.</div>
             <div class="par-sys"><strong>Systems:</strong> CSGNet, CAD-Coder, cadrille, PartPO, Reason-SVG, MesaTask</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">5. Diffusion &amp; Flow Trajectory RL</span><span class="par-cost">O(T<sub>den</sub>) steps</span></div>
+            <div class="par-item-top"><span class="par-name">5. Diffusion &amp; Flow Trajectory RL</span><span class="par-cost">\(O(T_{\mathrm{den}})\) steps</span></div>
             <div class="par-desc">Casts continuous parameter, layout, and 3D latent denoising as an MDP optimized via Diff-DPO and Flow-GRPO.</div>
             <div class="par-sys"><strong>Systems:</strong> DreamReward, DreamDPO, Nabla-R2D3, Flow-GRPO, Flow3D-Pro</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">6. Beyond-RL Model Merging &amp; Steering</span><span class="par-cost">O(1) pass</span></div>
+            <div class="par-item-top"><span class="par-name">6. Beyond-RL Model Merging &amp; Steering</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Training-free task-vector / null-space merging and activation steering to fuse spatial reasoning and curb API hallucinations.</div>
             <div class="par-sys"><strong>Systems:</strong> S³, VLM-Merge, Code-Merge, Code-Steer, VLM-3DShape</div>
           </div>
@@ -1500,17 +1511,17 @@
         </div>
         <div class="par-list">
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">7. Differentiable &amp; Surrogate Fitting</span><span class="par-cost">O(K) grad steps</span></div>
-            <div class="par-desc">Refines continuous parameters <code>&theta;</code> through differentiable renderers, material evaluators, or smooth SDF/CSG surrogates <code>&tilde;E</code>.</div>
+            <div class="par-item-top"><span class="par-name">7. Differentiable &amp; Surrogate Fitting</span><span class="par-cost">\(O(K)\) grad steps</span></div>
+            <div class="par-desc">Refines continuous parameters \( \theta \) through differentiable renderers, material evaluators, or smooth SDF/CSG surrogates \( \tilde{\mathcal{E}} \).</div>
             <div class="par-sys"><strong>Systems:</strong> DiffVG, MATch, LayoutVLM, UCSG-Net, SECAD-Net, SweepNet</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">8. Probabilistic &amp; Equivalence Search</span><span class="par-cost">O(K)–O(B<sup>D</sup>)</span></div>
+            <div class="par-item-top"><span class="par-name">8. Probabilistic &amp; Equivalence Search</span><span class="par-cost">\(O(K)\)–\(O(B^{D})\)</span></div>
             <div class="par-desc">RJMCMC/SMC posterior sampling and e-graph equality saturation for loop synthesis and MDL CAD refactoring.</div>
             <div class="par-sys"><strong>Systems:</strong> Metropolis-Proc, SMC-Proc, Szalinski, CarpentryCompiler</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">9. Hybrid &amp; Execution-Guided Search</span><span class="par-cost">O(K)–O(B<sup>D</sup>)</span></div>
+            <div class="par-item-top"><span class="par-name">9. Hybrid &amp; Execution-Guided Search</span><span class="par-cost">\(O(K)\)–\(O(B^{D})\)</span></div>
             <div class="par-desc">Couples discrete tree/genetic search, SAT stability checks, and MCTS pruning with live CAD/Blender/brick kernel verification.</div>
             <div class="par-sys"><strong>Systems:</strong> PyTorchGeoNodes, PhyScene, CADFit, StepCAD, BrickGPT, CAD-Consensus</div>
           </div>
@@ -1524,7 +1535,7 @@
         </div>
         <div class="par-list">
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">O(T) turns</span></div>
+            <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">\(O(T)\) turns</span></div>
             <div class="par-desc">Spatial plan graphs (§5.1), live MCP tool inspection (§5.2), API RAG &amp; MDL macro libraries (§5.3), and multi-agent studios (§5.4) lift execution pass rates toward 98–100%.</div>
             <div class="par-sys"><strong>Systems:</strong> MCP-Blender, CADCodeVerify, CADSmith, VIGA, BlenderAlchemy, SceneCraft, ShapeLib</div>
           </div>
@@ -1611,7 +1622,7 @@
           <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:2.5%"></div></div><span class="bar-pct warn">1 / 72</span></div>
         </div>
         <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
-          <strong>Three quantified confounders (§7.2):</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition <code>q&#772;<sub>all</sub> = r&middot;q&#772;<sub>valid</sub> + (1&minus;r)q<sub>0</sub></code> and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
+          <strong>Three quantified confounders (§7.2):</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition \( \bar{q}_{\mathrm{all}} = r\,\bar{q}_{\mathrm{valid}} + (1-r)\,q_0 \) and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
         </p>
       </div>
 
@@ -1622,16 +1633,16 @@
         </p>
         <div class="protocol-steps">
           <div class="p-step">
-            <strong>1. Bind Design-Intent Contract (x, I)</strong>
-            <p>Pair multimodal observation <code>x</code> with a held-out family of structural relations or semantic edit specifications <code>I</code> (e.g., coaxial bore margins, hinge clearance, albedo invariance).</p>
+            <strong>1. Bind Design-Intent Contract \( (x,\, \mathcal{I}) \)</strong>
+            <p>Pair multimodal observation \( x \) with a held-out family of structural relations or semantic edit specifications \( \mathcal{I} \) (e.g., coaxial bore margins, hinge clearance, albedo invariance).</p>
           </div>
           <div class="p-step">
-            <strong>2. Apply Counterfactual Intervention &Delta;I to Inferred Code P&#770;</strong>
-            <p>Execute proportional parameter sweeps, localized edit instructions, or physical perturbations on the model&rsquo;s <em>own</em> synthesized program <code>P&#770; &rarr; P&#770;&prime;</code> rather than clean human-written seed code.</p>
+            <strong>2. Apply Counterfactual Intervention \( \Delta\mathcal{I} \) to Inferred Code \( \hat{P} \)</strong>
+            <p>Execute proportional parameter sweeps, localized edit instructions, or physical perturbations on the model&rsquo;s <em>own</em> synthesized program \( \hat{P} \to \hat{P}' \) rather than clean human-written seed code.</p>
           </div>
           <div class="p-step">
             <strong>3. Verify Re-Compiled Geometry, Topology &amp; State</strong>
-            <p>Audit <code>E(P&#770;&prime;) &rarr; (G&#770;&prime;, M&#770;&prime;, &Sigma;&#770;&prime;)</code> against reference targets and invariant predicates (Betti number <code>&beta;<sub>1</sub></code>, manifold validity, collision-free actuation) across matched compute budgets.</p>
+            <p>Audit \( \mathcal{E}(\hat{P}') = (\hat{G}', \hat{\mathcal{M}}', \hat{\Sigma}') \) against reference targets and invariant predicates (Betti number \( \beta_1 \), manifold validity, collision-free actuation) across matched compute budgets.</p>
           </div>
         </div>
       </div>
@@ -1650,7 +1661,7 @@
     <div class="dual-cards">
       <div class="dual-card">
         <div>
-          <div class="sec-eyebrow">Monograph Homepage (You Are Here)</div>
+          <div class="sec-eyebrow">Project Page (You Are Here)</div>
           <h3>halley-lab.github.io/3d-coding</h3>
           <p style="margin-top:6px;">Dedicated companion site for the paper featuring high-resolution architecture diagrams, the 8-channel audit explorer across 72 benchmarks, 50 training corpora, and the searchable 634-paper bibliography.</p>
         </div>
@@ -1717,7 +1728,25 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <script>
+/* --- 0. Math Typesetting (KaTeX) --- */
+const KATEX_OPTS = {
+  delimiters: [
+    { left: "\\[", right: "\\]", display: true },
+    { left: "\\(", right: "\\)", display: false }
+  ],
+  throwOnError: false,
+  strict: false,
+  ignoredClasses: ["katex"]
+};
+function typeset(el) {
+  if (window.renderMathInElement) {
+    try { renderMathInElement(el || document.body, KATEX_OPTS); } catch (e) { /* keep text as-is */ }
+  }
+}
+
 /* --- 1. Visual Tour Figures --- */
 const FIGURES = [
   {
@@ -1737,7 +1766,7 @@ const FIGURES = [
   {
     tab: "3. Modular Taxonomy",
     sec: "§1.5 · Figure 3",
-    title: "Modular Six-Pillar Taxonomy of the Monograph",
+    title: "Modular Six-Pillar Taxonomy of the Survey",
     src: "assets/figures/fig3_taxonomy.webp",
     caption: "Decoupling target executable representation (§2), multimodal task formulation (§3), learning and search optimization (§4), agentic runtime architecture (§5), datasets and verification protocols (§6–§7), and real-world deployments & open challenges (§8–§9)."
   },
@@ -1893,7 +1922,7 @@ const REPS = [
     num: 8, band: "world", color: "indigo", sec: "§2.8",
     name: "World State & Transition Programs",
     hosts: ["trace", "video"],
-    apis: "Executable Python state machines f_code(Σ_t, a_t) + 3D structural proxy renderers",
+    apis: "Executable Python state machines \\(f_{\\mathrm{code}}(\\Sigma_t, a_t)\\) + 3D structural proxy renderers",
     runtimes: "Python sandboxes, physics/game steppers, proxy-conditioned video renderers",
     diff: "Hybrid symbolic transition + neural video rendering",
     handles: "Persistent entity IDs, off-screen inventory/logic, invariant rule assertions",
@@ -1924,12 +1953,13 @@ function filterReps(band, btn) {
       <div class="rep-kv">
         <span class="rep-k">Program forms</span><span class="rep-v">${r.apis}</span>
         <span class="rep-k">Runtimes</span><span class="rep-v">${r.runtimes}</span>
-        <span class="rep-k">Gradients &nabla;<sub>&theta;</sub>E</span><span class="rep-v">${r.diff}</span>
+        <span class="rep-k">Gradients \\( \\nabla_\\theta \\mathcal{E} \\)</span><span class="rep-v">${r.diff}</span>
         <span class="rep-k">Edit handles</span><span class="rep-v">${r.handles}</span>
         <span class="rep-k">Failure mode</span><span class="rep-v hazard">${r.hazard}</span>
       </div>
     </article>
   `).join("");
+  typeset(document.getElementById("repGrid"));
 }
 
 /* --- 3. Interactive Explorer (72 Benchmarks, 50 Corpora, 634 Papers) --- */
@@ -2019,6 +2049,7 @@ function switchExpTab(mode) {
     chipBar.innerHTML = `<span class="chip-label">Chapter:</span>` +
       chaps.map(ch => `<button type="button" class="filter-chip${ch === "all" ? " active" : ""}" onclick="setChapter('${ch}', this)">${ch === "all" ? "All Chapters" : ch}</button>`).join("");
   }
+  typeset(chipBar);
   renderExplorer(true);
 }
 
@@ -2175,7 +2206,7 @@ function renderExplorer(resetLimit) {
 
     const slice = lastFiltered.slice(0, visibleLimit);
     document.getElementById("expStatusText").textContent =
-      `Showing ${slice.length} of ${lastFiltered.length} matching works (${DB.papers.length} total in monograph bibliography)`;
+      `Showing ${slice.length} of ${lastFiltered.length} matching works (${DB.papers.length} total in the survey bibliography)`;
 
     if (lastFiltered.length > visibleLimit) {
       moreBar.style.display = "";
@@ -2196,6 +2227,7 @@ function renderExplorer(resetLimit) {
       <td>${renderLinks(p.links, idx)}</td>
     </tr>`).join("");
   }
+  typeset(tbody);
 }
 
 /* --- 4. Modals & Clipboard --- */
@@ -2242,6 +2274,7 @@ document.addEventListener("keydown", e => {
 initFigures();
 filterReps("all");
 loadDatabase();
+typeset(document.body);
 </script>
 </body>
 </html>
