@@ -46,8 +46,8 @@
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --serif: "Iowan Old Style", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-    --shadow-sm: 0 1px 3px rgba(24, 22, 31, 0.04), 0 1px 2px rgba(24, 22, 31, 0.03);
-    --shadow-md: 0 8px 28px rgba(45, 24, 68, 0.07), 0 2px 6px rgba(24, 22, 31, 0.04);
+    --shadow-sm: none;
+    --shadow-md: none;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -139,20 +139,37 @@
   }
   .nav-pill.primary:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
 
-  @media (max-width: 980px) { .nav-links { display: none; } }
+  html { scroll-padding-top: 66px; }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  @media (max-width: 900px) {
+    .nav-inner { flex-wrap: wrap; gap: 4px; }
+    .nav-links { order: 1; width: 100%; overflow-x: auto; }
+    html { scroll-padding-top: 105px; }
+  }
   @media (max-width: 560px) { .nav-pill.hide-xs { display: none; } .nav-inner { padding: 10px 16px; } }
 
-  /* Hero Header */
-  .hero-wrap {
-    background: radial-gradient(1100px 420px at 50% -80px, #f4ebf9 0%, #faf9fc 55%, #ffffff 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 28px 24px 48px;
-  }
-  .hero {
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: center;
-  }
+  /* Survey cover */
+  .hero-wrap { padding: 0 24px 48px; border-bottom: 1px solid var(--border); background: #fbfaf8; }
+  .hero { max-width: 1140px; margin: auto; }
+  .cover { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 40px; padding: clamp(36px, 6vw, 80px) 0 40px; }
+  .cover-kicker, .specimen figcaption { font: 12px/1.5 var(--mono); color: var(--subtle); }
+  .cover-kicker { margin-bottom: 18px; }
+  .paper-title { font: 500 clamp(64px, 7.4vw, 108px)/.98 var(--serif); letter-spacing: -.055em; }
+  .paper-title span { text-wrap: balance; display: block; margin-top: 16px; max-width: 570px; font: 400 clamp(23px, 2.4vw, 36px)/1.18 var(--serif); letter-spacing: -.02em; }
+  .cover-intro { text-wrap: pretty; max-width: 51ch; margin: 22px 0 26px; color: var(--muted); font-size: 16px; }
+  .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+  .cover-actions a { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 14px; }
+  .cover-actions a:first-child { padding: 10px 16px; background: var(--brand-deep); color: white; border-radius: 5px; }
+  .cover-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .specimen { text-align: center; }
+  .specimen img { display: block; width: min(88%, 340px); height: auto; margin: auto; }
+  .specimen figcaption { margin-top: 14px; }
+  .specimen i { color: var(--border-strong); margin: 0 5px; }
+  .credits { border-block: 1px solid var(--border-strong); }
+  .credits summary { cursor: pointer; font-size: 15px; padding: 13px 0; font-weight: 600; }
+  .credits small { color: var(--subtle); font: 12px var(--mono); margin-left: 12px; }
+  .credits[open] summary { margin-bottom: 16px; }
+  .credits { text-align: center; }
   .inst-strip {
     display: flex;
     flex-wrap: wrap;
@@ -174,23 +191,6 @@
   .inst-strip img.inst-sm { height: 23px; }
   .inst-strip img.inst-xs { height: 19px; }
   .inst-strip img:hover { opacity: 1; transform: translateY(-1px); }
-
-  h1.paper-title {
-    font-family: var(--serif);
-    font-size: clamp(28px, 4.1vw, 46px);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-    max-width: 980px;
-    margin: 0 auto 22px;
-    text-wrap: balance;
-  }
-  .grad-text {
-    background: linear-gradient(95deg, #6d2488 0%, #86369b 48%, #3468b2 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
 
   /* Authors & Affiliations */
   .authors-block {
@@ -237,51 +237,6 @@
   }
   .contrib-notes a { color: var(--subtle); text-decoration: underline; text-underline-offset: 2px; }
 
-  /* Hero CTA Buttons */
-  .cta-row {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 10px;
-    margin-bottom: 32px;
-  }
-  .cta-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 18px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 600;
-    border: 1px solid var(--border-strong);
-    background: var(--card);
-    color: var(--text);
-    box-shadow: var(--shadow-sm);
-    transition: all 0.16s ease;
-  }
-  .cta-btn svg { width: 16px; height: 16px; flex: none; }
-  .cta-btn:hover {
-    border-color: var(--brand);
-    color: var(--brand-deep);
-    transform: translateY(-1px);
-    box-shadow: var(--shadow-md);
-  }
-  .cta-btn.primary {
-    background: linear-gradient(135deg, #5d2173 0%, #7a3195 100%);
-    color: #fff;
-    border-color: transparent;
-  }
-  .cta-btn.primary:hover {
-    background: linear-gradient(135deg, #4d1961 0%, #6b2885 100%);
-    color: #fff;
-  }
-  .cta-btn.repo {
-    background: #18161f;
-    color: #fff;
-    border-color: #18161f;
-  }
-  .cta-btn.repo:hover { background: #2c2838; color: #fff; border-color: #2c2838; }
-
   /* Teaser Card & Metrics Strip */
   .teaser-card {
     background: var(--card);
@@ -325,40 +280,10 @@
   }
   .teaser-caption strong { color: var(--text); }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 18px;
-  }
-  .stat-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    padding: 14px 14px;
-    text-align: left;
-    box-shadow: var(--shadow-sm);
-  }
-  .stat-num {
-    font-family: var(--serif);
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.05;
-    color: var(--brand-deep);
-    font-variant-numeric: tabular-nums;
-  }
-  .stat-label {
-    margin-top: 4px;
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .stat-sub {
-    font-size: 11.5px;
-    color: var(--subtle);
-    margin-top: 2px;
-  }
-  @media (max-width: 860px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; padding: 28px 0 34px; }
+  .stat-box { border-left: 1px solid var(--border-strong); padding-left: 18px; }
+  .stat-num { font: 400 36px/1.1 var(--serif); color: var(--brand-deep); }
+  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
 
   /* Page Sections */
   .section {
@@ -421,7 +346,7 @@
     color: var(--muted);
     font-size: 14.8px;
     line-height: 1.72;
-    text-align: justify;
+    text-align: left;
     hyphens: auto;
   }
   .wall-list {
@@ -1018,18 +943,12 @@
   .p-step p { font-size: 13px; color: var(--muted); line-height: 1.52; }
 
   /* Dual Release & BibTeX */
-  .dual-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 26px;
-  }
-  @media (max-width: 780px) { .dual-cards { grid-template-columns: 1fr; } }
   .dual-card {
     background: var(--card);
     border: 1px solid var(--border-strong);
     border-radius: 12px;
     padding: 20px 22px;
+    margin-bottom: 20px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -1149,6 +1068,24 @@
     padding: 14px;
     border-radius: 8px;
   }
+  .sec-title { font-size: clamp(28px, 3.5vw, 43px); font-weight: 500; }
+  .inst-strip { border: 0; margin: 0; }
+  .exp-select, .exp-search { min-width: 0; max-width: 100%; }
+  @media (max-width: 700px) {
+    .cover { grid-template-columns: 1fr; gap: 24px; }
+    .specimen img { width: 170px; }
+    .specimen figcaption { margin-top: 6px; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
+    .stat-box { padding-left: 8px; }
+    .stat-num { font-size: 28px; }
+    .stat-label { font-size: 12px; }
+    .hero-wrap, .section { padding-inline: 16px; }
+    .abstract-grid, .rep-grid, .par-grid, .audit-grid { grid-template-columns: minmax(0, 1fr); }
+    .exp-top-tabs { flex-wrap: wrap; padding-inline: 4px; gap: 2px; }
+    .exp-tab { font-size: 13px; padding-inline: 7px; gap: 4px; }
+    .fig-canvas { min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -1168,18 +1105,17 @@
     </div>
     <nav class="nav-links" aria-label="Sections">
       <a href="#abstract">Overview</a>
-      <a href="#figures">Visual Tour</a>
+      <a href="#figures">Figures</a>
       <a href="#representations">Representations</a>
-      <a href="#paradigms">Paradigms &amp; Agents</a>
-      <a href="#explorer">Interactive Explorer</a>
-      <a href="#audit">Audit &amp; Protocol</a>
-      <a href="#citation">BibTeX</a>
+      <a href="#paradigms">Methods</a>
+      <a href="#explorer">Explorer</a>
+      <a href="#audit">Audit</a>
+      <a href="#citation">Cite</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-pill primary" href="#explorer">Explorer</a>
-      <a class="nav-pill hide-xs" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
+      <a class="nav-pill" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
         <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        Awesome-3D-Coding
+        GitHub
       </a>
     </div>
   </div>
@@ -1188,28 +1124,23 @@
 <!-- Hero Section -->
 <section class="hero-wrap" id="top">
   <div class="hero">
-    <div class="inst-strip" aria-label="Participating Institutions">
-      <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
-      <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
-      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
-      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
-      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
-      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
-      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
-      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
-      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
-      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
-      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
-      <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
-      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
-      <img src="assets/inst/eitech.png" class="inst-xs" alt="EITECH" title="Eastern Institute of Technology (EITECH)" />
-      <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
+    <div class="cover">
+      <div class="cover-copy">
+        <p class="cover-kicker">A research survey</p>
+        <h1 class="paper-title">3D Coding <span>Foundations, Representations, Methods, Benchmarks, and Applications</span></h1>
+        <p class="cover-intro">How can a program describe a shape, edit a part, or simulate a world? A survey of executable 3D representations and the models that write them.</p>
+        <div class="cover-actions">
+          <a href="#abstract">Read the overview <span aria-hidden="true">↓</span></a>
+          <a href="#explorer">Explore the data <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <figure class="specimen">
+        <img src="assets/figures/trefoil.webp" alt="A trefoil knot formed by sweeping a circular tube along a parametric curve." width="883" height="890">
+        <figcaption>Parametric geometry <i aria-hidden="true">/</i> (2, 3) torus knot</figcaption>
+      </figure>
     </div>
-
-    <h1 class="paper-title">
-      <span class="grad-text">3D Coding</span>: Foundations, Representations, Methods, Benchmarks, and Applications
-    </h1>
-
+    <details class="credits">
+      <summary>Authors &amp; affiliations <small>22 authors</small></summary>
     <div class="authors-block">
       <div>
         <span class="author">Zhe Cao<sup>1</sup></span>
@@ -1265,66 +1196,58 @@
       <sup>&ddagger;</sup>Senior advisors
     </div>
 
-    <div class="cta-row">
-      <a class="cta-btn primary" href="#abstract" title="arXiv v1 releasing Dec 2026">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Paper (arXiv Soon)
-      </a>
-      <a class="cta-btn repo" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        GitHub Repo (Awesome-3D-Coding)
-      </a>
-      <a class="cta-btn" href="#explorer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Interactive Explorer (72 Benchmarks · 634 Papers)
-      </a>
-      <a class="cta-btn" href="#figures">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Architecture Figures
-      </a>
-      <a class="cta-btn" href="#citation">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-        BibTeX
-      </a>
+    <div class="inst-strip" aria-label="Participating Institutions">
+      <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
+      <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
+      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
+      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
+      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
+      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
+      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
+      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
+      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
+      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
+      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
+      <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
+      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
+      <img src="assets/inst/eitech.png" class="inst-xs" alt="EITECH" title="Eastern Institute of Technology (EITECH)" />
+      <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
     </div>
 
+    </details>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Representation Families</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">10</div>
+        <div class="stat-label">Learning &amp; Search Paradigms</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">72</div>
+        <div class="stat-label">Audited Benchmarks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">50</div>
+        <div class="stat-label">Training Corpora</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">634</div>
+        <div class="stat-label">Surveyed Works</div>
+      </div>
+    </div>
     <div class="teaser-card">
       <div class="teaser-img-wrap" onclick="openLightbox('assets/figures/teaser.webp', 'Teaser Overview — Executable 3D representations, closed-loop code synthesis, and interactive 3D world modeling.')">
         <img src="assets/figures/teaser.webp" alt="3D Coding Teaser Figure" width="2400" height="944" />
         <span class="zoom-hint">Click to zoom</span>
       </div>
       <p class="teaser-caption">
-        <strong>From Static Surfaces to Executable 3D Worlds.</strong> Rather than collapsing spatial structure and appearance into uneditable triangle meshes, NeRFs, or Gaussian splats, <em>3D coding</em> delegates geometry, materials, articulation, and interaction rules to executable programs authored, verified, and refined inside deterministic CAD, DCC, physics, and game-engine runtimes.
+        <strong>From static surfaces to executable worlds.</strong> Programs specify geometry, materials and motion. Running them in a CAD system, physics simulator or game engine lets a model inspect and refine the result.
       </p>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num">8</div>
-        <div class="stat-label">Representation Families</div>
-        <div class="stat-sub">Sketches &amp; CAD to World State (§2)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">10</div>
-        <div class="stat-label">Learning &amp; Search Paradigms</div>
-        <div class="stat-sub">Pretraining, RLVR, Search &amp; Agents (§4–5)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">72</div>
-        <div class="stat-label">Audited Benchmarks</div>
-        <div class="stat-sub">Scored across 8 verification channels (§6–7)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">50</div>
-        <div class="stat-label">Training Corpora</div>
-        <div class="stat-sub">4 curation stages &amp; lineage units (§6)</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">634</div>
-        <div class="stat-label">Surveyed Works</div>
-        <div class="stat-sub">Searchable 1968–2026 catalog</div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1333,7 +1256,7 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">§1 · Motivation &amp; Unified Formulation</div>
-      <h2 class="sec-title">Why Executable Code Is Emerging as a Unified 3D Substrate</h2>
+      <h2 class="sec-title">Why represent 3D worlds as code?</h2>
     </div>
     <div class="abstract-grid">
       <div class="abstract-box">
@@ -1400,7 +1323,7 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">Architecture &amp; Synthesis Diagrams</div>
-      <h2 class="sec-title">Interactive Visual Tour of the Survey</h2>
+      <h2 class="sec-title">The survey in figures</h2>
       <p class="sec-desc">Explore the 10 core architecture, taxonomy, paradigm, and empirical audit figures from the paper. Click any diagram to inspect at full 2400px resolution.</p>
     </div>
 
@@ -1426,12 +1349,12 @@
   </div>
 </section>
 
-<!-- Section 3: Eight Executable Representation Ecosystems -->
+<!-- Section 3: Eight families of executable representations -->
 <section class="section" id="representations">
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">§2 · Table 2</div>
-      <h2 class="sec-title">Eight Executable Representation Ecosystems</h2>
+      <h2 class="sec-title">Eight families of executable representations</h2>
       <p class="sec-desc">Spanning 2D constrained sketches and B-rep CAD kernels to shader DAGs, articulated physics specs, interactive Web/game scenes, 4D cinematography, and persistent world-state code.</p>
     </div>
 
@@ -1451,7 +1374,7 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">§4 &amp; §5 · Table 4</div>
-      <h2 class="sec-title">Ten Learning, Optimization, and Agentic Paradigms</h2>
+      <h2 class="sec-title">Learning, search and coding agents</h2>
       <p class="sec-desc">Organizing how foundation models acquire 3D programmatic priors, align with execution verifiers via RL, search hybrid discrete–continuous spaces at test time, and close runtime loops over MCP.</p>
     </div>
 
@@ -1555,20 +1478,20 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">Interactive Database · Tables 7 &amp; 8 + Full Survey Bibliography</div>
-      <h2 class="sec-title">Benchmarks, Training Corpora &amp; Literature Explorer</h2>
+      <h2 class="sec-title">Explore the survey data</h2>
       <p class="sec-desc">Filter all 72 audited benchmarks by verification channel, inspect natural lineage units across 50 training datasets, or search 634 surveyed works (1968–2026) with one-click paper, code, and BibTeX access.</p>
     </div>
 
     <div class="explorer-shell">
       <div class="exp-top-tabs" role="tablist">
         <button class="exp-tab active" type="button" id="tabBtnBench" onclick="switchExpTab('benchmarks')">
-          Audited Benchmarks <span class="exp-count" id="cntBench">72</span>
+          Benchmarks <span class="exp-count" id="cntBench">72</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnCorp" onclick="switchExpTab('corpora')">
-          Training Datasets &amp; Corpora <span class="exp-count" id="cntCorp">50</span>
+          Corpora <span class="exp-count" id="cntCorp">50</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnPapers" onclick="switchExpTab('papers')">
-          Surveyed Literature Directory <span class="exp-count" id="cntPapers">634</span>
+          Papers <span class="exp-count" id="cntPapers">634</span>
         </button>
       </div>
 
@@ -1604,7 +1527,7 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">§7 &amp; §9 · Verification Audit, Confounders &amp; Open Frontiers</div>
-      <h2 class="sec-title">What Today&rsquo;s 72 Benchmarks Measure &mdash; and What They Miss</h2>
+      <h2 class="sec-title">What do 72 benchmarks actually measure?</h2>
       <p class="sec-desc">Auditing released evaluation harnesses reveals high execution checking but critical blind spots in mesh/B-rep topology, budget reporting, and counterfactual editability of newly synthesized programs.</p>
     </div>
 
@@ -1655,22 +1578,11 @@
   <div class="container">
     <div class="sec-header">
       <div class="sec-eyebrow">Open-Source Ecosystem &amp; Citation</div>
-      <h2 class="sec-title">Project Page, Community Repository &amp; BibTeX</h2>
+      <h2 class="sec-title">Citation and community</h2>
+      <p class="sec-desc">The arXiv preprint is forthcoming.</p>
     </div>
 
-    <div class="dual-cards">
-      <div class="dual-card">
-        <div>
-          <div class="sec-eyebrow">Project Page (You Are Here)</div>
-          <h3>halley-lab.github.io/3d-coding</h3>
-          <p style="margin-top:6px;">Dedicated companion site for the paper featuring high-resolution architecture diagrams, the 8-channel audit explorer across 72 benchmarks, 50 training corpora, and the searchable 634-paper bibliography.</p>
-        </div>
-        <div>
-          <a class="nav-pill primary" href="#explorer">Launch Interactive Explorer &uarr;</a>
-        </div>
-      </div>
-
-      <div class="dual-card">
+    <div class="dual-card">
         <div>
           <div class="sec-eyebrow">Continuously Updated GitHub Catalog</div>
           <h3>Halley-Lab / Awesome-3D-Coding</h3>
@@ -1680,7 +1592,6 @@
           <a class="nav-pill" style="background:#18161f;color:#fff;border-color:#18161f;" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">Star &amp; Browse on GitHub &rarr;</a>
           <a class="nav-pill" href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener">Submit a Paper / PR</a>
         </div>
-      </div>
     </div>
 
     <div class="bib-box">
