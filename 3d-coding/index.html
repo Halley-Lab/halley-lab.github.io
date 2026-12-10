@@ -9,13 +9,13 @@
 <meta property="og:description" content="Explore executable 3D representations, coding agents, and world models, with an audit of 71 benchmarks and an interactive catalog of 50 datasets and 650 works." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
-<meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
+<meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
 <meta name="twitter:description" content="Explore executable 3D representations, coding agents, and world models, with an audit of 71 benchmarks and an interactive catalog of 50 datasets and 650 works." />
-<meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
+<meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
 <link rel="stylesheet" href="assets/katex/katex.min.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
@@ -473,6 +473,9 @@
     background: linear-gradient(90deg, #8b2fc9 0%, #6850c8 50%, #4488d8 100%);
   }
   .teaser-img-wrap {
+    display: block;
+    width: 100%;
+    padding: 0;
     position: relative;
     border-radius: 9px;
     overflow: hidden;
@@ -480,6 +483,7 @@
     cursor: zoom-in;
     background: #fff;
   }
+  .teaser-img-wrap:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 3px; }
   .teaser-img-wrap img {
     display: block;
     width: 100%;
@@ -1492,12 +1496,12 @@
     </nav>
 
     <div class="teaser-card">
-      <div class="teaser-img-wrap" onclick="openLightbox('assets/figures/teaser.webp', '3D coding brings executable representations, code synthesis, and world modeling into one workflow.')">
-        <img src="assets/figures/teaser.webp" alt="A robot at a CAD workbench between a part drawing and a simulated 3D environment." width="2400" height="944" />
+      <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox(this.querySelector('img').currentSrc, this.querySelector('img').alt)">
+        <img src="assets/figures/teaser.webp?v=factory" alt="At a factory workbench, robots model a flange, change its bore from 8 mm to 14 mm in CadQuery, and simulate a robot arm and a 3D scene." width="2400" height="945" />
         <span class="zoom-hint">Click to zoom</span>
-      </div>
+      </button>
       <p class="teaser-caption">
-        <strong>From static surfaces to executable worlds.</strong> A drawing defines a part, a program builds it, and a simulator runs the resulting scene. Executing the code lets a model inspect the geometry and test what happens when the design changes.
+        <strong>From CAD to simulation.</strong> Changing one line of CadQuery code widens the flange bore from 8 mm to 14 mm. At the next station, executable models drive a robot arm and an interactive 3D scene.
       </p>
     </div>
 
@@ -1851,7 +1855,6 @@
   <div class="container">
     <div class="sec-header">
       <h2 class="sec-title">Citation and community</h2>
-      <p class="sec-desc">Submitted to arXiv in Computer Graphics (cs.GR).</p>
     </div>
 
     <div class="dual-card">
