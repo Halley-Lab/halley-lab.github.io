@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
-<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 training corpora, and 645 catalog entries." />
+<meta name="description" content="Explore executable 3D representations, coding agents, and world models, with an audit of 71 benchmarks and an interactive catalog of 50 datasets and 650 works." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 training corpora, and 645 catalog entries." />
+<meta property="og:description" content="Explore executable 3D representations, coding agents, and world models, with an audit of 71 benchmarks and an interactive catalog of 50 datasets and 650 works." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 645 catalog entries." />
+<meta name="twitter:description" content="Explore executable 3D representations, coding agents, and world models, with an audit of 71 benchmarks and an interactive catalog of 50 datasets and 650 works." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
 <link rel="stylesheet" href="assets/katex/katex.min.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -414,10 +414,14 @@
   }
   .affil-item sup { color: #7b2d8b; font-weight: 700; margin-right: 1px; }
   .contrib-notes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 16px;
     font-size: 12.2px;
     color: var(--faint);
   }
-  .contrib-notes a { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 2px; }
+  .contrib-notes sup { margin-right: 2px; }
 
   /* Resource links beneath the author list */
   .resource-links {
@@ -1369,21 +1373,21 @@
     <div class="inst-strip" aria-label="Participating Institutions">
       <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
       <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
-      <img src="assets/inst/eth.png" class="inst-xs" alt="ETH Zurich" title="ETH Zurich" />
-      <img src="assets/inst/ucla.png" class="inst-xs" alt="UCLA" title="University of California, Los Angeles (UCLA)" />
-      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
-      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
-      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
-      <img src="assets/inst/ruc.png" alt="Renmin University of China" title="Renmin University of China (RUC)" />
-      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
-      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
-      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
-      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
-      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
-      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
       <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
-      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
+      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
+      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
+      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
+      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
+      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
+      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
+      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
+      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
+      <img src="assets/inst/eth.png" class="inst-xs" alt="ETH Zurich" title="ETH Zurich" />
       <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
+      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
+      <img src="assets/inst/ruc.png" alt="Renmin University of China" title="Renmin University of China (RUC)" />
+      <img src="assets/inst/ucla.png" class="inst-xs" alt="UCLA" title="University of California, Los Angeles (UCLA)" />
+      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
     </div>
 
     <div class="grad-rule"></div>
@@ -1400,69 +1404,71 @@
     <div class="authors-stage">
       <div class="authors-block">
         <div>
-          <span class="author">Zhe Cao<sup>1</sup></span>
-          <span class="author">Dubing Chen<sup>2</sup></span>
-          <span class="author">Xiao Cui<sup>3</sup></span>
-          <span class="author">Guanting Dong<sup>4</sup></span>
-          <span class="author">Liaoyuan Fan<sup>5</sup></span>
-          <span class="author">Shuangkang Fang<sup>6</sup></span>
-          <span class="author">Junwei He<sup>7,&dagger;</sup></span>
-          <span class="author">Jiakui Hu<sup>8</sup></span>
-          <span class="author">Jie Huang<sup>8,9</sup></span>
-          <span class="author">Rui Huang<sup>10</sup></span>
-          <span class="author">Heyuan Li<sup>11</sup></span>
-          <span class="author">Meng Luo<sup>12</sup></span>
-          <span class="author">Hongbo Ma<sup>13,14</sup></span>
-          <span class="author">Yapeng Mi<sup>3</sup></span>
-          <span class="author">Yuanhao Su<sup>15</sup></span>
+          <span class="author">Junwei He<sup>1,*,&dagger;</sup></span>
+          <span class="author">Hongbo Ma<sup>2,3,*</sup></span>
+          <span class="author">Qinfeng Xiao<sup>4,*</sup></span>
+          <span class="author">Jiakui Hu<sup>5,*</sup></span>
+          <span class="author">Heyuan Li<sup>6,*</sup></span>
+          <span class="author">Xiangchen Yin<sup>7,*</sup></span>
+          <span class="author">Meng Luo<sup>8</sup></span>
+          <span class="author">Runyi Yang<sup>9</sup></span>
+          <span class="author">Liaoyuan Fan<sup>10</sup></span>
+          <span class="author">Yapeng Mi<sup>7</sup></span>
+          <span class="author">Song Wang<sup>11</sup></span>
+          <span class="author">Yanjun Zhao<sup>3</sup></span>
+          <span class="author">Yuanhao Su<sup>12</sup></span>
+          <span class="author">Xiao Cui<sup>7</sup></span>
+          <span class="author">Jie Huang<sup>5,13</sup></span>
+          <span class="author">Zhe Cao<sup>14</sup></span>
+          <span class="author">Dubing Chen<sup>15</sup></span>
           <span class="author">Sibo Wang<sup>16</sup></span>
-          <span class="author">Song Wang<sup>17</sup></span>
-          <span class="author">Qinfeng Xiao<sup>18</sup></span>
-          <span class="author">Runyi Yang<sup>19</sup></span>
-          <span class="author">Xiangchen Yin<sup>3</sup></span>
-          <span class="author">Yanjun Zhao<sup>14</sup></span>
+          <span class="author">Shuangkang Fang<sup>17</sup></span>
+          <span class="author">Guanting Dong<sup>18</sup></span>
+          <span class="author">Guanyu Jiang<sup>10</sup></span>
+          <span class="author">Rui Huang<sup>19</sup></span>
         </div>
         <div class="senior-row">
-          <span class="author">Xiaoguang Han<sup>11,&ddagger;</sup></span>
+          <span class="author">Yiwu Zhong<sup>5,&ddagger;</sup></span>
+          <span class="author">Xiaoguang Han<sup>6,&ddagger;</sup></span>
           <span class="author">Chenfanfu Jiang<sup>20,&ddagger;</sup></span>
-          <span class="author">Houqiang Li<sup>3,&ddagger;</sup></span>
+          <span class="author">Houqiang Li<sup>7,&ddagger;</sup></span>
+          <span class="author">Ping Luo<sup>19,&ddagger;</sup></span>
           <span class="author">Marc Pollefeys<sup>21,&ddagger;</sup></span>
-          <span class="author">Ping Luo<sup>10,&ddagger;</sup></span>
-          <span class="author">Luc Van Gool<sup>19,&ddagger;</sup></span>
+          <span class="author">Luc Van Gool<sup>9,&ddagger;</sup></span>
         </div>
       </div>
 
       <div class="affil-block">
-        <span class="affil-item"><sup>1</sup>NJU</span>
-        <span class="affil-item"><sup>2</sup>UM</span>
-        <span class="affil-item"><sup>3</sup>USTC</span>
-        <span class="affil-item"><sup>4</sup>RUC</span>
-        <span class="affil-item"><sup>5</sup>HKUST</span>
-        <span class="affil-item"><sup>6</sup>EITECH</span>
-        <span class="affil-item"><sup>7</sup>Halley-Lab</span>
-        <span class="affil-item"><sup>8</sup>PKU</span>
-        <span class="affil-item"><sup>9</sup>OpenEnvision</span>
-        <span class="affil-item"><sup>10</sup>HKU</span>
-        <span class="affil-item"><sup>11</sup>CUHK-SZ</span>
-        <span class="affil-item"><sup>12</sup>NUS</span>
-        <span class="affil-item"><sup>13</sup>THU</span>
-        <span class="affil-item"><sup>14</sup>UIUC</span>
-        <span class="affil-item"><sup>15</sup>FZU</span>
+        <span class="affil-item"><sup>1</sup>Halley-Lab</span>
+        <span class="affil-item"><sup>2</sup>THU</span>
+        <span class="affil-item"><sup>3</sup>UIUC</span>
+        <span class="affil-item"><sup>4</sup>PolyU</span>
+        <span class="affil-item"><sup>5</sup>PKU</span>
+        <span class="affil-item"><sup>6</sup>CUHK-SZ</span>
+        <span class="affil-item"><sup>7</sup>USTC</span>
+        <span class="affil-item"><sup>8</sup>NUS</span>
+        <span class="affil-item"><sup>9</sup>INSAIT</span>
+        <span class="affil-item"><sup>10</sup>HKUST</span>
+        <span class="affil-item"><sup>11</sup>ZJU</span>
+        <span class="affil-item"><sup>12</sup>FZU</span>
+        <span class="affil-item"><sup>13</sup>OpenEnvision</span>
+        <span class="affil-item"><sup>14</sup>NJU</span>
+        <span class="affil-item"><sup>15</sup>UM</span>
         <span class="affil-item"><sup>16</sup>ICT, CAS</span>
-        <span class="affil-item"><sup>17</sup>ZJU</span>
-        <span class="affil-item"><sup>18</sup>PolyU</span>
-        <span class="affil-item"><sup>19</sup>INSAIT</span>
+        <span class="affil-item"><sup>17</sup>EITECH</span>
+        <span class="affil-item"><sup>18</sup>RUC</span>
+        <span class="affil-item"><sup>19</sup>HKU</span>
         <span class="affil-item"><sup>20</sup>UCLA</span>
         <span class="affil-item"><sup>21</sup>ETH Zurich</span>
       </div>
       <div class="contrib-notes">
-        Alphabetical order (except <sup>&ddagger;</sup>) &nbsp;&middot;&nbsp;
-        <sup>&dagger;</sup>Corresponding author &nbsp;&middot;&nbsp;
-        <sup>&ddagger;</sup>Senior advisors
+        <span><sup>*</sup>Core contributors</span>
+        <span><sup>&dagger;</sup>Project lead &amp; corresponding author</span>
+        <span><sup>&ddagger;</sup>Senior advisors</span>
       </div>
     </div>
 
-    <nav class="resource-links" aria-label="Survey resources">
+    <nav class="resource-links" aria-label="Project resources">
       <a href="#abstract">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         Overview
@@ -1505,15 +1511,15 @@
         <div class="stat-label">Learning &amp; Search Paradigms</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">72</div>
+        <div class="stat-num">71</div>
         <div class="stat-label">Audited Benchmarks</div>
       </div>
       <div class="stat-box">
         <div class="stat-num">50</div>
-        <div class="stat-label">Training Corpora</div>
+        <div class="stat-label">Datasets &amp; Corpora</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">645</div>
+        <div class="stat-num">650</div>
         <div class="stat-label">Catalog Entries</div>
       </div>
     </div>
@@ -1531,7 +1537,7 @@
       <div class="abstract-box">
         <h3>Abstract</h3>
         <p>
-          Modern 3D generative models produce realistic triangle meshes, neural radiance fields, and Gaussian splats, yet these surface and volumetric outputs lack explicit structure for editing, physical simulation, and engineering manufacturing. <em>3D coding</em> represents spatial and dynamic content as executable programs, covering constrained sketches, parametric CAD histories, procedural geometry, material graphs, articulated physics descriptions, scene and animation scripts, and world-state transition code. This paper presents a unified formulation and systematic analysis of the foundations, methods, benchmarks, and applications of 3D coding. We first examine executable representations alongside generation and reconstruction from text, images, 3D shapes, and video, interactive code editing, and library induction. On the modeling side, we connect code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search with multi-turn coding agents that interact with live engines through tool interfaces and persistent Code World Models. We further audit datasets and benchmarks from mechanical CAD to interactive worlds, quantify evaluation confounders across agentic and synthetic benchmarks, and formulate counterfactual protocols that test whether generated programs remain editable. Finally, we examine deployments in computer-aided engineering, architectural digital twins, robotics, Web 3D, and visual media, and identify open problems for future research.
+          Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. <em>3D coding</em> instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.
         </p>
         <div class="wall-list">
           <div class="wall-item">
@@ -1564,7 +1570,7 @@
         <div class="eq-card teal">
           <div class="eq-head">
             <span class="eq-kicker">Closed-Loop Coding Agents &amp; MCP Harnesses</span>
-            <span class="eq-num">Eq. 20</span>
+            <span class="eq-num">Eq. 23</span>
           </div>
           <div class="eq-display">\[ o_t = \operatorname{Obs}_t\!\left(\mathcal{E}(P_t),\, x\right), \qquad P_{t+1} \sim \pi_{\mathrm{agent}}\!\left(\cdot \mid x,\, P_{1:t},\, o_{1:t}\right) \]</div>
           <p class="eq-note">
@@ -1575,7 +1581,7 @@
         <div class="eq-card indigo">
           <div class="eq-head">
             <span class="eq-kicker">Persistent code world models</span>
-            <span class="eq-num">Eq. 21</span>
+            <span class="eq-num">Eq. 24</span>
           </div>
           <div class="eq-display">\[ \begin{aligned}\Sigma_{t+1} &\sim p_{\mathrm{code}}(\cdot\mid\Sigma_t,a_t),\\ I_{t+1} &\sim p_{\mathrm{render}}(\cdot\mid\Pi(\Sigma_{t+1}),h_t^{\mathrm{vis}},c_t).\end{aligned} \]</div>
           <p class="eq-note">
@@ -1592,7 +1598,7 @@
   <div class="container">
     <div id="figureGallery" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
       <div class="gallery-heading">
-        <h2 class="sec-title" id="galleryTitle">The survey in figures</h2>
+        <h2 class="sec-title" id="galleryTitle">The paper in figures</h2>
         <span class="gallery-count" id="galleryCount">01 / 10</span>
       </div>
       <figure>
@@ -1739,20 +1745,20 @@
 <section class="section" id="explorer">
   <div class="container">
     <div class="sec-header">
-      <h2 class="sec-title">Explore the survey data</h2>
-      <p class="sec-desc">Compare benchmark checks, inspect dataset lineage, or search the literature catalog. The catalog includes 598 references cited in the paper and 47 additional works.</p>
+      <h2 class="sec-title">Explore the data</h2>
+      <p class="sec-desc">Compare benchmark checks, inspect dataset lineage, or search the literature catalog. The catalog includes 605 references cited in the paper and 45 additional works.</p>
     </div>
 
     <div class="explorer-shell">
       <div class="exp-top-tabs" role="tablist">
         <button class="exp-tab active" type="button" id="tabBtnBench" onclick="switchExpTab('benchmarks')">
-          Benchmarks <span class="exp-count" id="cntBench">72</span>
+          Benchmarks <span class="exp-count" id="cntBench">71</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnCorp" onclick="switchExpTab('corpora')">
           Corpora <span class="exp-count" id="cntCorp">50</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnPapers" onclick="switchExpTab('papers')">
-          Papers <span class="exp-count" id="cntPapers">645</span>
+          Papers <span class="exp-count" id="cntPapers">650</span>
         </button>
       </div>
 
@@ -1787,25 +1793,25 @@
 <section class="section alt" id="audit">
   <div class="container">
     <div class="sec-header">
-      <h2 class="sec-title">What do 72 benchmarks actually measure?</h2>
-      <p class="sec-desc">All 66 applicable suites check whether the output runs. Seven of the 72 suites check topology. Only CADEngBench varies parameters in a newly generated program and checks the result.</p>
+      <h2 class="sec-title">What do 71 benchmarks actually measure?</h2>
+      <p class="sec-desc">All 65 suites that produce executable programs check whether the output runs. Six of the 71 benchmarks check topology. Only CADEngBench tests a newly generated program across multiple parameter settings.</p>
     </div>
 
     <div class="audit-grid">
       <div class="audit-card">
-        <h3>Verification Channel Coverage Across 72 Benchmarks</h3>
+        <h3>Verification coverage by channel</h3>
         <div class="bar-list">
-          <div class="bar-row"><span class="bar-name">Exec (66 code suites)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">100%</span></div>
-          <div class="bar-row"><span class="bar-name">Rendered Vis (2D/VLM)</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-pct">61%</span></div>
-          <div class="bar-row"><span class="bar-name">Resting 3D Geometry</span><div class="bar-track"><div class="bar-fill" style="width:61%"></div></div><span class="bar-pct">61%</span></div>
-          <div class="bar-row"><span class="bar-name">Runtime / Physics State</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-pct">40%</span></div>
-          <div class="bar-row"><span class="bar-name">Cost / Token Efficiency</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><span class="bar-pct">39%</span></div>
-          <div class="bar-row"><span class="bar-name">Edit Supplied Code</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-pct">22%</span></div>
-          <div class="bar-row"><span class="bar-name">Mesh / B-rep Topology</span><div class="bar-track"><div class="bar-fill warn" style="width:10%"></div></div><span class="bar-pct warn">10%</span></div>
-          <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:1.39%"></div></div><span class="bar-pct warn">1 / 72*</span></div>
+          <div class="bar-row" title="65 of 65"><span class="bar-name">Execution (65 applicable)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">100%</span></div>
+          <div class="bar-row" title="44 of 71"><span class="bar-name">Rendered appearance</span><div class="bar-track"><div class="bar-fill" style="width:61.97%"></div></div><span class="bar-pct">62%</span></div>
+          <div class="bar-row" title="43 of 71"><span class="bar-name">Resting 3D geometry</span><div class="bar-track"><div class="bar-fill" style="width:60.56%"></div></div><span class="bar-pct">61%</span></div>
+          <div class="bar-row" title="29 of 71"><span class="bar-name">Runtime or physics state</span><div class="bar-track"><div class="bar-fill" style="width:40.85%"></div></div><span class="bar-pct">41%</span></div>
+          <div class="bar-row" title="27 of 71"><span class="bar-name">Cost or efficiency</span><div class="bar-track"><div class="bar-fill" style="width:38.03%"></div></div><span class="bar-pct">38%</span></div>
+          <div class="bar-row" title="15 of 71"><span class="bar-name">Edits to supplied code</span><div class="bar-track"><div class="bar-fill" style="width:21.13%"></div></div><span class="bar-pct">21%</span></div>
+          <div class="bar-row" title="6 of 71"><span class="bar-name">Mesh or B-rep topology</span><div class="bar-track"><div class="bar-fill warn" style="width:8.45%"></div></div><span class="bar-pct warn">8%</span></div>
+          <div class="bar-row" title="1 of 71"><span class="bar-name">Counterfactual edits*</span><div class="bar-track"><div class="bar-fill warn" style="width:1.41%"></div></div><span class="bar-pct warn">1 / 71*</span></div>
         </div>
         <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
-          *Partial coverage: CADEngBench rebuilds each generated program at several parameter settings. DepthBenchCAD and PhysCodeGym provide domain-specific perturbation tests outside this 72-suite audit.
+          *Partial coverage: CADEngBench rebuilds each generated program at several parameter settings. DepthBenchCAD and PhysCodeGym provide domain-specific perturbation tests outside this 71-suite audit.
         </p>
         <p style="margin-top:10px;font-size:13px;color:var(--muted);">
           <strong>Four factors change how scores should be read.</strong> Averaging only successful runs changes the test population. Access to target dimensions can improve a score even with the same agent. Edits from the same template are correlated. Rescaling or rotating a part before scoring can hide errors in size or orientation.
@@ -1845,7 +1851,7 @@
   <div class="container">
     <div class="sec-header">
       <h2 class="sec-title">Citation and community</h2>
-      <p class="sec-desc">The arXiv preprint is forthcoming.</p>
+      <p class="sec-desc">Submitted to arXiv in Computer Graphics (cs.GR).</p>
     </div>
 
     <div class="dual-card">
@@ -1862,12 +1868,11 @@
 
     <div class="bib-box">
       <button type="button" class="copy-btn" onclick="copyMainBib(this)">Copy BibTeX</button>
-<pre id="mainBibtex">@article{cao20263dcoding,
-  title   = {3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
-  author  = {Cao, Zhe and Chen, Dubing and Cui, Xiao and Dong, Guanting and Fan, Liaoyuan and Fang, Shuangkang and He, Junwei and Hu, Jiakui and Huang, Jie and Huang, Rui and Li, Heyuan and Luo, Meng and Ma, Hongbo and Mi, Yapeng and Su, Yuanhao and Wang, Sibo and Wang, Song and Xiao, Qinfeng and Yang, Runyi and Yin, Xiangchen and Zhao, Yanjun and Han, Xiaoguang and Jiang, Chenfanfu and Li, Houqiang and Pollefeys, Marc and Luo, Ping and Van Gool, Luc},
-  journal = {arXiv preprint},
-  year    = {2026},
-  url     = {https://halley-lab.github.io/3d-coding/}
+<pre id="mainBibtex">@misc{he20263dcoding,
+  title  = {{3D Coding}: Foundations, Representations, Methods, Benchmarks, and Applications},
+  author = {He, Junwei and Ma, Hongbo and Xiao, Qinfeng and Hu, Jiakui and Li, Heyuan and Yin, Xiangchen and Luo, Meng and Yang, Runyi and Fan, Liaoyuan and Mi, Yapeng and Wang, Song and Zhao, Yanjun and Su, Yuanhao and Cui, Xiao and Huang, Jie and Cao, Zhe and Chen, Dubing and Wang, Sibo and Fang, Shuangkang and Dong, Guanting and Jiang, Guanyu and Huang, Rui and Zhong, Yiwu and Han, Xiaoguang and Jiang, Chenfanfu and Li, Houqiang and Luo, Ping and Pollefeys, Marc and Van Gool, Luc},
+  year   = {2026},
+  url    = {https://halley-lab.github.io/3d-coding/}
 }</pre>
     </div>
   </div>
@@ -1931,17 +1936,17 @@ const FIGURES = [
   {
     title: "3D coding from input to verification",
     src: "assets/figures/landscape.webp",
-    caption: "Follow a generation, reconstruction, or editing request through four ways of writing a program. Five examples show what those programs produce, where they run, and how the outputs can be tested."
+    caption: "Follow a generation, reconstruction, or editing request from input to running code. Five examples pair each program with its output and runtime, from a CAD kernel cutting a bore to a simulator moving a joint."
   },
   {
     title: "From symbolic CAD to agents and world models",
     src: "assets/figures/fig2_roadmap.webp",
-    caption: "The timeline tracks symbolic modeling (1968–2016), learned domain-specific programs (2017–2022), native host code (2023–2024), and agents and world models (2025–2026). The publication chart counts 36 works in 2023 and 123 in 2026 in the plotted corpus."
+    caption: "The timeline tracks symbolic modeling (1968–2016), learned domain-specific programs (2017–2022), native host code (2023–2024), and agents and world models (2025–2026). The chart tracks 601 references by publication year, including 46 works in 2023 and 260 in 2026."
   },
   {
-    title: "How the survey organizes 3D coding",
+    title: "A taxonomy of 3D coding",
     src: "assets/figures/fig3_taxonomy.webp",
-    caption: "Six panels connect executable representations and task definitions to learning, runtime agents, verification, and applications. A task such as editing a CAD part can use several learning methods and can be evaluated with several checks."
+    caption: "The tree starts with a program and the host that executes it. Its six branches connect representations and tasks to learning methods, agents, evaluation, and applications. The leaves give examples such as CAD-Recode, CodeWM, and WorldBench."
   },
   {
     title: "What each program can control",
@@ -1966,12 +1971,12 @@ const FIGURES = [
   {
     title: "How benchmark failures guide data collection",
     src: "assets/figures/sec6_data_bench_flywheel.webp",
-    caption: "Across six domains, the audit connects 72 benchmark suites to 50 training corpora. A single seed can produce many examples: VLMaterial has about 335 derivatives per lineage unit. The final panel shows why splits and uncertainty estimates should account for shared origins."
+    caption: "Across six domains, 71 benchmarks reveal problems that guide the curation of 50 datasets. For CAD, failures on unseen part families point to gaps in training data. The next evaluation holds out entire families to test whether the update helped."
   },
   {
     title: "What the harness measures",
     src: "assets/figures/fig6_empirical_audit.webp",
-    caption: "Only one of 72 benchmarks partially tests edits to newly inferred code. On 3DCodeBench, an agent raises execution rates for nine backbones, yet mean SigLIP-2 on executable outputs falls for eight. A separate 3DHarnessBench ablation shows how much access to target measurements changes the score."
+    caption: "Only one of 71 benchmarks partially tests edits to newly inferred code. On 3DCodeBench, an agent raises execution rates for nine backbones, yet mean SigLIP-2 on executable outputs falls for eight. A separate 3DHarnessBench ablation shows how much access to target measurements changes the score."
   },
   {
     title: "A resize reveals a hidden design error",
@@ -2054,8 +2059,8 @@ const REPS = [
     apis: "Constrained CAD sketches, SVG paths, TikZ / PGF diagrams",
     runtimes: "Onshape/SolveSpace, browser/Cairo, LaTeX",
     transfer: "High (XML/TeX)",
-    diff: "Diff. vector (DiffVG)",
-    handles: "Coincidence/tangent constraints, Bezier handles, diagram nodes",
+    diff: "Vector rasterization (DiffVG)",
+    handles: "Coincidence/tangent constraints, Bézier handles, diagram nodes",
     hazard: "Over-constrained loops fail solver; ungrouped raw paths hinder edits."
   },
   {
@@ -2183,7 +2188,7 @@ function filterReps(band, btn) {
   typeset(document.getElementById("repGrid"));
 }
 
-/* --- 3. Interactive Explorer (72 Benchmarks, 50 Corpora, 645 Catalog Entries) --- */
+/* --- 3. Interactive Explorer --- */
 let DB = { benchmarks: [], corpora: [], papers: [] };
 let expMode = "benchmarks";
 let activeChannels = new Set();
@@ -2236,7 +2241,7 @@ function switchExpTab(mode) {
   activeTopic = "all";
 
   if (mode === "benchmarks") {
-    search.placeholder = "Search 72 benchmarks by name, host (Blender, CadQuery, Three.js, URDF...), task, or bottleneck...";
+    search.placeholder = "Search benchmarks by name, host, task, or bottleneck…";
     const tiers = [...new Set(DB.benchmarks.map(b => b.tier))];
     sel1.innerHTML = `<option value="all">All 6 Benchmark Tiers (${DB.benchmarks.length})</option>` +
       tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
@@ -2245,7 +2250,7 @@ function switchExpTab(mode) {
     chipBar.innerHTML = `<span class="chip-label">Require Channel:</span>` +
       CH_KEYS.map(c => `<button type="button" class="filter-chip" title="${esc(c.tip)}" onclick="toggleChannel('${c.k}', this)">${c.label}</button>`).join("");
   } else if (mode === "corpora") {
-    search.placeholder = "Search 50 training corpora by name, format, downstream benchmark, or natural lineage unit...";
+    search.placeholder = "Search datasets by name, format, benchmark, or lineage…";
     const tiers = [...new Set(DB.corpora.map(c => c.tier))];
     sel1.innerHTML = `<option value="all">All Dataset Domains (${DB.corpora.length})</option>` +
       tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
