@@ -151,16 +151,16 @@
   /* Survey cover */
   .hero-wrap { padding: 0 24px 48px; border-bottom: 1px solid var(--border); background: #fbfaf8; }
   .hero { max-width: 1140px; margin: auto; }
-  .cover { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 36px; padding: clamp(32px, 5vw, 68px) 0 36px; }
-  .cover-kicker { font: 12px/1.5 var(--mono); color: var(--subtle); }
-  .cover-kicker { margin-bottom: 18px; }
-  .paper-title { font: 500 clamp(64px, 7.4vw, 108px)/.98 var(--serif); letter-spacing: -.055em; }
-  .cover-intro { text-wrap: pretty; max-width: 51ch; margin: 22px 0 26px; color: var(--muted); font-size: 16px; }
+  .cover { display: grid; grid-template-columns: minmax(0, 1fr) 204px; align-items: center; gap: 36px; padding: clamp(34px, 5.2vw, 68px) 0 36px; }
+  .cover-kicker { font: 12px/1.5 var(--mono); color: var(--subtle); margin-bottom: 14px; }
+  .paper-title { font: 600 clamp(72px, 8.6vw, 118px)/.96 var(--serif); letter-spacing: -.05em; }
+  .paper-subtitle { display: block; margin-top: 12px; font: 500 clamp(20px, 2.25vw, 28px)/1.24 var(--serif); letter-spacing: -.015em; color: var(--text); text-wrap: balance; }
+  .cover-intro { text-wrap: pretty; max-width: 60ch; margin: 18px 0 24px; color: var(--muted); font-size: 16px; }
   .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
   .cover-actions a { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 14px; }
   .cover-actions a:first-child { padding: 10px 16px; background: var(--brand-deep); color: white; border-radius: 5px; }
   .cover-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .cover-figure { width: 100%; max-width: 575px; margin: 0 auto; }
+  .cover-figure { width: 204px; flex: none; margin: 0; justify-self: end; }
   .cover-figure img { display: block; width: 100%; height: auto; }
   .credits { border-block: 1px solid var(--border-strong); }
   .credits summary { cursor: pointer; font-size: 15px; padding: 13px 0; font-weight: 600; }
@@ -1068,7 +1068,8 @@
   .inst-strip { border: 0; margin: 0; }
   .exp-select, .exp-search { min-width: 0; max-width: 100%; }
   @media (max-width: 700px) {
-    .cover { grid-template-columns: 1fr; gap: 24px; }
+    .cover { grid-template-columns: 1fr; gap: 18px; }
+    .cover-figure { width: 136px; justify-self: start; order: -1; }
     .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
     .stat-box { padding-left: 8px; }
     .stat-num { font-size: 28px; }
@@ -1121,7 +1122,7 @@
     <div class="cover">
       <div class="cover-copy">
         <p class="cover-kicker">A research survey</p>
-        <h1 class="paper-title">3D Coding</h1>
+        <h1 class="paper-title">3D Coding<span class="paper-subtitle">Foundations, Representations, Methods, Benchmarks, and Applications</span></h1>
         <p class="cover-intro">A survey of how models write and edit programs that build 3D shapes, scenes, and interactive worlds.</p>
         <div class="cover-actions">
           <a href="#abstract">Read the overview <span aria-hidden="true">↓</span></a>
