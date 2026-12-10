@@ -151,7 +151,7 @@
   /* Survey cover */
   .hero-wrap { padding: 0 24px 48px; border-bottom: 1px solid var(--border); background: #fbfaf8; }
   .hero { max-width: 1140px; margin: auto; }
-  .cover { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 40px; padding: clamp(36px, 6vw, 80px) 0 40px; }
+  .cover { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 36px; padding: clamp(32px, 5vw, 68px) 0 36px; }
   .cover-kicker { font: 12px/1.5 var(--mono); color: var(--subtle); }
   .cover-kicker { margin-bottom: 18px; }
   .paper-title { font: 500 clamp(64px, 7.4vw, 108px)/.98 var(--serif); letter-spacing: -.055em; }
@@ -160,10 +160,8 @@
   .cover-actions a { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 14px; }
   .cover-actions a:first-child { padding: 10px 16px; background: var(--brand-deep); color: white; border-radius: 5px; }
   .cover-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .lamp-figure { width: 100%; max-width: 640px; margin: auto; }
-  .lamp-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
-  .lamp-figure figcaption { margin-top: 10px; font: 13px/1.5 var(--mono); color: #344d45; text-align: center; }
-  .lamp-figure figcaption span { color: #a23d1b; }
+  .cover-figure { width: 100%; max-width: 575px; margin: 0 auto; }
+  .cover-figure img { display: block; width: 100%; height: auto; }
   .credits { border-block: 1px solid var(--border-strong); }
   .credits summary { cursor: pointer; font-size: 15px; padding: 13px 0; font-weight: 600; }
   .credits small { color: var(--subtle); font: 12px var(--mono); margin-left: 12px; }
@@ -1130,39 +1128,43 @@
           <a href="#explorer">Explore the data <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="lamp-figure">
-        <img src="assets/figures/procedural-lamp.webp" alt="The same table lamp shown as a wireframe and a shaded orange model." width="1160" height="558">
-        <figcaption><code><span>rotate_extrude()</span> polygon(profile);</code></figcaption>
+      <figure class="cover-figure">
+        <img src="assets/figures/hero-workbench.webp" alt="A pearl-white and violet coding robot inspecting a mechanical CAD flange transitioning from a glowing cobalt-blue parametric wireframe into brushed stainless steel." width="1018" height="781">
       </figure>
     </div>
     <details class="credits">
-      <summary>Authors &amp; affiliations <small>22 authors</small></summary>
+      <summary>Authors &amp; affiliations <small>27 authors</small></summary>
     <div class="authors-block">
       <div>
         <span class="author">Zhe Cao<sup>1</sup></span>
         <span class="author">Dubing Chen<sup>2</sup></span>
         <span class="author">Xiao Cui<sup>3</sup></span>
-        <span class="author">Liaoyuan Fan<sup>4</sup></span>
-        <span class="author">Shuangkang Fang<sup>5</sup></span>
-        <span class="author">Junwei He<sup>6,&dagger;</sup></span>
-        <span class="author">Jiakui Hu<sup>7</sup></span>
-        <span class="author">Jie Huang<sup>7,8</sup></span>
-        <span class="author">Heyuan Li<sup>9</sup></span>
-        <span class="author">Meng Luo<sup>10</sup></span>
-        <span class="author">Hongbo Ma<sup>11,12</sup></span>
+        <span class="author">Guanting Dong<sup>4</sup></span>
+        <span class="author">Liaoyuan Fan<sup>5</sup></span>
+        <span class="author">Shuangkang Fang<sup>6</sup></span>
+        <span class="author">Junwei He<sup>7,&dagger;</sup></span>
+        <span class="author">Jiakui Hu<sup>8</sup></span>
+        <span class="author">Jie Huang<sup>8,9</sup></span>
+        <span class="author">Rui Huang<sup>10</sup></span>
+        <span class="author">Heyuan Li<sup>11</sup></span>
+        <span class="author">Meng Luo<sup>12</sup></span>
+        <span class="author">Hongbo Ma<sup>13,14</sup></span>
         <span class="author">Yapeng Mi<sup>3</sup></span>
-        <span class="author">Yuanhao Su<sup>13</sup></span>
-        <span class="author">Sibo Wang<sup>14</sup></span>
-        <span class="author">Song Wang<sup>15</sup></span>
-        <span class="author">Qinfeng Xiao<sup>16</sup></span>
-        <span class="author">Runyi Yang<sup>17</sup></span>
+        <span class="author">Yuanhao Su<sup>15</sup></span>
+        <span class="author">Sibo Wang<sup>16</sup></span>
+        <span class="author">Song Wang<sup>17</sup></span>
+        <span class="author">Qinfeng Xiao<sup>18</sup></span>
+        <span class="author">Runyi Yang<sup>19</sup></span>
         <span class="author">Xiangchen Yin<sup>3</sup></span>
-        <span class="author">Yanjun Zhao<sup>12</sup></span>
+        <span class="author">Yanjun Zhao<sup>14</sup></span>
       </div>
       <div class="senior-row">
+        <span class="author">Xiaoguang Han<sup>11,&ddagger;</sup></span>
+        <span class="author">Chenfanfu Jiang<sup>20,&ddagger;</sup></span>
         <span class="author">Houqiang Li<sup>3,&ddagger;</sup></span>
-        <span class="author">Ping Luo<sup>18,&ddagger;</sup></span>
-        <span class="author">Luc Van Gool<sup>17,&ddagger;</sup></span>
+        <span class="author">Marc Pollefeys<sup>21,&ddagger;</sup></span>
+        <span class="author">Ping Luo<sup>10,&ddagger;</sup></span>
+        <span class="author">Luc Van Gool<sup>19,&ddagger;</sup></span>
       </div>
     </div>
 
@@ -1170,21 +1172,24 @@
       <span class="affil-item"><sup>1</sup>NJU</span>
       <span class="affil-item"><sup>2</sup>UM</span>
       <span class="affil-item"><sup>3</sup>USTC</span>
-      <span class="affil-item"><sup>4</sup>HKUST</span>
-      <span class="affil-item"><sup>5</sup>EITECH</span>
-      <span class="affil-item"><sup>6</sup>Halley-Lab</span>
-      <span class="affil-item"><sup>7</sup>PKU</span>
-      <span class="affil-item"><sup>8</sup>OpenEnvision</span>
-      <span class="affil-item"><sup>9</sup>CUHK-SZ</span>
-      <span class="affil-item"><sup>10</sup>NUS</span>
-      <span class="affil-item"><sup>11</sup>THU</span>
-      <span class="affil-item"><sup>12</sup>UIUC</span>
-      <span class="affil-item"><sup>13</sup>FZU</span>
-      <span class="affil-item"><sup>14</sup>ICT, CAS</span>
-      <span class="affil-item"><sup>15</sup>ZJU</span>
-      <span class="affil-item"><sup>16</sup>PolyU</span>
-      <span class="affil-item"><sup>17</sup>INSAIT</span>
-      <span class="affil-item"><sup>18</sup>HKU</span>
+      <span class="affil-item"><sup>4</sup>RUC</span>
+      <span class="affil-item"><sup>5</sup>HKUST</span>
+      <span class="affil-item"><sup>6</sup>EITECH</span>
+      <span class="affil-item"><sup>7</sup>Halley-Lab</span>
+      <span class="affil-item"><sup>8</sup>PKU</span>
+      <span class="affil-item"><sup>9</sup>OpenEnvision</span>
+      <span class="affil-item"><sup>10</sup>HKU</span>
+      <span class="affil-item"><sup>11</sup>CUHK-SZ</span>
+      <span class="affil-item"><sup>12</sup>NUS</span>
+      <span class="affil-item"><sup>13</sup>THU</span>
+      <span class="affil-item"><sup>14</sup>UIUC</span>
+      <span class="affil-item"><sup>15</sup>FZU</span>
+      <span class="affil-item"><sup>16</sup>ICT, CAS</span>
+      <span class="affil-item"><sup>17</sup>ZJU</span>
+      <span class="affil-item"><sup>18</sup>PolyU</span>
+      <span class="affil-item"><sup>19</sup>INSAIT</span>
+      <span class="affil-item"><sup>20</sup>UCLA</span>
+      <span class="affil-item"><sup>21</sup>ETH Zurich</span>
     </div>
     <div class="contrib-notes">
       Alphabetical order (except <sup>&ddagger;</sup>) &nbsp;&middot;&nbsp;
@@ -1195,9 +1200,12 @@
     <div class="inst-strip" aria-label="Participating Institutions">
       <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
       <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
+      <img src="assets/inst/eth.png" class="inst-xs" alt="ETH Zurich" title="ETH Zurich" />
+      <img src="assets/inst/ucla.png" class="inst-xs" alt="UCLA" title="University of California, Los Angeles (UCLA)" />
       <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
       <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
       <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
+      <img src="assets/inst/ruc.png" alt="Renmin University of China" title="Renmin University of China (RUC)" />
       <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
       <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
       <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
@@ -1206,7 +1214,6 @@
       <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
       <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
       <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
-      <img src="assets/inst/eitech.png" class="inst-xs" alt="EITECH" title="Eastern Institute of Technology (EITECH)" />
       <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
     </div>
 
@@ -1587,7 +1594,7 @@
       <button type="button" class="copy-btn" onclick="copyMainBib(this)">Copy BibTeX</button>
 <pre id="mainBibtex">@article{cao20263dcoding,
   title   = {3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
-  author  = {Cao, Zhe and Chen, Dubing and Cui, Xiao and Fan, Liaoyuan and Fang, Shuangkang and He, Junwei and Hu, Jiakui and Huang, Jie and Li, Heyuan and Luo, Meng and Ma, Hongbo and Mi, Yapeng and Su, Yuanhao and Wang, Sibo and Wang, Song and Xiao, Qinfeng and Yang, Runyi and Yin, Xiangchen and Zhao, Yanjun and Li, Houqiang and Luo, Ping and Van Gool, Luc},
+  author  = {Cao, Zhe and Chen, Dubing and Cui, Xiao and Dong, Guanting and Fan, Liaoyuan and Fang, Shuangkang and He, Junwei and Hu, Jiakui and Huang, Jie and Huang, Rui and Li, Heyuan and Luo, Meng and Ma, Hongbo and Mi, Yapeng and Su, Yuanhao and Wang, Sibo and Wang, Song and Xiao, Qinfeng and Yang, Runyi and Yin, Xiangchen and Zhao, Yanjun and Han, Xiaoguang and Jiang, Chenfanfu and Li, Houqiang and Pollefeys, Marc and Luo, Ping and Van Gool, Luc},
   journal = {arXiv preprint},
   year    = {2026},
   url     = {https://halley-lab.github.io/3d-coding/}
