@@ -151,20 +151,19 @@
   /* Survey cover */
   .hero-wrap { padding: 0 24px 48px; border-bottom: 1px solid var(--border); background: #fbfaf8; }
   .hero { max-width: 1140px; margin: auto; }
-  .cover { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; gap: 40px; padding: clamp(36px, 6vw, 80px) 0 40px; }
-  .cover-kicker, .specimen figcaption { font: 12px/1.5 var(--mono); color: var(--subtle); }
+  .cover { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 40px; padding: clamp(36px, 6vw, 80px) 0 40px; }
+  .cover-kicker { font: 12px/1.5 var(--mono); color: var(--subtle); }
   .cover-kicker { margin-bottom: 18px; }
   .paper-title { font: 500 clamp(64px, 7.4vw, 108px)/.98 var(--serif); letter-spacing: -.055em; }
-  .paper-title span { text-wrap: balance; display: block; margin-top: 16px; max-width: 570px; font: 400 clamp(23px, 2.4vw, 36px)/1.18 var(--serif); letter-spacing: -.02em; }
   .cover-intro { text-wrap: pretty; max-width: 51ch; margin: 22px 0 26px; color: var(--muted); font-size: 16px; }
   .cover-actions { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
   .cover-actions a { display: inline-flex; align-items: center; gap: 12px; padding: 10px 0; font-weight: 600; font-size: 14px; }
   .cover-actions a:first-child { padding: 10px 16px; background: var(--brand-deep); color: white; border-radius: 5px; }
   .cover-actions a:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .specimen { text-align: center; }
-  .specimen img { display: block; width: min(88%, 340px); height: auto; margin: auto; }
-  .specimen figcaption { margin-top: 14px; }
-  .specimen i { color: var(--border-strong); margin: 0 5px; }
+  .lamp-figure { width: 100%; max-width: 640px; margin: auto; }
+  .lamp-figure img { display: block; width: 100%; height: auto; border-radius: 5px; }
+  .lamp-figure figcaption { margin-top: 10px; font: 13px/1.5 var(--mono); color: #344d45; text-align: center; }
+  .lamp-figure figcaption span { color: #a23d1b; }
   .credits { border-block: 1px solid var(--border-strong); }
   .credits summary { cursor: pointer; font-size: 15px; padding: 13px 0; font-weight: 600; }
   .credits small { color: var(--subtle); font: 12px var(--mono); margin-left: 12px; }
@@ -587,7 +586,6 @@
   .rep-num.ochre { background: var(--ochre); }
   .rep-num.indigo { background: var(--indigo); }
   .rep-card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-  .rep-sec { font-family: var(--mono); font-size: 11.5px; color: var(--subtle); }
   .host-icons { display: flex; align-items: center; gap: 6px; flex: none; }
   .host-icons img { height: 20px; width: auto; max-width: 28px; object-fit: contain; }
   .rep-kv {
@@ -1073,8 +1071,6 @@
   .exp-select, .exp-search { min-width: 0; max-width: 100%; }
   @media (max-width: 700px) {
     .cover { grid-template-columns: 1fr; gap: 24px; }
-    .specimen img { width: 170px; }
-    .specimen figcaption { margin-top: 6px; }
     .stats-grid { grid-template-columns: repeat(3, 1fr); gap: 16px 8px; }
     .stat-box { padding-left: 8px; }
     .stat-num { font-size: 28px; }
@@ -1127,16 +1123,16 @@
     <div class="cover">
       <div class="cover-copy">
         <p class="cover-kicker">A research survey</p>
-        <h1 class="paper-title">3D Coding <span>Foundations, Representations, Methods, Benchmarks, and Applications</span></h1>
-        <p class="cover-intro">How can a program describe a shape, edit a part, or simulate a world? A survey of executable 3D representations and the models that write them.</p>
+        <h1 class="paper-title">3D Coding</h1>
+        <p class="cover-intro">A survey of how models write and edit programs that build 3D shapes, scenes, and interactive worlds.</p>
         <div class="cover-actions">
           <a href="#abstract">Read the overview <span aria-hidden="true">↓</span></a>
           <a href="#explorer">Explore the data <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <figure class="specimen">
-        <img src="assets/figures/trefoil.webp" alt="A trefoil knot formed by sweeping a circular tube along a parametric curve." width="883" height="890">
-        <figcaption>Parametric geometry <i aria-hidden="true">/</i> (2, 3) torus knot</figcaption>
+      <figure class="lamp-figure">
+        <img src="assets/figures/procedural-lamp.webp" alt="The same table lamp shown as a wireframe and a shaded orange model." width="1160" height="558">
+        <figcaption><code><span>rotate_extrude()</span> polygon(profile);</code></figcaption>
       </figure>
     </div>
     <details class="credits">
@@ -1255,7 +1251,6 @@
 <section class="section" id="abstract">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">§1 · Motivation &amp; Unified Formulation</div>
       <h2 class="sec-title">Why represent 3D worlds as code?</h2>
     </div>
     <div class="abstract-grid">
@@ -1284,7 +1279,7 @@
         <div class="eq-card">
           <div class="eq-head">
             <span class="eq-kicker">Executable Spatial Programs &amp; Host Semantics</span>
-            <span class="eq-num">Eq. 1 &middot; §1.2</span>
+            <span class="eq-num">Eq. 1</span>
           </div>
           <div class="eq-display">\[ \mathcal{E}\!\left(P(\mathcal{S},\, \theta,\, t)\right) \;=\; \left(G,\; \mathcal{M},\; \Sigma\right) \]</div>
           <p class="eq-note">
@@ -1295,7 +1290,7 @@
         <div class="eq-card teal">
           <div class="eq-head">
             <span class="eq-kicker">Closed-Loop Coding Agents &amp; MCP Harnesses</span>
-            <span class="eq-num">Eq. 20 &middot; §5.2</span>
+            <span class="eq-num">Eq. 20</span>
           </div>
           <div class="eq-display">\[ o_t = \operatorname{Obs}_t\!\left(\mathcal{E}(P_t),\, x\right), \qquad P_{t+1} \sim \pi_{\mathrm{agent}}\!\left(\cdot \mid x,\, P_{1:t},\, o_{1:t}\right) \]</div>
           <p class="eq-note">
@@ -1306,7 +1301,7 @@
         <div class="eq-card indigo">
           <div class="eq-head">
             <span class="eq-kicker">Persistent Code World Models (&ldquo;World Brain&rdquo;)</span>
-            <span class="eq-num">Eq. 21 &middot; §5.5</span>
+            <span class="eq-num">Eq. 21</span>
           </div>
           <div class="eq-display">\[ \Sigma_{t+1} = f_{\mathrm{code}}\!\left(\Sigma_t,\, a_t\right), \qquad I_{t+1} = \mathcal{R}_{\mathrm{render}}\!\left(\Pi(\Sigma_{t+1})\right) \]</div>
           <p class="eq-note">
@@ -1322,7 +1317,6 @@
 <section class="section alt" id="figures">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">Architecture &amp; Synthesis Diagrams</div>
       <h2 class="sec-title">The survey in figures</h2>
       <p class="sec-desc">Explore the 10 core architecture, taxonomy, paradigm, and empirical audit figures from the paper. Click any diagram to inspect at full 2400px resolution.</p>
     </div>
@@ -1332,7 +1326,7 @@
     <div class="fig-stage">
       <div class="fig-stage-top">
         <div class="fig-meta-title">
-          <span class="fig-badge" id="figSecBadge">§1</span>
+          <span class="fig-badge" id="figSecBadge">Figure 1</span>
           <h3 id="figTitle">End-to-End Landscape of 3D Coding</h3>
         </div>
         <div class="fig-nav-btns">
@@ -1353,16 +1347,15 @@
 <section class="section" id="representations">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">§2 · Table 2</div>
       <h2 class="sec-title">Eight families of executable representations</h2>
       <p class="sec-desc">Spanning 2D constrained sketches and B-rep CAD kernels to shader DAGs, articulated physics specs, interactive Web/game scenes, 4D cinematography, and persistent world-state code.</p>
     </div>
 
     <div class="band-filters" id="repFilters">
       <button class="filter-chip active" type="button" onclick="filterReps('all', this)">All 8 Ecosystems</button>
-      <button class="filter-chip" type="button" onclick="filterReps('geom', this)">Geometric &amp; Solid Construction (§2.1–2.3)</button>
-      <button class="filter-chip" type="button" onclick="filterReps('phys', this)">Appearance, Articulation &amp; Physics (§2.4–2.5)</button>
-      <button class="filter-chip" type="button" onclick="filterReps('world', this)">Scenes, 4D Animation &amp; World State (§2.6–2.8)</button>
+      <button class="filter-chip" type="button" onclick="filterReps('geom', this)">Geometric &amp; Solid Construction</button>
+      <button class="filter-chip" type="button" onclick="filterReps('phys', this)">Appearance, Articulation &amp; Physics</button>
+      <button class="filter-chip" type="button" onclick="filterReps('world', this)">Scenes, 4D Animation &amp; World State</button>
     </div>
 
     <div class="rep-grid" id="repGrid"></div>
@@ -1373,7 +1366,6 @@
 <section class="section alt" id="paradigms">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">§4 &amp; §5 · Table 4</div>
       <h2 class="sec-title">Learning, search and coding agents</h2>
       <p class="sec-desc">Organizing how foundation models acquire 3D programmatic priors, align with execution verifiers via RL, search hybrid discrete–continuous spaces at test time, and close runtime loops over MCP.</p>
     </div>
@@ -1381,7 +1373,7 @@
     <div class="par-grid">
       <div class="par-group">
         <div class="par-group-head">
-          <h3>I. Pretraining, SFT &amp; Distillation (§4.1–4.2)</h3>
+          <h3>Pretraining, SFT &amp; Distillation</h3>
           <span class="fig-badge">Feed-Forward O(1)</span>
         </div>
         <div class="par-list">
@@ -1405,7 +1397,7 @@
 
       <div class="par-group">
         <div class="par-group-head">
-          <h3>II. Execution RL &amp; Post-Training (§4.3)</h3>
+          <h3>Execution RL &amp; Post-Training</h3>
           <span class="fig-badge">Verifiable Rewards</span>
         </div>
         <div class="par-list">
@@ -1429,7 +1421,7 @@
 
       <div class="par-group">
         <div class="par-group-head">
-          <h3>III. Differentiable &amp; Symbolic Search (§4.4)</h3>
+          <h3>Differentiable &amp; Symbolic Search</h3>
           <span class="fig-badge">Test-Time Scaling</span>
         </div>
         <div class="par-list">
@@ -1453,17 +1445,17 @@
 
       <div class="par-group">
         <div class="par-group-head">
-          <h3>IV. Coding Agents &amp; World Models (§5)</h3>
+          <h3>Coding Agents &amp; World Models</h3>
           <span class="fig-badge">Closed-Loop O(T)</span>
         </div>
         <div class="par-list">
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">\(O(T)\) turns</span></div>
-            <div class="par-desc">Spatial plan graphs (§5.1), live MCP tool inspection (§5.2), API RAG &amp; MDL macro libraries (§5.3), and multi-agent studios (§5.4) lift execution pass rates toward 98–100%.</div>
+            <div class="par-desc">Spatial plan graphs, live MCP tool inspection, API RAG &amp; MDL macro libraries, and multi-agent studios lift execution pass rates toward 98–100%.</div>
             <div class="par-sys"><strong>Systems:</strong> MCP-Blender, CADCodeVerify, CADSmith, VIGA, BlenderAlchemy, SceneCraft, ShapeLib</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">10b. Persistent Code World Models (§5.5)</span><span class="par-cost">Stateful rollout</span></div>
+            <div class="par-item-top"><span class="par-name">10b. Persistent Code World Models</span><span class="par-cost">Stateful rollout</span></div>
             <div class="par-desc">Maintains drift-free symbolic state across 4 families: pure transition/MPC, 3D proxy-to-video generative renderers, compiled physics simulators, and Real2Sim code recovery.</div>
             <div class="par-sys"><strong>Systems:</strong> WorldCoder, CodeWM, CodeWM 2.0, Programmable World Model, Video2Game, PhysTalk</div>
           </div>
@@ -1477,7 +1469,6 @@
 <section class="section" id="explorer">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">Interactive Database · Tables 7 &amp; 8 + Full Survey Bibliography</div>
       <h2 class="sec-title">Explore the survey data</h2>
       <p class="sec-desc">Filter all 72 audited benchmarks by verification channel, inspect natural lineage units across 50 training datasets, or search 634 surveyed works (1968–2026) with one-click paper, code, and BibTeX access.</p>
     </div>
@@ -1526,7 +1517,6 @@
 <section class="section alt" id="audit">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">§7 &amp; §9 · Verification Audit, Confounders &amp; Open Frontiers</div>
       <h2 class="sec-title">What do 72 benchmarks actually measure?</h2>
       <p class="sec-desc">Auditing released evaluation harnesses reveals high execution checking but critical blind spots in mesh/B-rep topology, budget reporting, and counterfactual editability of newly synthesized programs.</p>
     </div>
@@ -1545,12 +1535,12 @@
           <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:2.5%"></div></div><span class="bar-pct warn">1 / 72</span></div>
         </div>
         <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
-          <strong>Three quantified confounders (§7.2):</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition \( \bar{q}_{\mathrm{all}} = r\,\bar{q}_{\mathrm{valid}} + (1-r)\,q_0 \) and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
+          <strong>Three quantified confounders:</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition \( \bar{q}_{\mathrm{all}} = r\,\bar{q}_{\mathrm{valid}} + (1-r)\,q_0 \) and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
         </p>
       </div>
 
       <div class="audit-card">
-        <h3>Counterfactual Design-Intent Protocol (§7.3)</h3>
+        <h3>Counterfactual Design-Intent Protocol</h3>
         <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
           Resting Chamfer/IoU and rendered VLM judges cannot distinguish a well-parameterized CAD/Blender program from hardcoded coordinates that shatter on the first edit. Trustworthy evaluation tests causal structure:
         </p>
@@ -1577,7 +1567,6 @@
 <section class="section" id="citation">
   <div class="container">
     <div class="sec-header">
-      <div class="sec-eyebrow">Open-Source Ecosystem &amp; Citation</div>
       <h2 class="sec-title">Citation and community</h2>
       <p class="sec-desc">The arXiv preprint is forthcoming.</p>
     </div>
@@ -1662,70 +1651,70 @@ function typeset(el) {
 const FIGURES = [
   {
     tab: "1. Landscape",
-    sec: "§1 · Figure 1",
+    sec: "Figure 1",
     title: "End-to-End Architecture and Landscape of 3D Coding",
     src: "assets/figures/landscape.webp",
-    caption: "Unifying multimodal input specifications (§3), four paradigm families from single-pass SFT and verifiable RL to test-time search and closed-loop coding agents (§4–§5), eight executable representation ecosystems (§2), and multi-channel counterfactual verification (§6–§8)."
+    caption: "Unifying multimodal input specifications, four paradigm families from single-pass SFT and verifiable RL to test-time search and closed-loop coding agents, eight executable representation ecosystems, and multi-channel counterfactual verification."
   },
   {
     tab: "2. Four-Era Roadmap",
-    sec: "§1.3 · Figure 2",
+    sec: "Figure 2",
     title: "Four-Era Evolution of 3D Coding (1968–2026)",
     src: "assets/figures/fig2_roadmap.webp",
     caption: "Tracing six decades from analytical CAD kernels and procedural grammars (1968–2014) through neurosymbolic program induction (2015–2021) and foundation-model single-pass synthesis (2022–2024) to execution-RL, MCP coding agents, and persistent Code World Models (2025–2026)."
   },
   {
     tab: "3. Modular Taxonomy",
-    sec: "§1.5 · Figure 3",
+    sec: "Figure 3",
     title: "Modular Six-Pillar Taxonomy of the Survey",
     src: "assets/figures/fig3_taxonomy.webp",
-    caption: "Decoupling target executable representation (§2), multimodal task formulation (§3), learning and search optimization (§4), agentic runtime architecture (§5), datasets and verification protocols (§6–§7), and real-world deployments & open challenges (§8–§9)."
+    caption: "Decoupling target executable representation, multimodal task formulation, learning and search optimization, agentic runtime architecture, datasets and verification protocols, and real-world deployments & open challenges."
   },
   {
     tab: "4. Eight Representations",
-    sec: "§2 · Figure 4",
+    sec: "Figure 4",
     title: "Programmatic Anatomy Across Eight Executable Representation Families",
     src: "assets/figures/fig4_representations.webp",
-    caption: "Compact schematic mechanisms, exposed structural controls, and representative execution hosts spanning 2D constrained sketches (§2.1), B-rep/CSG solids (§2.2), procedural assemblies (§2.3), material graphs (§2.4), articulated URDF/MuJoCo physics (§2.5), interactive scenes (§2.6), 4D camera/animation tracks (§2.7), and persistent world state (§2.8)."
+    caption: "Compact schematic mechanisms, exposed structural controls, and representative execution hosts spanning 2D constrained sketches, B-rep/CSG solids, procedural assemblies, material graphs, articulated URDF/MuJoCo physics, interactive scenes, 4D camera/animation tracks, and persistent world state."
   },
   {
     tab: "5. Learning & Search",
-    sec: "§4 · Figure 6",
+    sec: "Figure 6",
     title: "Ten Learning, Post-Training, and Test-Time Optimization Sub-Paradigms",
     src: "assets/figures/fig5_paradigms.webp",
     caption: "Comparing supervision interfaces, gradient/reward pathways, and test-time compute scaling across code pretraining, SFT, rollout distillation, RLVR (PPO/DPO/GRPO), diffusion/flow RL, model merging, differentiable surrogates, e-graph/SMC search, and hybrid execution-guided search."
   },
   {
     tab: "6. Agents & World Models",
-    sec: "§5 · Figure 7",
+    sec: "Figure 7",
     title: "Closed-Loop Coding Agents, MCP Tool Harnesses & Code World Models",
     src: "assets/figures/fig7_coding_agent.webp",
-    caption: "Architecture of modern agentic 3D coding: spatial plan graphs (§5.1), JSON-RPC/MCP execution & multi-oracle inspection (§5.2), API RAG, state snapshots & MDL skill libraries (§5.3), role-specialized multi-agent studios (§5.4), and drift-free persistent Code World Models (§5.5)."
+    caption: "Architecture of modern agentic 3D coding: spatial plan graphs, JSON-RPC/MCP execution & multi-oracle inspection, API RAG, state snapshots & MDL skill libraries, role-specialized multi-agent studios, and drift-free persistent Code World Models."
   },
   {
     tab: "7. Data & Benchmark Flywheel",
-    sec: "§6 · Figure 8",
+    sec: "Figure 8",
     title: "Six-Tier Ecosystem, Four-Stage Curation Flywheel & Lineage Leakage",
     src: "assets/figures/sec6_data_bench_flywheel.webp",
     caption: "Connecting the 72-benchmark verification tiers with the 4-stage corpus curation pipeline (human seeds -> multimodal relabeling -> procedural factories -> agentic rollouts) and illustrating why train/test splits must partition by natural lineage unit (up to 335x template expansion)."
   },
   {
     tab: "8. Empirical Channel Audit",
-    sec: "§7.1–7.2 · Figure 9",
+    sec: "Figure 9",
     title: "Empirical Audit of 72 Benchmarks & Quantitative Evaluation Confounders",
     src: "assets/figures/fig6_empirical_audit.webp",
     caption: "(a) Verification-channel coverage across 72 public benchmarks showing severe under-coverage of topology (10%) and counterfactual editability (1/72); (b–c) empirical quantification of execution survivorship bias, multi-turn budget confounders, and synthetic lineage leakage."
   },
   {
     tab: "9. Counterfactual Protocol",
-    sec: "§7.3 · Figure 10",
+    sec: "Figure 10",
     title: "Why Resting Metrics Miss Design Intent & Counterfactual Verification",
     src: "assets/figures/plate.webp",
     caption: "Two programs with identical resting geometry behave oppositely under proportional resizing, topological edits, or relighting. Our counterfactual protocol binds observation x to design-intent contract I and verifies re-executed outputs after held-out interventions ΔI."
   },
   {
     tab: "10. Open Frontiers",
-    sec: "§9 · Figure 11",
+    sec: "Figure 11",
     title: "3D Coding Middleware Stack & Open Research Frontiers",
     src: "assets/figures/atlas_p6_frontier_peaks.webp",
     caption: "Connecting foundation-model spatial reasoning, hybrid symbolic–neural 3D representations, Embodied/VLA grounding, leak-free data scaling pipelines, and counterfactual budget-aware evaluation."
@@ -1760,7 +1749,7 @@ function zoomCurrentFigure() {
 /* --- 2. Eight Representation Ecosystems --- */
 const REPS = [
   {
-    num: 1, band: "geom", color: "teal", sec: "§2.1",
+    num: 1, band: "geom", color: "teal",
     name: "2D Sketches & Vector Graphics",
     hosts: ["constraint", "svg"],
     apis: "Constrained CAD sketches, SVG paths, TikZ / PGF diagrams",
@@ -1770,7 +1759,7 @@ const REPS = [
     hazard: "Inconsistent constraint loops fail solver; ungrouped raw paths hinder edits"
   },
   {
-    num: 2, band: "geom", color: "teal", sec: "§2.2",
+    num: 2, band: "geom", color: "teal",
     name: "Parametric & Implicit CAD Solids",
     hosts: ["cad", "openscad"],
     apis: "CSG, CadQuery, FeatureScript, OpenSCAD, F-Rep / SDF (Libfive, OpenVCAD)",
@@ -1780,7 +1769,7 @@ const REPS = [
     hazard: "Non-unique histories yield equivalent solids; invalid fillets/loops fail kernel"
   },
   {
-    num: 3, band: "geom", color: "teal", sec: "§2.3",
+    num: 3, band: "geom", color: "teal",
     name: "Procedural Geometry & Assembly Programs",
     hosts: ["blender", "code"],
     apis: "L-systems, CGA shape grammars, PlankAssembly DSLs, Blender Geometry Nodes, bpy",
@@ -1790,7 +1779,7 @@ const REPS = [
     hazard: "Missing parameter bindings break co-variation; floating or intersecting parts"
   },
   {
-    num: 4, band: "phys", color: "ochre", sec: "§2.4",
+    num: 4, band: "phys", color: "ochre",
     name: "Appearance & Material Programs",
     hosts: ["material", "glsl"],
     apis: "Procedural shader DAGs, MaterialX, OSL, GLSL / HLSL, Blender shader scripts",
@@ -1800,7 +1789,7 @@ const REPS = [
     hazard: "Coordinate-frame mismatch under scaling; albedo–illumination ambiguity"
   },
   {
-    num: 5, band: "phys", color: "ochre", sec: "§2.5",
+    num: 5, band: "phys", color: "ochre",
     name: "Articulation & Physics Programs",
     hosts: ["urdf", "mujoco"],
     apis: "URDF, MJCF, USDPhysics, SDF, Genesis / Drake / FEA (COMSOL) simulation specs",
@@ -1810,7 +1799,7 @@ const REPS = [
     hazard: "Self-collision under actuation; uncalibrated mass/friction topples mechanisms"
   },
   {
-    num: 6, band: "world", color: "indigo", sec: "§2.6",
+    num: 6, band: "world", color: "indigo",
     name: "Scene Composition & Interaction Programs",
     hosts: ["scenegraph", "threejs"],
     apis: "Declarative layout DSLs, OpenUSD scene graphs, Three.js / Godot / Unreal scripts",
@@ -1820,7 +1809,7 @@ const REPS = [
     hazard: "Plausible resting layout without causal bindings; broken cross-file event logic"
   },
   {
-    num: 7, band: "world", color: "indigo", sec: "§2.7",
+    num: 7, band: "world", color: "indigo",
     name: "4D Animation & Camera Programs",
     hosts: ["spline", "python"],
     apis: "Keyframe & spline tracks, procedural motion scripts, Manim, cinematography DSLs",
@@ -1830,7 +1819,7 @@ const REPS = [
     hazard: "Prescribed kinematics ignore contact dynamics; temporal occlusion & clipping"
   },
   {
-    num: 8, band: "world", color: "indigo", sec: "§2.8",
+    num: 8, band: "world", color: "indigo",
     name: "World State & Transition Programs",
     hosts: ["trace", "video"],
     apis: "Executable Python state machines \\(f_{\\mathrm{code}}(\\Sigma_t, a_t)\\) + 3D structural proxy renderers",
@@ -1854,7 +1843,6 @@ function filterReps(band, btn) {
           <span class="rep-num ${r.color}">${r.num}</span>
           <div>
             <h3>${r.name}</h3>
-            <span class="rep-sec">${r.sec}</span>
           </div>
         </div>
         <div class="host-icons">
@@ -1878,7 +1866,7 @@ let DB = { benchmarks: [], corpora: [], papers: [] };
 let expMode = "benchmarks";
 let activeChannels = new Set();
 let activeCuration = "all";
-let activeChapter = "all";
+let activeTopic = "all";
 let visibleLimit = 80;
 let lastFiltered = [];
 
@@ -1923,7 +1911,7 @@ function switchExpTab(mode) {
   search.value = "";
   activeChannels.clear();
   activeCuration = "all";
-  activeChapter = "all";
+  activeTopic = "all";
 
   if (mode === "benchmarks") {
     search.placeholder = "Search 72 benchmarks by name, host (Blender, CadQuery, Three.js, URDF...), task, or bottleneck...";
@@ -1956,9 +1944,12 @@ function switchExpTab(mode) {
     `;
     sel1.style.display = "";
     sel2.style.display = "none";
-    const chaps = ["all", "§1 Intro", "§2 Representations", "§3 Tasks", "§4 Learning & Search", "§5 Agents & CWM", "§6 Datasets & Benchmarks", "§7 Evaluation", "§8 Applications", "§9–10 Frontiers"];
-    chipBar.innerHTML = `<span class="chip-label">Chapter:</span>` +
-      chaps.map(ch => `<button type="button" class="filter-chip${ch === "all" ? " active" : ""}" onclick="setChapter('${ch}', this)">${ch === "all" ? "All Chapters" : ch}</button>`).join("");
+    const topics = [...new Set(DB.papers.flatMap(paperTopics))].sort();
+    chipBar.innerHTML = '<span class="chip-label">Topic</span>' +
+      ["all", ...topics].map(topic => `<button type="button" class="filter-chip${topic === "all" ? " active" : ""}" data-topic="${esc(topic)}">${topic === "all" ? "All topics" : esc(topic)}</button>`).join("");
+    chipBar.querySelectorAll("[data-topic]").forEach(btn => {
+      btn.onclick = () => setTopic(btn.dataset.topic, btn);
+    });
   }
   typeset(chipBar);
   renderExplorer(true);
@@ -1976,8 +1967,11 @@ function setCuration(st, btn) {
   btn.classList.add("active");
   renderExplorer(true);
 }
-function setChapter(ch, btn) {
-  activeChapter = ch;
+function paperTopics(paper) {
+  return (paper.sections || []).map(label => label.replace(/^§[\d.–-]+\s+/, ""));
+}
+function setTopic(topic, btn) {
+  activeTopic = topic;
   document.querySelectorAll("#expChipBar .filter-chip").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   renderExplorer(true);
@@ -2096,20 +2090,20 @@ function renderExplorer(resetLimit) {
       <th>Title &amp; Authors</th>
       <th>Year</th>
       <th>Venue</th>
-      <th>Survey Chapters</th>
+      <th>Topics</th>
       <th>Resources &amp; BibTeX</th>
     </tr>`;
 
     lastFiltered = [];
     DB.papers.forEach((p, idx) => {
-      if (activeChapter !== "all" && !(p.sections || []).includes(activeChapter)) return;
+      if (activeTopic !== "all" && !paperTopics(p).includes(activeTopic)) return;
       if (sel1 === "2026" && p.year !== 2026) return;
       if (sel1 === "2025" && p.year !== 2025) return;
       if (sel1 === "2023-2024" && (p.year < 2023 || p.year > 2024)) return;
       if (sel1 === "2019-2022" && (p.year < 2019 || p.year > 2022)) return;
       if (sel1 === "classic" && (p.year > 2018 || p.year === 0)) return;
       if (q) {
-        const hay = `${p.title} ${p.authors} ${p.year} ${p.venue} ${p.key} ${(p.sections || []).join(" ")}`.toLowerCase();
+        const hay = `${p.title} ${p.authors} ${p.year} ${p.venue} ${p.key} ${paperTopics(p).join(" ")}`.toLowerCase();
         if (!hay.includes(q)) return;
       }
       lastFiltered.push({ p, idx });
@@ -2134,7 +2128,7 @@ function renderExplorer(resetLimit) {
       </td>
       <td class="mono">${p.year || "—"}</td>
       <td><span class="tier-tag">${esc(p.venue || "Preprint")}</span></td>
-      <td><div class="sec-badges">${(p.sections || []).map(s => `<span class="sec-b">${esc(s)}</span>`).join("")}</div></td>
+      <td><div class="sec-badges">${paperTopics(p).map(s => `<span class="sec-b">${esc(s)}</span>`).join("")}</div></td>
       <td>${renderLinks(p.links, idx)}</td>
     </tr>`).join("");
   }
