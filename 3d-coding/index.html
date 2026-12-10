@@ -689,75 +689,35 @@
   }
 
   /* Figure gallery */
-  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
-  .gallery-hint { color: var(--subtle); font-size: 12px; }
-  .gallery-hint .touch-hint { display: none; }
-  @media (hover: none) {
-    .gallery-hint .mouse-hint { display: none; }
-    .gallery-hint .touch-hint { display: inline; }
+  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+  .gallery-count { flex: none; color: var(--subtle); font: 12px/1.5 var(--mono); }
+  .figure-stage {
+    position: relative; display: grid; place-items: center; overflow: hidden;
+    height: clamp(180px, min(61vw, 60vh), 610px);
+    padding: 10px clamp(19px, 3vw, 44px);
+    background: #fff; border: 1px solid var(--border); border-radius: 8px;
+    touch-action: pan-y pinch-zoom;
   }
-  .figure-gallery {
-    display: grid;
-    grid-template-columns: minmax(200px, 0.72fr) minmax(0, 2fr);
-    grid-template-areas: "notes rail" "notes thumbs";
-    gap: 14px clamp(24px, 4vw, 56px);
-    align-items: center;
+  .figure-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .figure-turn {
+    position: absolute; top: 0; bottom: 0; width: 50%; display: flex; align-items: center;
+    padding: 0 clamp(4px, 1vw, 14px); border: 0; background: transparent; color: var(--subtle); cursor: pointer;
   }
-  .gallery-notes { grid-area: notes; }
-  .gallery-count { font: 500 12px/1.5 var(--mono); color: var(--brand-deep); }
-  .gallery-notes h3 { margin: 12px 0; font: 500 clamp(24px, 2.5vw, 34px)/1.15 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
-  .gallery-caption { color: var(--muted); line-height: 1.65; }
-  .gallery-controls { display: flex; gap: 6px; margin-top: 20px; }
-  .gallery-controls button {
-    width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%;
-    background: var(--card); color: var(--brand-deep); font-size: 20px; cursor: pointer;
+  .figure-turn[hidden] { display: none; }
+  #figurePrev { left: 0; justify-content: flex-start; }
+  #figureNext { right: 0; justify-content: flex-end; }
+  .figure-turn::after {
+    content: ""; width: 9px; height: 9px;
+    border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
   }
-  .gallery-controls button:hover:enabled { background: var(--brand-soft); border-color: var(--brand-line); }
-  .gallery-controls button:disabled { opacity: .38; cursor: default; }
-  .figure-rail {
-    --peek: clamp(28px, 4vw, 52px);
-    --gap: 12px;
-    position: relative; grid-area: rail;
-    display: flex; align-items: stretch; gap: var(--gap);
-    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-    scrollbar-width: none; user-select: none; -webkit-user-select: none;
-  }
-  .figure-rail::-webkit-scrollbar { display: none; }
-  .figure-rail::after { content: ""; flex: 0 0 calc(var(--peek) - var(--gap)); }
-  .figure-plate {
-    position: relative; flex: 0 0 calc(100% - var(--peek)); aspect-ratio: 1.46;
-    min-width: 0; padding: clamp(6px, 1vw, 14px); overflow: hidden;
-    background: #fff; border: 1px solid var(--border); border-radius: 9px;
-    scroll-snap-align: start; cursor: pointer;
-  }
-  .figure-plate img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
-  .figure-plate[tabindex="0"] { cursor: zoom-in; }
-  .figure-plate:focus-visible { outline-offset: -4px; }
-  .figure-rail.is-dragging { scroll-snap-type: none; }
-  .figure-rail.is-dragging .figure-plate { cursor: grabbing; }
-  .figure-thumbs {
-    grid-area: thumbs; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px;
-  }
-  .figure-thumb {
-    display: grid; place-items: center; width: 100%; min-height: 40px; padding: 5px 3px 7px;
-    background: transparent; border: 0; border-bottom: 2px solid var(--border); cursor: pointer;
-  }
-  .figure-thumb img { display: block; width: 100%; height: clamp(24px, 3.2vw, 44px); object-fit: contain; opacity: .8; }
-  .figure-thumb[aria-current="true"] { border-color: var(--brand); }
-  .figure-thumb:hover img, .figure-thumb[aria-current="true"] img { opacity: 1; }
-  @media (max-width: 760px) {
-    .figure-gallery { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rail" "thumbs" "notes"; row-gap: 8px; }
-    .gallery-notes { position: relative; padding-top: 12px; }
-    .gallery-notes h3 { margin: 14px 0 8px; text-wrap: initial; }
-    .gallery-controls { position: absolute; top: 0; right: 0; margin: 0; }
-    .gallery-controls button { height: 38px; width: 38px; }
-    .figure-thumbs { gap: 3px; }
-    .figure-thumb { padding: 4px 0; }
-    .figure-thumb img { display: none; }
-    .figure-thumb::after { content: attr(data-number); color: var(--subtle); font: 12px var(--mono); }
-    .figure-thumb[aria-current="true"]::after { color: var(--brand-deep); font-weight: 700; }
-    .figure-rail { --gap: 8px; }
-  }
+  #figurePrev::after { transform: rotate(-135deg); }
+  .figure-turn:hover, .figure-turn:focus-visible { color: var(--brand); }
+  .figure-turn:focus-visible { outline-offset: -3px; }
+  .figure-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; }
+  .figure-heading h3 { font: 600 clamp(17px, 2vw, 23px)/1.3 var(--serif); }
+  .figure-enlarge { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 5px 0; font-size: 13px; color: var(--brand-deep); }
+  .figure-enlarge:hover { text-decoration: underline; }
+  .gallery-caption { max-width: 85ch; margin-top: 4px; color: var(--muted); }
   .fig-badge {
     font-family: var(--mono);
     font-size: 11.5px;
@@ -1630,24 +1590,26 @@
 <!-- Section 2: Interactive Visual Tour -->
 <section class="section alt" id="figures">
   <div class="container">
-    <div class="sec-header gallery-heading">
-      <h2 class="sec-title" id="galleryTitle">The survey in figures</h2>
-      <p class="gallery-hint"><span class="mouse-hint">Drag to browse · Click to enlarge</span><span class="touch-hint">Swipe to browse · Tap to enlarge</span></p>
-    </div>
-    <div class="figure-gallery" id="figureGallery" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
-      <div class="gallery-notes">
-        <span class="gallery-count" id="galleryCount">Figure 01 / 10</span>
-        <h3 id="figTitle" aria-live="polite">3D coding from input to verification</h3>
-        <p class="gallery-caption" id="figCaption"></p>
-        <div class="gallery-controls">
-          <button type="button" id="figurePrev" aria-label="Previous figure" aria-controls="figureRail" disabled>&larr;</button>
-          <button type="button" id="figureNext" aria-label="Next figure" aria-controls="figureRail">&rarr;</button>
-        </div>
+    <div id="figureGallery" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
+      <div class="gallery-heading">
+        <h2 class="sec-title" id="galleryTitle">The survey in figures</h2>
+        <span class="gallery-count" id="galleryCount">01 / 10</span>
       </div>
-      <div class="figure-rail" id="figureRail"></div>
-      <div class="figure-thumbs" id="figureThumbs" role="group" aria-label="Choose a figure"></div>
+      <figure>
+        <div class="figure-stage" id="figureStage">
+          <img id="figImage" src="assets/figures/previews/landscape.webp" alt="3D coding from input to verification" loading="lazy" draggable="false">
+          <button class="figure-turn" id="figurePrev" type="button" aria-label="Previous figure" aria-controls="figImage" hidden></button>
+          <button class="figure-turn" id="figureNext" type="button" aria-label="Next figure" aria-controls="figImage" hidden></button>
+        </div>
+        <figcaption>
+          <div class="figure-heading">
+            <h3 id="figTitle" aria-live="polite" aria-atomic="true">3D coding from input to verification</h3>
+            <a class="figure-enlarge" id="figEnlarge" href="assets/figures/landscape.webp">Enlarge <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="gallery-caption" id="figCaption"></p>
+        </figcaption>
+      </figure>
     </div>
-    <noscript><style>.figure-gallery, .gallery-hint { display: none; }</style><a href="assets/figures/landscape.webp"><img src="assets/figures/previews/landscape.webp" alt="3D coding from input to verification" style="display:block;max-width:100%"></a></noscript>
   </div>
 </section>
 
@@ -1967,71 +1929,51 @@ function typeset(el) {
 /* --- 1. Visual Tour Figures --- */
 const FIGURES = [
   {
-    tab: "1. Landscape",
-    sec: "Figure 1",
     title: "3D coding from input to verification",
     src: "assets/figures/landscape.webp",
     caption: "Follow a generation, reconstruction, or editing request through four ways of writing a program. Five examples show what those programs produce, where they run, and how the outputs can be tested."
   },
   {
-    tab: "2. Four eras",
-    sec: "Figure 2",
     title: "From symbolic CAD to agents and world models",
     src: "assets/figures/fig2_roadmap.webp",
     caption: "The timeline tracks symbolic modeling (1968–2016), learned domain-specific programs (2017–2022), native host code (2023–2024), and agents and world models (2025–2026). The publication chart counts 36 works in 2023 and 123 in 2026 in the plotted corpus."
   },
   {
-    tab: "3. Taxonomy",
-    sec: "Figure 3",
     title: "How the survey organizes 3D coding",
     src: "assets/figures/fig3_taxonomy.webp",
     caption: "Six panels connect executable representations and task definitions to learning, runtime agents, verification, and applications. A task such as editing a CAD part can use several learning methods and can be evaluated with several checks."
   },
   {
-    tab: "4. Representations",
-    sec: "Figure 4",
     title: "What each program can control",
     src: "assets/figures/fig4_representations.webp",
     caption: "Eight examples pair program operations with the structures they control. Follow a constraint in a sketch, a dependency in a material graph, or a state update in an interactive world."
   },
   {
-    tab: "5. Scene and animation",
-    sec: "Figure 5",
     title: "A cabinet door and camera on a shared clock",
     src: "assets/figures/scene_animation_programs.webp",
     caption: "A click starts a two-second animation. The door eases through a 90° hinge rotation while the camera orbits a fixed target at a constant angular speed. Views at 0, 1, and 2 seconds show how the scene hierarchy and the two motion tracks work together."
   },
   {
-    tab: "6. Learning and search",
-    sec: "Figure 6",
     title: "Where execution enters learning and search",
     src: "assets/figures/fig5_paradigms.webp",
     caption: "The return arrows distinguish three uses of execution feedback. Training updates a policy, search refines a candidate program, and a runtime agent inspects the result before its next revision."
   },
   {
-    tab: "7. Agents and worlds",
-    sec: "Figure 7",
     title: "Program repair and persistent world state",
     src: "assets/figures/fig7_coding_agent.webp",
     caption: "An agent plans a scene, runs its code, and inspects the result. The chair example shows what a Code World Model keeps between actions: moving the chair updates its stored location and the structural proxy used for the next render."
   },
   {
-    tab: "8. Benchmarks and corpora",
-    sec: "Figure 8",
     title: "How benchmark failures guide data collection",
     src: "assets/figures/sec6_data_bench_flywheel.webp",
     caption: "Across six domains, the audit connects 72 benchmark suites to 50 training corpora. A single seed can produce many examples: VLMaterial has about 335 derivatives per lineage unit. The final panel shows why splits and uncertainty estimates should account for shared origins."
   },
   {
-    tab: "9. Evaluation audit",
-    sec: "Figure 9",
     title: "What the harness measures",
     src: "assets/figures/fig6_empirical_audit.webp",
     caption: "Only one of 72 benchmarks partially tests edits to newly inferred code. On 3DCodeBench, an agent raises execution rates for nine backbones, yet mean SigLIP-2 on executable outputs falls for eight. A separate 3DHarnessBench ablation shows how much access to target measurements changes the score."
   },
   {
-    tab: "10. Design intent",
-    sec: "Figure 10",
     title: "A resize reveals a hidden design error",
     src: "assets/figures/plate.webp",
     caption: "Two programs produce the same 40 mm flange. At 64 mm, holes tied to the flange length move with it, while holes fixed at ±10 mm cut 6 mm into the ribs. The other panels test a blocked bore, relighting, and a moving joint before setting out the four-stage evaluation protocol."
@@ -2040,140 +1982,65 @@ const FIGURES = [
 
 function initFigures() {
   const gallery = document.getElementById("figureGallery");
-  const rail = document.getElementById("figureRail");
-  const thumbs = document.getElementById("figureThumbs");
+  const stage = document.getElementById("figureStage");
+  const image = document.getElementById("figImage");
+  const enlarge = document.getElementById("figEnlarge");
   const prev = document.getElementById("figurePrev");
   const next = document.getElementById("figureNext");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const last = FIGURES.length - 1;
-  let active = -1;
-  let destination = null;
-  let railWidth = rail.clientWidth;
-  let drag = null;
-  let suppressClick = false;
+  let index = 0;
+  let direction = 0;
 
-  FIGURES.forEach((figure, i) => {
-    const preview = figure.src.replace("assets/figures/", "assets/figures/previews/");
-    const plate = document.createElement("button");
-    plate.type = "button";
-    plate.className = "figure-plate";
-    plate.setAttribute("aria-label", `Enlarge ${figure.sec}: ${figure.title}`);
-    const image = new Image();
-    image.alt = figure.title;
-    image.loading = "lazy";
-    image.draggable = false;
-    image.src = preview;
-    plate.append(image);
-    rail.append(plate);
-    plate.addEventListener("click", () => {
-      if (suppressClick) return;
-      if (i !== active) goTo(i);
-      else openLightbox(figure.src, `${figure.sec} — ${figure.title}. ${figure.caption}`);
-    });
-
-    const thumb = document.createElement("button");
-    thumb.type = "button";
-    thumb.className = "figure-thumb";
-    thumb.title = figure.tab;
-    thumb.dataset.number = String(i + 1).padStart(2, "0");
-    thumb.setAttribute("aria-label", `Show ${figure.tab}`);
-    const miniature = image.cloneNode();
-    miniature.alt = "";
-    thumb.append(miniature);
-    thumbs.append(thumb);
-    thumb.addEventListener("click", () => goTo(i));
+  image.addEventListener("load", () => {
+    if (!direction || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    image.animate([
+      { opacity: .72, transform: `translateX(${direction * 8}px)` },
+      { opacity: 1, transform: "translateX(0)" }
+    ], { duration: 150, easing: "ease-out" });
   });
 
-  const plates = Array.from(rail.children);
-  function select(i) {
-    if (active === i) return;
-    active = i;
-    const figure = FIGURES[i];
-    document.getElementById("galleryCount").textContent = `Figure ${String(i + 1).padStart(2, "0")} / ${FIGURES.length}`;
+  function show(position) {
+    direction = Math.sign(position - index);
+    index = (position + FIGURES.length) % FIGURES.length;
+    const figure = FIGURES[index];
+    image.src = figure.src.replace("assets/figures/", "assets/figures/previews/");
+    image.alt = figure.title;
+    enlarge.href = figure.src;
+    document.getElementById("galleryCount").textContent = String(index + 1).padStart(2, "0") + " / " + FIGURES.length;
     document.getElementById("figTitle").textContent = figure.title;
     document.getElementById("figCaption").textContent = figure.caption;
-    prev.disabled = i === 0;
-    next.disabled = i === last;
-    plates.forEach((plate, j) => {
-      plate.tabIndex = j === i ? 0 : -1;
-      thumbs.children[j].setAttribute("aria-current", j === i ? "true" : "false");
-    });
   }
-  function nearest() {
-    return plates.reduce((best, plate, j) =>
-      Math.abs(plate.offsetLeft - rail.scrollLeft) < Math.abs(plates[best].offsetLeft - rail.scrollLeft) ? j : best, 0);
-  }
-  function goTo(i, animate = true) {
-    const index = Math.max(0, Math.min(last, i));
-    const smooth = animate && !reducedMotion.matches && Math.abs(index - active) <= 1;
-    destination = index;
-    select(index);
-    rail.scrollTo({ left: plates[index].offsetLeft, behavior: smooth ? "smooth" : "instant" });
-  }
-  rail.addEventListener("scroll", () => {
-    if (rail.clientWidth === railWidth && destination === null && !drag) select(nearest());
-  }, { passive: true });
-  rail.addEventListener("scrollend", () => {
-    // Native touch inertia or a resize can finish after a thumbnail jump.
-    if (destination !== null && Math.abs(rail.scrollLeft - plates[destination].offsetLeft) > 2) {
-      goTo(destination, false);
-    }
+  prev.hidden = next.hidden = false;
+  prev.addEventListener("click", () => show(index - 1));
+  next.addEventListener("click", () => show(index + 1));
+  enlarge.addEventListener("click", event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const figure = FIGURES[index];
+    openLightbox(figure.src, `Figure ${index + 1} — ${figure.title}. ${figure.caption}`);
   });
-  rail.addEventListener("wheel", event => {
-    if (event.deltaX || event.shiftKey) destination = null;
-  }, { passive: true });
-  prev.addEventListener("click", () => goTo(active - 1));
-  next.addEventListener("click", () => goTo(active + 1));
   gallery.addEventListener("keydown", event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const targets = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: last };
-    if (!(event.key in targets)) return;
+    const positions = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: FIGURES.length - 1 };
+    if (!Object.hasOwn(positions, event.key)) return;
     event.preventDefault();
-    goTo(targets[event.key]);
-    if (thumbs.contains(event.target)) thumbs.children[active].focus({ preventScroll: true });
-    if (rail.contains(event.target)) plates[active].focus({ preventScroll: true });
+    show(positions[event.key]);
   });
 
-  // Touch and trackpads use native scrolling. Capture a mouse only once a drag starts.
-  rail.addEventListener("pointerdown", event => {
-    destination = null;
-    suppressClick = false;
-    if (event.pointerType !== "mouse" || event.button !== 0) return;
-    drag = { id: event.pointerId, x: event.clientX, left: rail.scrollLeft, index: active };
-  });
-  rail.addEventListener("pointermove", event => {
-    if (!drag || event.pointerId !== drag.id) return;
-    const distance = drag.x - event.clientX;
-    if (!suppressClick && Math.abs(distance) < 6) return;
-    if (!suppressClick) {
-      suppressClick = true;
-      rail.classList.add("is-dragging");
-      rail.setPointerCapture(event.pointerId);
-    }
-    rail.scrollLeft = drag.left + distance;
-  });
-  function finishDrag(event) {
-    if (!drag || event.pointerId !== drag.id) return;
-    const start = drag;
-    drag = null;
-    if (!suppressClick) return;
-    const distance = start.x - event.clientX;
-    let i = nearest();
-    if (event.type === "pointerup" && i === start.index && Math.abs(distance) > 38) i += Math.sign(distance);
-    rail.classList.remove("is-dragging");
-    goTo(i);
-    setTimeout(() => { suppressClick = false; }, 0);
-  }
-  rail.addEventListener("pointerup", finishDrag);
-  rail.addEventListener("pointercancel", finishDrag);
-  rail.addEventListener("pointerleave", () => { if (!suppressClick) drag = null; });
-  select(0);
-  new ResizeObserver(() => {
-    if (railWidth !== rail.clientWidth) {
-      railWidth = rail.clientWidth;
-      goTo(active, false);
-    }
-  }).observe(rail);
+  let start = null;
+  stage.addEventListener("touchstart", event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stage.addEventListener("touchcancel", () => { start = null; });
+  stage.addEventListener("touchend", event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
+    event.preventDefault(); // A swipe must not also activate the button beneath it.
+    show(index - Math.sign(dx));
+  }, { passive: false });
+  show(0);
 }
 
 /* --- 2. Eight Representation Ecosystems --- */
