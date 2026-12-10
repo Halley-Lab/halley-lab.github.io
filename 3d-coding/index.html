@@ -688,50 +688,75 @@
     .eq-card { padding: 16px 16px 14px 20px; }
   }
 
-  /* Interactive Visual Tour (Figure Gallery) */
-  .fig-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 16px;
+  /* Figure gallery */
+  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .gallery-hint { color: var(--subtle); font-size: 12px; }
+  .gallery-hint .touch-hint { display: none; }
+  @media (hover: none) {
+    .gallery-hint .mouse-hint { display: none; }
+    .gallery-hint .touch-hint { display: inline; }
   }
-  .fig-tab {
-    padding: 7px 13px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid var(--border-strong);
-    background: var(--card);
-    color: var(--muted);
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .fig-tab:hover { border-color: var(--brand); color: var(--brand-deep); }
-  .fig-tab.active {
-    background: var(--brand-deep);
-    color: #fff;
-    border-color: var(--brand-deep);
-  }
-  .fig-stage {
-    background: var(--card);
-    border: 1px solid var(--border-strong);
-    border-radius: 14px;
-    padding: 18px;
-    box-shadow: var(--shadow-md);
-  }
-  .fig-stage-top {
-    display: flex;
-    justify-content: space-between;
+  .figure-gallery {
+    display: grid;
+    grid-template-columns: minmax(200px, 0.72fr) minmax(0, 2fr);
+    grid-template-areas: "notes rail" "notes thumbs";
+    gap: 14px clamp(24px, 4vw, 56px);
     align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
   }
-  .fig-meta-title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
+  .gallery-notes { grid-area: notes; }
+  .gallery-count { font: 500 12px/1.5 var(--mono); color: var(--brand-deep); }
+  .gallery-notes h3 { margin: 12px 0; font: 500 clamp(24px, 2.5vw, 34px)/1.15 var(--serif); letter-spacing: -.025em; text-wrap: balance; }
+  .gallery-caption { color: var(--muted); line-height: 1.65; }
+  .gallery-controls { display: flex; gap: 6px; margin-top: 20px; }
+  .gallery-controls button {
+    width: 44px; height: 44px; border: 1px solid var(--border-strong); border-radius: 50%;
+    background: var(--card); color: var(--brand-deep); font-size: 20px; cursor: pointer;
+  }
+  .gallery-controls button:hover:enabled { background: var(--brand-soft); border-color: var(--brand-line); }
+  .gallery-controls button:disabled { opacity: .38; cursor: default; }
+  .figure-rail {
+    --peek: clamp(28px, 4vw, 52px);
+    --gap: 12px;
+    position: relative; grid-area: rail;
+    display: flex; align-items: stretch; gap: var(--gap);
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+    scrollbar-width: none; user-select: none; -webkit-user-select: none;
+  }
+  .figure-rail::-webkit-scrollbar { display: none; }
+  .figure-rail::after { content: ""; flex: 0 0 calc(var(--peek) - var(--gap)); }
+  .figure-plate {
+    position: relative; flex: 0 0 calc(100% - var(--peek)); aspect-ratio: 1.46;
+    min-width: 0; padding: clamp(6px, 1vw, 14px); overflow: hidden;
+    background: #fff; border: 1px solid var(--border); border-radius: 9px;
+    scroll-snap-align: start; cursor: pointer;
+  }
+  .figure-plate img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  .figure-plate[tabindex="0"] { cursor: zoom-in; }
+  .figure-plate:focus-visible { outline-offset: -4px; }
+  .figure-rail.is-dragging { scroll-snap-type: none; }
+  .figure-rail.is-dragging .figure-plate { cursor: grabbing; }
+  .figure-thumbs {
+    grid-area: thumbs; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px;
+  }
+  .figure-thumb {
+    display: grid; place-items: center; width: 100%; min-height: 40px; padding: 5px 3px 7px;
+    background: transparent; border: 0; border-bottom: 2px solid var(--border); cursor: pointer;
+  }
+  .figure-thumb img { display: block; width: 100%; height: clamp(24px, 3.2vw, 44px); object-fit: contain; opacity: .8; }
+  .figure-thumb[aria-current="true"] { border-color: var(--brand); }
+  .figure-thumb:hover img, .figure-thumb[aria-current="true"] img { opacity: 1; }
+  @media (max-width: 760px) {
+    .figure-gallery { grid-template-columns: minmax(0, 1fr); grid-template-areas: "rail" "thumbs" "notes"; row-gap: 8px; }
+    .gallery-notes { position: relative; padding-top: 12px; }
+    .gallery-notes h3 { margin: 14px 0 8px; text-wrap: initial; }
+    .gallery-controls { position: absolute; top: 0; right: 0; margin: 0; }
+    .gallery-controls button { height: 38px; width: 38px; }
+    .figure-thumbs { gap: 3px; }
+    .figure-thumb { padding: 4px 0; }
+    .figure-thumb img { display: none; }
+    .figure-thumb::after { content: attr(data-number); color: var(--subtle); font: 12px var(--mono); }
+    .figure-thumb[aria-current="true"]::after { color: var(--brand-deep); font-weight: 700; }
+    .figure-rail { --gap: 8px; }
   }
   .fig-badge {
     font-family: var(--mono);
@@ -741,45 +766,6 @@
     border-radius: 6px;
     background: var(--brand-soft);
     color: var(--brand-deep);
-  }
-  .fig-stage-top h3 {
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 700;
-  }
-  .fig-nav-btns { display: flex; gap: 6px; }
-  .fig-nav-btn {
-    padding: 5px 11px;
-    border-radius: 6px;
-    border: 1px solid var(--border-strong);
-    background: var(--surface);
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .fig-nav-btn:hover { border-color: var(--brand); color: var(--brand-deep); }
-  .fig-canvas {
-    position: relative;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: #fff;
-    overflow: hidden;
-    cursor: zoom-in;
-    display: grid;
-    place-items: center;
-    min-height: 280px;
-  }
-  .fig-canvas img {
-    display: block;
-    width: 100%;
-    max-height: 690px;
-    object-fit: contain;
-  }
-  .fig-stage-caption {
-    margin-top: 12px;
-    font-size: 13.8px;
-    color: var(--muted);
-    line-height: 1.6;
   }
 
   /* 8 Executable Representations Grid */
@@ -1254,7 +1240,9 @@
     justify-content: center;
     padding: 24px;
   }
-  .modal-backdrop.open { display: flex; }
+  .modal-backdrop.open, #lightboxModal[open] { display: flex; }
+  #lightboxModal { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; }
+  #lightboxFull { display: block; cursor: zoom-in; }
   .modal-content {
     position: relative;
     max-width: 95vw;
@@ -1321,7 +1309,6 @@
     .abstract-grid, .rep-grid, .par-grid, .audit-grid { grid-template-columns: minmax(0, 1fr); }
     .exp-top-tabs { flex-wrap: wrap; padding-inline: 4px; gap: 2px; }
     .exp-tab { font-size: 13px; padding-inline: 7px; gap: 4px; }
-    .fig-canvas { min-height: 0; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1643,30 +1630,24 @@
 <!-- Section 2: Interactive Visual Tour -->
 <section class="section alt" id="figures">
   <div class="container">
-    <div class="sec-header">
-      <h2 class="sec-title">The survey in figures</h2>
-      <p class="sec-desc">Browse the ten figures in paper order. Select a diagram for a larger view.</p>
+    <div class="sec-header gallery-heading">
+      <h2 class="sec-title" id="galleryTitle">The survey in figures</h2>
+      <p class="gallery-hint"><span class="mouse-hint">Drag to browse · Click to enlarge</span><span class="touch-hint">Swipe to browse · Tap to enlarge</span></p>
     </div>
-
-    <div class="fig-tabs" id="figTabs" role="tablist"></div>
-
-    <div class="fig-stage">
-      <div class="fig-stage-top">
-        <div class="fig-meta-title">
-          <span class="fig-badge" id="figSecBadge">Figure 1</span>
-          <h3 id="figTitle">3D coding from input to verification</h3>
-        </div>
-        <div class="fig-nav-btns">
-          <button class="fig-nav-btn" type="button" onclick="stepFigure(-1)">&larr; Prev</button>
-          <button class="fig-nav-btn" type="button" onclick="stepFigure(1)">Next &rarr;</button>
+    <div class="figure-gallery" id="figureGallery" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
+      <div class="gallery-notes">
+        <span class="gallery-count" id="galleryCount">Figure 01 / 10</span>
+        <h3 id="figTitle" aria-live="polite">3D coding from input to verification</h3>
+        <p class="gallery-caption" id="figCaption"></p>
+        <div class="gallery-controls">
+          <button type="button" id="figurePrev" aria-label="Previous figure" aria-controls="figureRail" disabled>&larr;</button>
+          <button type="button" id="figureNext" aria-label="Next figure" aria-controls="figureRail">&rarr;</button>
         </div>
       </div>
-      <div class="fig-canvas" id="figCanvas" onclick="zoomCurrentFigure()">
-        <img id="figImg" src="assets/figures/landscape.webp" alt="3D coding from input to verification" />
-        <span class="zoom-hint">Click to enlarge</span>
-      </div>
-      <p class="fig-stage-caption" id="figCaption"></p>
+      <div class="figure-rail" id="figureRail"></div>
+      <div class="figure-thumbs" id="figureThumbs" role="group" aria-label="Choose a figure"></div>
     </div>
+    <noscript><style>.figure-gallery, .gallery-hint { display: none; }</style><a href="assets/figures/landscape.webp"><img src="assets/figures/previews/landscape.webp" alt="3D coding from input to verification" style="display:block;max-width:100%"></a></noscript>
   </div>
 </section>
 
@@ -1942,13 +1923,15 @@
 </footer>
 
 <!-- Image Lightbox Modal -->
-<div class="modal-backdrop" id="lightboxModal" onclick="closeLightbox(event)">
+<dialog class="modal-backdrop" id="lightboxModal" aria-label="Expanded figure" onclick="closeLightbox(event)">
   <button type="button" class="modal-close" onclick="closeLightbox()">Close &times;</button>
   <div class="modal-content" onclick="event.stopPropagation()">
-    <img id="lightboxImg" src="" alt="Expanded figure" />
+    <a id="lightboxFull" target="_blank" rel="noopener" aria-label="Open full-resolution image" title="Open full-resolution image">
+      <img id="lightboxImg" alt="Expanded figure" />
+    </a>
     <p class="modal-caption" id="lightboxCap"></p>
   </div>
-</div>
+</dialog>
 
 <!-- Per-Paper BibTeX Modal -->
 <div class="modal-backdrop" id="bibModal" onclick="closeBibModal(event)">
@@ -2055,29 +2038,142 @@ const FIGURES = [
   }
 ];
 
-let curFigIdx = 0;
 function initFigures() {
-  const wrap = document.getElementById("figTabs");
-  wrap.innerHTML = FIGURES.map((f, i) =>
-    `<button type="button" class="fig-tab${i === 0 ? " active" : ""}" onclick="selectFigure(${i})">${f.tab}</button>`
-  ).join("");
-  selectFigure(0);
-}
-function selectFigure(idx) {
-  curFigIdx = (idx + FIGURES.length) % FIGURES.length;
-  const f = FIGURES[curFigIdx];
-  document.querySelectorAll("#figTabs .fig-tab").forEach((b, i) => b.classList.toggle("active", i === curFigIdx));
-  document.getElementById("figSecBadge").textContent = f.sec;
-  document.getElementById("figTitle").textContent = f.title;
-  const img = document.getElementById("figImg");
-  img.src = f.src;
-  img.alt = f.title;
-  document.getElementById("figCaption").textContent = f.caption;
-}
-function stepFigure(delta) { selectFigure(curFigIdx + delta); }
-function zoomCurrentFigure() {
-  const f = FIGURES[curFigIdx];
-  openLightbox(f.src, `${f.sec} — ${f.title}: ${f.caption}`);
+  const gallery = document.getElementById("figureGallery");
+  const rail = document.getElementById("figureRail");
+  const thumbs = document.getElementById("figureThumbs");
+  const prev = document.getElementById("figurePrev");
+  const next = document.getElementById("figureNext");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const last = FIGURES.length - 1;
+  let active = -1;
+  let destination = null;
+  let railWidth = rail.clientWidth;
+  let drag = null;
+  let suppressClick = false;
+
+  FIGURES.forEach((figure, i) => {
+    const preview = figure.src.replace("assets/figures/", "assets/figures/previews/");
+    const plate = document.createElement("button");
+    plate.type = "button";
+    plate.className = "figure-plate";
+    plate.setAttribute("aria-label", `Enlarge ${figure.sec}: ${figure.title}`);
+    const image = new Image();
+    image.alt = figure.title;
+    image.loading = "lazy";
+    image.draggable = false;
+    image.src = preview;
+    plate.append(image);
+    rail.append(plate);
+    plate.addEventListener("click", () => {
+      if (suppressClick) return;
+      if (i !== active) goTo(i);
+      else openLightbox(figure.src, `${figure.sec} — ${figure.title}. ${figure.caption}`);
+    });
+
+    const thumb = document.createElement("button");
+    thumb.type = "button";
+    thumb.className = "figure-thumb";
+    thumb.title = figure.tab;
+    thumb.dataset.number = String(i + 1).padStart(2, "0");
+    thumb.setAttribute("aria-label", `Show ${figure.tab}`);
+    const miniature = image.cloneNode();
+    miniature.alt = "";
+    thumb.append(miniature);
+    thumbs.append(thumb);
+    thumb.addEventListener("click", () => goTo(i));
+  });
+
+  const plates = Array.from(rail.children);
+  function select(i) {
+    if (active === i) return;
+    active = i;
+    const figure = FIGURES[i];
+    document.getElementById("galleryCount").textContent = `Figure ${String(i + 1).padStart(2, "0")} / ${FIGURES.length}`;
+    document.getElementById("figTitle").textContent = figure.title;
+    document.getElementById("figCaption").textContent = figure.caption;
+    prev.disabled = i === 0;
+    next.disabled = i === last;
+    plates.forEach((plate, j) => {
+      plate.tabIndex = j === i ? 0 : -1;
+      thumbs.children[j].setAttribute("aria-current", j === i ? "true" : "false");
+    });
+  }
+  function nearest() {
+    return plates.reduce((best, plate, j) =>
+      Math.abs(plate.offsetLeft - rail.scrollLeft) < Math.abs(plates[best].offsetLeft - rail.scrollLeft) ? j : best, 0);
+  }
+  function goTo(i, animate = true) {
+    const index = Math.max(0, Math.min(last, i));
+    const smooth = animate && !reducedMotion.matches && Math.abs(index - active) <= 1;
+    destination = index;
+    select(index);
+    rail.scrollTo({ left: plates[index].offsetLeft, behavior: smooth ? "smooth" : "instant" });
+  }
+  rail.addEventListener("scroll", () => {
+    if (rail.clientWidth === railWidth && destination === null && !drag) select(nearest());
+  }, { passive: true });
+  rail.addEventListener("scrollend", () => {
+    // Native touch inertia or a resize can finish after a thumbnail jump.
+    if (destination !== null && Math.abs(rail.scrollLeft - plates[destination].offsetLeft) > 2) {
+      goTo(destination, false);
+    }
+  });
+  rail.addEventListener("wheel", event => {
+    if (event.deltaX || event.shiftKey) destination = null;
+  }, { passive: true });
+  prev.addEventListener("click", () => goTo(active - 1));
+  next.addEventListener("click", () => goTo(active + 1));
+  gallery.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const targets = { ArrowLeft: active - 1, ArrowRight: active + 1, Home: 0, End: last };
+    if (!(event.key in targets)) return;
+    event.preventDefault();
+    goTo(targets[event.key]);
+    if (thumbs.contains(event.target)) thumbs.children[active].focus({ preventScroll: true });
+    if (rail.contains(event.target)) plates[active].focus({ preventScroll: true });
+  });
+
+  // Touch and trackpads use native scrolling. Capture a mouse only once a drag starts.
+  rail.addEventListener("pointerdown", event => {
+    destination = null;
+    suppressClick = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag = { id: event.pointerId, x: event.clientX, left: rail.scrollLeft, index: active };
+  });
+  rail.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const distance = drag.x - event.clientX;
+    if (!suppressClick && Math.abs(distance) < 6) return;
+    if (!suppressClick) {
+      suppressClick = true;
+      rail.classList.add("is-dragging");
+      rail.setPointerCapture(event.pointerId);
+    }
+    rail.scrollLeft = drag.left + distance;
+  });
+  function finishDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    const start = drag;
+    drag = null;
+    if (!suppressClick) return;
+    const distance = start.x - event.clientX;
+    let i = nearest();
+    if (event.type === "pointerup" && i === start.index && Math.abs(distance) > 38) i += Math.sign(distance);
+    rail.classList.remove("is-dragging");
+    goTo(i);
+    setTimeout(() => { suppressClick = false; }, 0);
+  }
+  rail.addEventListener("pointerup", finishDrag);
+  rail.addEventListener("pointercancel", finishDrag);
+  rail.addEventListener("pointerleave", () => { if (!suppressClick) drag = null; });
+  select(0);
+  new ResizeObserver(() => {
+    if (railWidth !== rail.clientWidth) {
+      railWidth = rail.clientWidth;
+      goTo(active, false);
+    }
+  }).observe(rail);
 }
 
 /* --- 2. Eight Representation Ecosystems --- */
@@ -2496,13 +2592,14 @@ function renderExplorer(resetLimit) {
 
 /* --- 4. Modals & Clipboard --- */
 function openLightbox(src, cap) {
+  document.getElementById("lightboxFull").href = src;
   document.getElementById("lightboxImg").src = src;
   document.getElementById("lightboxCap").textContent = cap || "";
-  document.getElementById("lightboxModal").classList.add("open");
+  document.getElementById("lightboxModal").showModal();
 }
 function closeLightbox(e) {
   if (!e || e.target.id === "lightboxModal") {
-    document.getElementById("lightboxModal").classList.remove("open");
+    document.getElementById("lightboxModal").close();
   }
 }
 function openPaperBib(idx) {
@@ -2646,7 +2743,6 @@ document.addEventListener("keydown", e => {
       contentsMenu.open = false;
       contentsMenu.querySelector("summary").focus();
     }
-    document.getElementById("lightboxModal").classList.remove("open");
     document.getElementById("bibModal").classList.remove("open");
   }
 });
