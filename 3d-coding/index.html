@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
-<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 training corpora, and 634 surveyed works." />
+<meta name="description" content="Project page for '3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications' — unifying executable 3D representations, multimodal synthesis, RL & search, coding agents, Code World Models, and an interactive explorer of 72 benchmarks, 50 training corpora, and 645 catalog entries." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 training corpora, and 634 surveyed works." />
+<meta property="og:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 10 learning & search paradigms, 72 audited benchmarks, 50 training corpora, and 645 catalog entries." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 634 surveyed works." />
+<meta name="twitter:description" content="Comprehensive survey & interactive explorer across 8 executable 3D representation ecosystems, 72 audited benchmarks, 50 training corpora, and 645 catalog entries." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png" />
 <link rel="stylesheet" href="assets/katex/katex.min.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -1539,12 +1539,12 @@
     </nav>
 
     <div class="teaser-card">
-      <div class="teaser-img-wrap" onclick="openLightbox('assets/figures/teaser.webp', 'Teaser Overview — Executable 3D representations, closed-loop code synthesis, and interactive 3D world modeling.')">
-        <img src="assets/figures/teaser.webp" alt="3D Coding Teaser Figure" width="2400" height="944" />
+      <div class="teaser-img-wrap" onclick="openLightbox('assets/figures/teaser.webp', '3D coding brings executable representations, code synthesis, and world modeling into one workflow.')">
+        <img src="assets/figures/teaser.webp" alt="A robot at a CAD workbench between a part drawing and a simulated 3D environment." width="2400" height="944" />
         <span class="zoom-hint">Click to zoom</span>
       </div>
       <p class="teaser-caption">
-        <strong>From static surfaces to executable worlds.</strong> Programs specify geometry, materials, articulation, and interaction rules; running them inside deterministic CAD kernels, physics simulators, and game engines lets coding agents verify and refine the result.
+        <strong>From static surfaces to executable worlds.</strong> A drawing defines a part, a program builds it, and a simulator runs the resulting scene. Executing the code lets a model inspect the geometry and test what happens when the design changes.
       </p>
     </div>
 
@@ -1566,8 +1566,8 @@
         <div class="stat-label">Training Corpora</div>
       </div>
       <div class="stat-box">
-        <div class="stat-num">634</div>
-        <div class="stat-label">Surveyed Works</div>
+        <div class="stat-num">645</div>
+        <div class="stat-label">Catalog Entries</div>
       </div>
     </div>
 
@@ -1608,7 +1608,7 @@
             <span class="eq-kicker">Executable Spatial Programs &amp; Host Semantics</span>
             <span class="eq-num">Eq. 1</span>
           </div>
-          <div class="eq-display">\[ \mathcal{E}\!\left(P(\mathcal{S},\, \theta,\, t)\right) \;=\; \left(G,\; \mathcal{M},\; \Sigma\right) \]</div>
+          <div class="eq-display">\[ \mathcal{E}\!\left(P(\mathcal{S},\, \theta)\right) \;=\; \left(G,\; \mathcal{M},\; \Sigma\right) \]</div>
           <p class="eq-note">
             A symbolic program couples discrete structural operators \( \mathcal{S} \) (sketch constraints, Boolean trees, shader DAGs, kinematic chains, scene graphs) with continuous parameters \( \theta \in \mathbb{R}^{d_{\mathcal{S}}} \). Deterministic host execution \( \mathcal{E} \) compiles exact geometry \( G \), procedural appearance \( \mathcal{M} \), and physical/interactive state \( \Sigma \).
           </p>
@@ -1621,18 +1621,18 @@
           </div>
           <div class="eq-display">\[ o_t = \operatorname{Obs}_t\!\left(\mathcal{E}(P_t),\, x\right), \qquad P_{t+1} \sim \pi_{\mathrm{agent}}\!\left(\cdot \mid x,\, P_{1:t},\, o_{1:t}\right) \]</div>
           <p class="eq-note">
-            Agent harnesses expose live CAD kernels, Blender, and physics engines over MCP/JSON-RPC, returning compiler tracebacks, B-rep/Betti probes, and multi-view VQA critiques for iterative program repair.
+            Each round collects errors, measurements, or renders from the current program. Several tool calls can inform one revision. A revision budget limits how often the agent can change the code.
           </p>
         </div>
 
         <div class="eq-card indigo">
           <div class="eq-head">
-            <span class="eq-kicker">Persistent Code World Models (&ldquo;World Brain&rdquo;)</span>
+            <span class="eq-kicker">Persistent code world models</span>
             <span class="eq-num">Eq. 21</span>
           </div>
-          <div class="eq-display">\[ \Sigma_{t+1} = f_{\mathrm{code}}\!\left(\Sigma_t,\, a_t\right), \qquad I_{t+1} = \mathcal{R}_{\mathrm{render}}\!\left(\Pi(\Sigma_{t+1})\right) \]</div>
+          <div class="eq-display">\[ \begin{aligned}\Sigma_{t+1} &\sim p_{\mathrm{code}}(\cdot\mid\Sigma_t,a_t),\\ I_{t+1} &\sim p_{\mathrm{render}}(\cdot\mid\Pi(\Sigma_{t+1}),h_t^{\mathrm{vis}},c_t).\end{aligned} \]</div>
           <p class="eq-note">
-            Explicit code-mediated state transitions preserve permanent object identities, inventory logic, and contact physics over long horizons while projecting structural 3D proxies \( \Pi(\Sigma_{t+1}) \) to deterministic or neural generative renderers.
+            An action updates the stored world state. The renderer draws the next observation from a structural proxy, visual history \(h_t^{\mathrm{vis}}\), and conditioning inputs \(c_t\), such as a reference image or camera path.
           </p>
         </div>
       </div>
@@ -1645,7 +1645,7 @@
   <div class="container">
     <div class="sec-header">
       <h2 class="sec-title">The survey in figures</h2>
-      <p class="sec-desc">Explore the 10 core architecture, taxonomy, paradigm, and empirical audit figures from the paper. Click any diagram to inspect at full 2400px resolution.</p>
+      <p class="sec-desc">Browse the ten figures in paper order. Select a diagram for a larger view.</p>
     </div>
 
     <div class="fig-tabs" id="figTabs" role="tablist"></div>
@@ -1654,7 +1654,7 @@
       <div class="fig-stage-top">
         <div class="fig-meta-title">
           <span class="fig-badge" id="figSecBadge">Figure 1</span>
-          <h3 id="figTitle">End-to-End Landscape of 3D Coding</h3>
+          <h3 id="figTitle">3D coding from input to verification</h3>
         </div>
         <div class="fig-nav-btns">
           <button class="fig-nav-btn" type="button" onclick="stepFigure(-1)">&larr; Prev</button>
@@ -1662,8 +1662,8 @@
         </div>
       </div>
       <div class="fig-canvas" id="figCanvas" onclick="zoomCurrentFigure()">
-        <img id="figImg" src="assets/figures/landscape.webp" alt="End-to-End Landscape of 3D Coding" />
-        <span class="zoom-hint">Click to zoom (2400px)</span>
+        <img id="figImg" src="assets/figures/landscape.webp" alt="3D coding from input to verification" />
+        <span class="zoom-hint">Click to enlarge</span>
       </div>
       <p class="fig-stage-caption" id="figCaption"></p>
     </div>
@@ -1707,17 +1707,17 @@
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">1. Code Pretraining &amp; Multimodal Encoders</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Transfers general Python/JS/XML priors while aligning point-cloud, B-rep, drawing, and multi-view encoders to symbolic tokens.</div>
-            <div class="par-sys"><strong>Systems:</strong> CAD-Recode, MeshCoder, OmniSVG, Ortho2CAD, Point2CAD</div>
+            <div class="par-sys"><strong>Systems:</strong> CAD-Llama, CWM, CAD-Recode, CAD-MLLM, Img2CAD</div>
           </div>
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">2. Supervised Fine-Tuning (SFT)</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Token cross-entropy on curated prompt/render/mesh-to-code corpora; fast deployment but sensitive to many-to-one program equivalence.</div>
-            <div class="par-sys"><strong>Systems:</strong> DeepCAD, Text2CAD, BlenderLLM, StarVector, Shape2Program</div>
+            <div class="par-sys"><strong>Systems:</strong> DeepCAD, Text2CAD, MeshCoder, FlexCAD, OmniSVG</div>
           </div>
           <div class="par-item">
-            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">\(O(1)\)–\(O(T)\)</span></div>
+            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">\(O(1)\) pass</span></div>
             <div class="par-desc">Compresses verified multi-turn agent repair traces and procedural factory rollouts into compact student policies.</div>
-            <div class="par-sys"><strong>Systems:</strong> Zero-to-CAD, IterCAD, 3DCodeData, BlenderLore</div>
+            <div class="par-sys"><strong>Systems:</strong> Zero-to-CAD, BlenderLLM, PLAD, SIRI, PLLM, GIFT</div>
           </div>
         </div>
       </div>
@@ -1730,7 +1730,7 @@
         <div class="par-list">
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">4. Autoregressive RLVR &amp; Preference (GRPO / DPO)</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">Directly optimizes kernel compilation, 3D IoU/Chamfer, topology, and visual rewards without critic networks; guards against hardcoded reward hacking.</div>
+            <div class="par-desc">PPO and GRPO can use execution rewards, while DPO learns from preference pairs. A reward based only on resting overlap can favor a hardcoded model.</div>
             <div class="par-sys"><strong>Systems:</strong> CSGNet, CAD-Coder, cadrille, PartPO, Reason-SVG, MesaTask</div>
           </div>
           <div class="par-item">
@@ -1778,12 +1778,12 @@
         <div class="par-list">
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">\(O(T)\) turns</span></div>
-            <div class="par-desc">Spatial plan graphs, live MCP tool inspection, API RAG &amp; MDL macro libraries, and multi-agent studios lift execution pass rates toward 98–100%.</div>
+            <div class="par-desc">An agent can query the host, inspect a render or measurement, and revise its program. On 3DCodeBench the tested agent harness raised execution rates to 98.6–100% across nine backbones.</div>
             <div class="par-sys"><strong>Systems:</strong> MCP-Blender, CADCodeVerify, CADSmith, VIGA, BlenderAlchemy, SceneCraft, ShapeLib</div>
           </div>
           <div class="par-item">
             <div class="par-item-top"><span class="par-name">10b. Persistent Code World Models</span><span class="par-cost">Stateful rollout</span></div>
-            <div class="par-desc">Maintains drift-free symbolic state across 4 families: pure transition/MPC, 3D proxy-to-video generative renderers, compiled physics simulators, and Real2Sim code recovery.</div>
+            <div class="par-desc">Executable transition rules track entities and update their state after an action. A structural proxy can guide the next video frame. State accuracy and visual consistency can be evaluated separately.</div>
             <div class="par-sys"><strong>Systems:</strong> WorldCoder, CodeWM, CodeWM 2.0, Programmable World Model, Video2Game, PhysTalk</div>
           </div>
         </div>
@@ -1797,7 +1797,7 @@
   <div class="container">
     <div class="sec-header">
       <h2 class="sec-title">Explore the survey data</h2>
-      <p class="sec-desc">Compare benchmarks by verification channel, inspect dataset lineage, or search the bibliography by title, author, and venue.</p>
+      <p class="sec-desc">Compare benchmark checks, inspect dataset lineage, or search the literature catalog. The catalog includes 598 references cited in the paper and 47 additional works.</p>
     </div>
 
     <div class="explorer-shell">
@@ -1809,7 +1809,7 @@
           Corpora <span class="exp-count" id="cntCorp">50</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnPapers" onclick="switchExpTab('papers')">
-          Papers <span class="exp-count" id="cntPapers">634</span>
+          Papers <span class="exp-count" id="cntPapers">645</span>
         </button>
       </div>
 
@@ -1845,7 +1845,7 @@
   <div class="container">
     <div class="sec-header">
       <h2 class="sec-title">What do 72 benchmarks actually measure?</h2>
-      <p class="sec-desc">Auditing released evaluation harnesses reveals high execution checking but critical blind spots in mesh/B-rep topology, budget reporting, and counterfactual editability of newly synthesized programs.</p>
+      <p class="sec-desc">All 66 applicable suites check whether the output runs. Seven of the 72 suites check topology. Only CADEngBench varies parameters in a newly generated program and checks the result.</p>
     </div>
 
     <div class="audit-grid">
@@ -1859,30 +1859,37 @@
           <div class="bar-row"><span class="bar-name">Cost / Token Efficiency</span><div class="bar-track"><div class="bar-fill" style="width:39%"></div></div><span class="bar-pct">39%</span></div>
           <div class="bar-row"><span class="bar-name">Edit Supplied Code</span><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><span class="bar-pct">22%</span></div>
           <div class="bar-row"><span class="bar-name">Mesh / B-rep Topology</span><div class="bar-track"><div class="bar-fill warn" style="width:10%"></div></div><span class="bar-pct warn">10%</span></div>
-          <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:2.5%"></div></div><span class="bar-pct warn">1 / 72</span></div>
+          <div class="bar-row"><span class="bar-name">Counterfactual (CF*)</span><div class="bar-track"><div class="bar-fill warn" style="width:1.39%"></div></div><span class="bar-pct warn">1 / 72*</span></div>
         </div>
         <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
-          <strong>Three quantified confounders:</strong> (1) <em>Execution survivorship bias</em> inflates conditional geometry scores when low-compile models drop hard items (requiring unconditional decomposition \( \bar{q}_{\mathrm{all}} = r\,\bar{q}_{\mathrm{valid}} + (1-r)\,q_0 \) and paired common-success evaluation); (2) <em>Synthetic lineage leakage</em> reaches up to <strong>335&times;</strong> derivatives per seed template when splits ignore natural lineage units; and (3) <em>Harness &amp; budget coupling</em> shifts leaderboard rank across agent wrappers and reasoning-effort caps.
+          *Partial coverage: CADEngBench rebuilds each generated program at several parameter settings. DepthBenchCAD and PhysCodeGym provide domain-specific perturbation tests outside this 72-suite audit.
+        </p>
+        <p style="margin-top:10px;font-size:13px;color:var(--muted);">
+          <strong>Four factors change how scores should be read.</strong> Averaging only successful runs changes the test population. Access to target dimensions can improve a score even with the same agent. Edits from the same template are correlated. Rescaling or rotating a part before scoring can hide errors in size or orientation.
         </p>
       </div>
 
       <div class="audit-card">
         <h3>Counterfactual Design-Intent Protocol</h3>
         <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
-          Resting Chamfer/IoU and rendered VLM judges cannot distinguish a well-parameterized CAD/Blender program from hardcoded coordinates that shatter on the first edit. Trustworthy evaluation tests causal structure:
+          A flange can match every measurement at its original size and still break when resized. The paper proposes four stages for testing whether the inferred program preserves the intended behavior.
         </p>
         <div class="protocol-steps">
           <div class="p-step">
-            <strong>1. Bind Design-Intent Contract \( (x,\, \mathcal{I}) \)</strong>
-            <p>Pair multimodal observation \( x \) with a held-out family of structural relations or semantic edit specifications \( \mathcal{I} \) (e.g., coaxial bore margins, hinge clearance, albedo invariance).</p>
+            <strong>1. Log budget and target access</strong>
+            <p>Report execution rate, time, tokens, cost, and which target measurements or feedback the system could query.</p>
           </div>
           <div class="p-step">
-            <strong>2. Apply Counterfactual Intervention \( \Delta\mathcal{I} \) to Inferred Code \( \hat{P} \)</strong>
-            <p>Execute proportional parameter sweeps, localized edit instructions, or physical perturbations on the model&rsquo;s <em>own</em> synthesized program \( \hat{P} \to \hat{P}' \) rather than clean human-written seed code.</p>
+            <strong>2. Score the resting output</strong>
+            <p>State the scale and alignment conventions. Score geometry, topology, and appearance over all tasks and on the subset where both systems produced valid outputs.</p>
           </div>
           <div class="p-step">
-            <strong>3. Verify Re-Compiled Geometry, Topology &amp; State</strong>
-            <p>Audit \( \mathcal{E}(\hat{P}') = (\hat{G}', \hat{\mathcal{M}}', \hat{\Sigma}') \) against reference targets and invariant predicates (Betti number \( \beta_1 \), manifold validity, collision-free actuation) across matched compute budgets.</p>
+            <strong>3. Declare the design intent</strong>
+            <p>Specify what should change, what must stay fixed, and the interface for the edit. Hold the test intervention out during generation.</p>
+          </div>
+          <div class="p-step">
+            <strong>4. Intervene and check</strong>
+            <p>Apply the edit to the generated program, rerun it, and compare the result with a reference or a physical specification. A missing edit interface counts as a failure.</p>
           </div>
         </div>
       </div>
@@ -1979,72 +1986,72 @@ const FIGURES = [
   {
     tab: "1. Landscape",
     sec: "Figure 1",
-    title: "End-to-End Architecture and Landscape of 3D Coding",
+    title: "3D coding from input to verification",
     src: "assets/figures/landscape.webp",
-    caption: "Unifying multimodal input specifications, four paradigm families from single-pass SFT and verifiable RL to test-time search and closed-loop coding agents, eight executable representation ecosystems, and multi-channel counterfactual verification."
+    caption: "Follow a generation, reconstruction, or editing request through four ways of writing a program. Five examples show what those programs produce, where they run, and how the outputs can be tested."
   },
   {
-    tab: "2. Four-Era Roadmap",
+    tab: "2. Four eras",
     sec: "Figure 2",
-    title: "Four-Era Evolution of 3D Coding (1968–2026)",
+    title: "From symbolic CAD to agents and world models",
     src: "assets/figures/fig2_roadmap.webp",
-    caption: "Tracing six decades from analytical CAD kernels and procedural grammars (1968–2014) through neurosymbolic program induction (2015–2021) and foundation-model single-pass synthesis (2022–2024) to execution-RL, MCP coding agents, and persistent Code World Models (2025–2026)."
+    caption: "The timeline tracks symbolic modeling (1968–2016), learned domain-specific programs (2017–2022), native host code (2023–2024), and agents and world models (2025–2026). The publication chart counts 36 works in 2023 and 123 in 2026 in the plotted corpus."
   },
   {
-    tab: "3. Modular Taxonomy",
+    tab: "3. Taxonomy",
     sec: "Figure 3",
-    title: "Modular Six-Pillar Taxonomy of the Survey",
+    title: "How the survey organizes 3D coding",
     src: "assets/figures/fig3_taxonomy.webp",
-    caption: "Decoupling target executable representation, multimodal task formulation, learning and search optimization, agentic runtime architecture, datasets and verification protocols, and real-world deployments & open challenges."
+    caption: "Six panels connect executable representations and task definitions to learning, runtime agents, verification, and applications. A task such as editing a CAD part can use several learning methods and can be evaluated with several checks."
   },
   {
-    tab: "4. Eight Representations",
+    tab: "4. Representations",
     sec: "Figure 4",
-    title: "Programmatic Anatomy Across Eight Executable Representation Families",
+    title: "What each program can control",
     src: "assets/figures/fig4_representations.webp",
-    caption: "Compact schematic mechanisms, exposed structural controls, and representative execution hosts spanning 2D constrained sketches, B-rep/CSG solids, procedural assemblies, material graphs, articulated URDF/MuJoCo physics, interactive scenes, 4D camera/animation tracks, and persistent world state."
+    caption: "Eight examples pair program operations with the structures they control. Follow a constraint in a sketch, a dependency in a material graph, or a state update in an interactive world."
   },
   {
-    tab: "5. Learning & Search",
+    tab: "5. Scene and animation",
+    sec: "Figure 5",
+    title: "A cabinet door and camera on a shared clock",
+    src: "assets/figures/scene_animation_programs.webp",
+    caption: "A click starts a two-second animation. The door eases through a 90° hinge rotation while the camera orbits a fixed target at a constant angular speed. Views at 0, 1, and 2 seconds show how the scene hierarchy and the two motion tracks work together."
+  },
+  {
+    tab: "6. Learning and search",
     sec: "Figure 6",
-    title: "Ten Learning, Post-Training, and Test-Time Optimization Sub-Paradigms",
+    title: "Where execution enters learning and search",
     src: "assets/figures/fig5_paradigms.webp",
-    caption: "Comparing supervision interfaces, gradient/reward pathways, and test-time compute scaling across code pretraining, SFT, rollout distillation, RLVR (PPO/DPO/GRPO), diffusion/flow RL, model merging, differentiable surrogates, e-graph/SMC search, and hybrid execution-guided search."
+    caption: "The return arrows distinguish three uses of execution feedback. Training updates a policy, search refines a candidate program, and a runtime agent inspects the result before its next revision."
   },
   {
-    tab: "6. Agents & World Models",
+    tab: "7. Agents and worlds",
     sec: "Figure 7",
-    title: "Closed-Loop Coding Agents, MCP Tool Harnesses & Code World Models",
+    title: "Program repair and persistent world state",
     src: "assets/figures/fig7_coding_agent.webp",
-    caption: "Architecture of modern agentic 3D coding: spatial plan graphs, JSON-RPC/MCP execution & multi-oracle inspection, API RAG, state snapshots & MDL skill libraries, role-specialized multi-agent studios, and drift-free persistent Code World Models."
+    caption: "An agent plans a scene, runs its code, and inspects the result. The chair example shows what a Code World Model keeps between actions: moving the chair updates its stored location and the structural proxy used for the next render."
   },
   {
-    tab: "7. Data & Benchmark Flywheel",
+    tab: "8. Benchmarks and corpora",
     sec: "Figure 8",
-    title: "Six-Tier Ecosystem, Four-Stage Curation Flywheel & Lineage Leakage",
+    title: "How benchmark failures guide data collection",
     src: "assets/figures/sec6_data_bench_flywheel.webp",
-    caption: "Connecting the 72-benchmark verification tiers with the 4-stage corpus curation pipeline (human seeds -> multimodal relabeling -> procedural factories -> agentic rollouts) and illustrating why train/test splits must partition by natural lineage unit (up to 335x template expansion)."
+    caption: "Across six domains, the audit connects 72 benchmark suites to 50 training corpora. A single seed can produce many examples: VLMaterial has about 335 derivatives per lineage unit. The final panel shows why splits and uncertainty estimates should account for shared origins."
   },
   {
-    tab: "8. Empirical Channel Audit",
+    tab: "9. Evaluation audit",
     sec: "Figure 9",
-    title: "Empirical Audit of 72 Benchmarks & Quantitative Evaluation Confounders",
+    title: "What the harness measures",
     src: "assets/figures/fig6_empirical_audit.webp",
-    caption: "(a) Verification-channel coverage across 72 public benchmarks showing severe under-coverage of topology (10%) and counterfactual editability (1/72); (b–c) empirical quantification of execution survivorship bias, multi-turn budget confounders, and synthetic lineage leakage."
+    caption: "Only one of 72 benchmarks partially tests edits to newly inferred code. On 3DCodeBench, an agent raises execution rates for nine backbones, yet mean SigLIP-2 on executable outputs falls for eight. A separate 3DHarnessBench ablation shows how much access to target measurements changes the score."
   },
   {
-    tab: "9. Counterfactual Protocol",
+    tab: "10. Design intent",
     sec: "Figure 10",
-    title: "Why Resting Metrics Miss Design Intent & Counterfactual Verification",
+    title: "A resize reveals a hidden design error",
     src: "assets/figures/plate.webp",
-    caption: "Two programs with identical resting geometry behave oppositely under proportional resizing, topological edits, or relighting. Our counterfactual protocol binds observation x to design-intent contract I and verifies re-executed outputs after held-out interventions ΔI."
-  },
-  {
-    tab: "10. Open Frontiers",
-    sec: "Figure 11",
-    title: "3D Coding Middleware Stack & Open Research Frontiers",
-    src: "assets/figures/atlas_p6_frontier_peaks.webp",
-    caption: "Connecting foundation-model spatial reasoning, hybrid symbolic–neural 3D representations, Embodied/VLA grounding, leak-free data scaling pipelines, and counterfactual budget-aware evaluation."
+    caption: "Two programs produce the same 40 mm flange. At 64 mm, holes tied to the flange length move with it, while holes fixed at ±10 mm cut 6 mm into the ribs. The other panels test a blocked bore, relighting, and a moving joint before setting out the four-stage evaluation protocol."
   }
 ];
 
@@ -2076,84 +2083,108 @@ function zoomCurrentFigure() {
 /* --- 2. Eight Representation Ecosystems --- */
 const REPS = [
   {
-    num: 1, band: "geom", color: "teal",
+    num: 1,
+    band: "geom",
+    color: "teal",
     name: "2D Sketches & Vector Graphics",
     hosts: ["constraint", "svg"],
     apis: "Constrained CAD sketches, SVG paths, TikZ / PGF diagrams",
-    runtimes: "Onshape / SolveSpace, browser / Cairo, LaTeX",
-    diff: "Differentiable vector rasterization (DiffVG)",
+    runtimes: "Onshape/SolveSpace, browser/Cairo, LaTeX",
+    transfer: "High (XML/TeX)",
+    diff: "Diff. vector (DiffVG)",
     handles: "Coincidence/tangent constraints, Bezier handles, diagram nodes",
-    hazard: "Inconsistent constraint loops fail solver; ungrouped raw paths hinder edits"
+    hazard: "Over-constrained loops fail solver; ungrouped raw paths hinder edits."
   },
   {
-    num: 2, band: "geom", color: "teal",
-    name: "Parametric & Implicit CAD Solids",
+    num: 2,
+    band: "geom",
+    color: "teal",
+    name: "Parametric & Implicit CAD",
     hosts: ["cad", "openscad"],
-    apis: "CSG, CadQuery, FeatureScript, OpenSCAD, F-Rep / SDF (Libfive, OpenVCAD)",
-    runtimes: "OpenCASCADE (OCCT), Parasolid, FreeCAD, CGAL, Libfive",
-    diff: "Interval / SDF relaxation (SECAD-Net, UCSG-Net)",
-    handles: "2D sketch relations, coaxial bores, feature history, implicit lattices",
-    hazard: "Non-unique histories yield equivalent solids; invalid fillets/loops fail kernel"
+    apis: "CSG, CadQuery, FeatureScript, OpenSCAD, F-Rep/SDF (Libfive, OpenVCAD)",
+    runtimes: "OpenCASCADE, Parasolid, CGAL, Libfive",
+    transfer: "High (Python/C)",
+    diff: "Interval / surrogate",
+    handles: "2D constraints, coaxial bores, implicit lattices",
+    hazard: "Reordered cuts yield identical B-rep; invalid loop or fillet crashes kernel."
   },
   {
-    num: 3, band: "geom", color: "teal",
+    num: 3,
+    band: "geom",
+    color: "teal",
     name: "Procedural Geometry & Assembly Programs",
     hosts: ["blender", "code"],
-    apis: "L-systems, CGA shape grammars, PlankAssembly DSLs, Blender Geometry Nodes, bpy",
-    runtimes: "Blender, Houdini, custom grammar / DSL interpreters",
-    diff: "Supported node subsets (PyTorchGeoNodes)",
-    handles: "Repetition counts, face-attachment coordinates, shared macro dimensions",
-    hazard: "Missing parameter bindings break co-variation; floating or intersecting parts"
+    apis: "L-systems, CGA rules, assembly DSLs, Geometry Nodes, host scripts",
+    runtimes: "Grammar/DSL interpreters, Blender, Houdini",
+    transfer: "Depends on model",
+    diff: "Node subset (PyTorchGeoNodes)",
+    handles: "Repetition counts, attachment coordinates, shared dimensions",
+    hazard: "Missing dependencies limit edits; disconnected parts."
   },
   {
-    num: 4, band: "phys", color: "ochre",
+    num: 4,
+    band: "phys",
+    color: "ochre",
     name: "Appearance & Material Programs",
     hosts: ["material", "glsl"],
-    apis: "Procedural shader DAGs, MaterialX, OSL, GLSL / HLSL, Blender shader scripts",
-    runtimes: "Cycles, Substance Designer, OpenGL / WebGL, Mitsuba",
-    diff: "Differentiable graph & path-tracing backends (MATch, Mitsuba)",
-    handles: "Procedural noise scales, UV/object coordinate bindings, shared roughness signals",
-    hazard: "Coordinate-frame mismatch under scaling; albedo–illumination ambiguity"
+    apis: "Material graphs, MaterialX, GLSL/OSL, graph-construction scripts",
+    runtimes: "Cycles, Substance, OpenGL, Mitsuba",
+    transfer: "Depends on model",
+    diff: "Backend-specific (Mitsuba)",
+    handles: "Pattern scales, coordinate mappings, shared material signals",
+    hazard: "Incorrect coordinate binding; albedo–lighting ambiguity."
   },
   {
-    num: 5, band: "phys", color: "ochre",
+    num: 5,
+    band: "phys",
+    color: "ochre",
     name: "Articulation & Physics Programs",
     hosts: ["urdf", "mujoco"],
-    apis: "URDF, MJCF, USDPhysics, SDF, Genesis / Drake / FEA (COMSOL) simulation specs",
-    runtimes: "MuJoCo, Isaac Lab, Genesis, PyBullet, OpenFOAM / COMSOL",
-    diff: "Differentiable rigid/soft physics kernels (Warp, DiffTaichi, MJX)",
-    handles: "Parent-local joint axes, angular/prismatic limits, mass/inertia, contact pairs",
-    hazard: "Self-collision under actuation; uncalibrated mass/friction topples mechanisms"
+    apis: "URDF, MJCF, host API models, numerical simulation kernels",
+    runtimes: "MuJoCo, SAPIEN, DiffTaichi, Warp, MPM solvers",
+    transfer: "High (XML/Py)",
+    diff: "Per kernel (DiffTaichi, Warp)",
+    handles: "Joint frames and limits, inertial/contact parameters, update rules",
+    hazard: "An initial pose does not determine motion constraints or physical response."
   },
   {
-    num: 6, band: "world", color: "indigo",
+    num: 6,
+    band: "world",
+    color: "indigo",
     name: "Scene Composition & Interaction Programs",
     hosts: ["scenegraph", "threejs"],
-    apis: "Declarative layout DSLs, OpenUSD scene graphs, Three.js / Godot / Unreal scripts",
-    runtimes: "WebGL / Three.js, Godot, Unreal Engine, Unity, Blender",
-    diff: "Differentiable layout constraint objectives (LayoutVLM, PhyScene)",
-    handles: "Parent-local transform hierarchies, support/clearance rules, event callbacks",
-    hazard: "Plausible resting layout without causal bindings; broken cross-file event logic"
+    apis: "Layout DSLs, scene hierarchies, host scripts, event handlers",
+    runtimes: "DSL interpreters, Blender, browser runtimes, Unity/Godot",
+    transfer: "Model / language dependent",
+    diff: "Runtime / operator dependent",
+    handles: "Entity references, parent-local transforms, placement rules, behavior bindings",
+    hazard: "Relative placements can drift after edits, or events can address stale entities."
   },
   {
-    num: 7, band: "world", color: "indigo",
-    name: "4D Animation & Camera Programs",
+    num: 7,
+    band: "world",
+    color: "indigo",
+    name: "Animation & Camera Programs",
     hosts: ["spline", "python"],
-    apis: "Keyframe & spline tracks, procedural motion scripts, Manim, cinematography DSLs",
-    runtimes: "Blender animation engine, Manim, browser SVG/Canvas, game timelines",
-    diff: "Differentiable SDF camera trajectory optimization (CinemaTraj)",
-    handles: "Shared clock origins, smoothstep/spline curves, target-locked camera frusta",
-    hazard: "Prescribed kinematics ignore contact dynamics; temporal occlusion & clipping"
+    apis: "Property tracks, Manim scripts, camera DSLs, keyframes/rigs",
+    runtimes: "Animation engines, Blender, Manim, control-video renderers",
+    transfer: "Model / language dependent",
+    diff: "Runtime / operator dependent",
+    handles: "Target properties, time origins and durations, camera paths and scene references",
+    hazard: "Misaligned clocks, stale camera targets, or invalid intermediate configurations."
   },
   {
-    num: 8, band: "world", color: "indigo",
+    num: 8,
+    band: "world",
+    color: "indigo",
     name: "World State & Transition Programs",
     hosts: ["trace", "video"],
-    apis: "Executable Python state machines \\(f_{\\mathrm{code}}(\\Sigma_t, a_t)\\) + 3D structural proxy renderers",
-    runtimes: "Python sandboxes, physics/game steppers, proxy-conditioned video renderers",
-    diff: "Hybrid symbolic transition + neural video rendering",
-    handles: "Persistent entity IDs, off-screen inventory/logic, invariant rule assertions",
-    hazard: "Proxy granularity trade-off (visual cue leakage vs. appearance drift on re-entry)"
+    apis: "Entity-state schemas, transition functions, renderer-control programs (Programmable World Model, Code World Model)",
+    runtimes: "Code runtimes, physics engines, video generators",
+    transfer: "Varies with language",
+    diff: "Varies with runtime",
+    handles: "Entity identities, relations, transition rules, rendering bindings",
+    hazard: "Persistent state and generated observations may disagree."
   }
 ];
 
@@ -2179,7 +2210,8 @@ function filterReps(band, btn) {
       <div class="rep-kv">
         <span class="rep-k">Program forms</span><span class="rep-v">${r.apis}</span>
         <span class="rep-k">Runtimes</span><span class="rep-v">${r.runtimes}</span>
-        <span class="rep-k">Gradients \\( \\nabla_\\theta \\mathcal{E} \\)</span><span class="rep-v">${r.diff}</span>
+        <span class="rep-k">Pretraining transfer</span><span class="rep-v">${r.transfer}</span>
+        <span class="rep-k">Differentiability</span><span class="rep-v">${r.diff}</span>
         <span class="rep-k">Edit handles</span><span class="rep-v">${r.handles}</span>
         <span class="rep-k">Failure mode</span><span class="rep-v hazard">${r.hazard}</span>
       </div>
@@ -2188,7 +2220,7 @@ function filterReps(band, btn) {
   typeset(document.getElementById("repGrid"));
 }
 
-/* --- 3. Interactive Explorer (72 Benchmarks, 50 Corpora, 634 Papers) --- */
+/* --- 3. Interactive Explorer (72 Benchmarks, 50 Corpora, 645 Catalog Entries) --- */
 let DB = { benchmarks: [], corpora: [], papers: [] };
 let expMode = "benchmarks";
 let activeChannels = new Set();
@@ -2260,7 +2292,7 @@ function switchExpTab(mode) {
     chipBar.innerHTML = `<span class="chip-label">Curation Stage:</span>` +
       stages.map(st => `<button type="button" class="filter-chip${st === "all" ? " active" : ""}" onclick="setCuration('${st}', this)">${st === "all" ? "All 4 Stages" : st}</button>`).join("");
   } else {
-    search.placeholder = "Search 634 surveyed works by title, author, venue (CVPR, SIGGRAPH, NeurIPS...), or BibTeX key...";
+    search.placeholder = "Search by title, author, venue, or BibTeX key...";
     sel1.innerHTML = `
       <option value="all">All Years (1968–2026)</option>
       <option value="2026">2026</option>
@@ -2438,7 +2470,7 @@ function renderExplorer(resetLimit) {
 
     const slice = lastFiltered.slice(0, visibleLimit);
     document.getElementById("expStatusText").textContent =
-      `Showing ${slice.length} of ${lastFiltered.length} matching works (${DB.papers.length} total in the survey bibliography)`;
+      `Showing ${slice.length} of ${lastFiltered.length} matching works (${DB.papers.length} total in the catalog)`;
 
     if (lastFiltered.length > visibleLimit) {
       moreBar.style.display = "";
@@ -2454,7 +2486,7 @@ function renderExplorer(resetLimit) {
         <div class="row-sub">${esc(p.authors)}</div>
       </td>
       <td class="mono">${p.year || "—"}</td>
-      <td><span class="tier-tag">${esc(p.venue || "Preprint")}</span></td>
+      <td><span class="tier-tag">${esc(p.venue || "—")}</span></td>
       <td><div class="sec-badges">${paperTopics(p).map(s => `<span class="sec-b">${esc(s)}</span>`).join("")}</div></td>
       <td>${renderLinks(p.links, idx)}</td>
     </tr>`).join("");
