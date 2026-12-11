@@ -491,7 +491,8 @@
     background: #fff;
   }
   .teaser-img-wrap:focus-visible { outline: 2px solid var(--brand-deep); outline-offset: 3px; }
-  .teaser-img-wrap img {
+  .teaser-img-wrap img,
+  .teaser-img-wrap video {
     display: block;
     width: 100%;
     height: auto;
@@ -1508,8 +1509,8 @@
     </nav>
 
     <div class="teaser-card">
-      <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox(this.querySelector('img').currentSrc, this.querySelector('img').alt)">
-        <img src="assets/figures/teaser.webp?v=factory" alt="A factory scene illustrating executable programs being designed, edited, executed, and transformed into geometry, behavior, and interactive 3D worlds." width="2400" height="945" />
+      <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox('assets/figures/teaser.webp?v=factory', this.querySelector('video').getAttribute('aria-label'))">
+        <video src="assets/figures/teaser.mp4?v=anim" poster="assets/figures/teaser.webp?v=factory" autoplay muted loop playsinline preload="auto" width="1600" height="630" aria-label="A factory scene illustrating executable programs being designed, edited, executed, and transformed into geometry, behavior, and interactive 3D worlds."></video>
         <span class="zoom-hint">Click to zoom</span>
       </button>
       <p class="teaser-caption">
