@@ -4,9 +4,9 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
-<meta name="description" content="Explore executable 3D representations, coding agents, and world models. Compare what 71 benchmarks measure and browse 50 datasets and 650 works." />
+<meta name="description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="Explore executable 3D representations, coding agents, and world models. Compare what 71 benchmarks measure and browse 50 datasets and 650 works." />
+<meta property="og:description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="Explore executable 3D representations, coding agents, and world models. Compare what 71 benchmarks measure and browse 50 datasets and 650 works." />
+<meta name="twitter:description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
 <link rel="stylesheet" href="assets/katex/katex.min.css" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -346,6 +346,13 @@
   .title-rest {
     color: #161124;
   }
+  .hero-positioning {
+    max-width: 780px;
+    margin: 0 auto;
+    color: var(--brand-deep);
+    font: 600 15px/1.5 var(--sans);
+    letter-spacing: 0.01em;
+  }
   .grad-prefix {
     display: inline-block;
     background: linear-gradient(102deg, #a828f0 0%, #7b2d8b 28%, #5b54e8 60%, #2794f2 85%, #9b2de6 100%);
@@ -426,7 +433,7 @@
   /* Resource links beneath the author list */
   .resource-links {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     width: min(100%, 540px);
     margin: 4px auto 30px;
     padding: 3px;
@@ -512,7 +519,7 @@
 
   .stats-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     padding: 26px 0 4px;
   }
@@ -1401,6 +1408,7 @@
         <span class="title-line"><span class="grad-prefix">3D Coding:</span> <span class="title-rest">Foundations, Representations,</span></span>
         <span class="title-line"><span class="title-rest">Methods, Benchmarks, and Applications</span></span>
       </h1>
+      <p class="hero-positioning">The first dedicated survey of 3D coding as a paradigm for representing spatial and dynamic content with executable programs.</p>
     </div>
 
     <div class="grad-rule"></div>
@@ -1481,6 +1489,10 @@
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
       </a>
+      <a href="https://arxiv.org/abs/2612.17181" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        Paper
+      </a>
       <a href="#explorer">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         Catalog
@@ -1497,11 +1509,11 @@
 
     <div class="teaser-card">
       <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox(this.querySelector('img').currentSrc, this.querySelector('img').alt)">
-        <img src="assets/figures/teaser.webp?v=factory" alt="At a factory workbench, robots model a flange, change its bore from 8 mm to 14 mm in CadQuery, and simulate a robot arm and a 3D scene." width="2400" height="945" />
+        <img src="assets/figures/teaser.webp?v=factory" alt="A factory scene illustrating executable programs being designed, edited, executed, and transformed into geometry, behavior, and interactive 3D worlds." width="2400" height="945" />
         <span class="zoom-hint">Click to zoom</span>
       </button>
       <p class="teaser-caption">
-        <strong>From CAD to simulation.</strong> Changing one line of CadQuery code widens the flange bore from 8 mm to 14 mm. At the next station, executable models drive a robot arm and an interactive 3D scene.
+        <strong>From design intent to executable 3D content.</strong> The factory represents 3D coding as a general paradigm. Programs encode structure, parameters, appearance, and behavior, can be revised and re-executed, and become editable geometry, materials, articulated motion, or interactive worlds.
       </p>
     </div>
 
@@ -1521,10 +1533,6 @@
       <div class="stat-box">
         <div class="stat-num">50</div>
         <div class="stat-label">Datasets &amp; Corpora</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">650</div>
-        <div class="stat-label">Works in Catalog</div>
       </div>
     </div>
 
@@ -1875,7 +1883,7 @@
   title  = {{3D Coding}: Foundations, Representations, Methods, Benchmarks, and Applications},
   author = {He, Junwei and Ma, Hongbo and Xiao, Qinfeng and Hu, Jiakui and Li, Heyuan and Yin, Xiangchen and Luo, Meng and Yang, Runyi and Fan, Liaoyuan and Mi, Yapeng and Wang, Song and Zhao, Yanjun and Su, Yuanhao and Cui, Xiao and Huang, Jie and Cao, Zhe and Chen, Dubing and Wang, Sibo and Fang, Shuangkang and Dong, Guanting and Jiang, Guanyu and Huang, Rui and Zhong, Yiwu and Han, Xiaoguang and Jiang, Chenfanfu and Li, Houqiang and Luo, Ping and Pollefeys, Marc and Van Gool, Luc},
   year   = {2026},
-  url    = {https://halley-lab.github.io/3d-coding/}
+  url    = {https://arxiv.org/abs/2612.17181}
 }</pre>
     </div>
   </div>
