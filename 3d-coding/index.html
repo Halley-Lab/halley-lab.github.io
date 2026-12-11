@@ -433,32 +433,29 @@
   /* Resource links beneath the author list */
   .resource-links {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    width: min(100%, 540px);
-    margin: 4px auto 30px;
-    padding: 3px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--card);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(6px, 1.5vw, 12px);
+    width: min(100%, 488px);
+    margin: 16px auto 32px;
   }
   .resource-links a {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
-    min-height: 44px;
-    border-radius: 6px;
-    color: var(--muted);
-    font-size: 14px;
-    font-weight: 600;
+    gap: clamp(5px, 1vw, 9px);
+    min-height: 48px;
+    border-radius: 10px;
+    background: var(--brand-deep);
+    color: #fff;
+    font-size: clamp(14px, 2vw, 16px);
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
   }
-  .resource-links svg { width: 15px; height: 15px; flex: none; }
-  .resource-links a:hover, .resource-links a:focus-visible {
-    color: var(--brand-deep);
-    background: var(--brand-soft);
-  }
-  @media (max-width: 540px) {
-    .resource-links a { flex-direction: column; gap: 4px; font-size: 12px; line-height: 1.3; }
+  .resource-links svg { width: 18px; height: 18px; flex: none; }
+  .resource-links a:hover { background: var(--brand); }
+  .resource-links a:focus-visible {
+    outline: 3px solid var(--brand-blue);
+    outline-offset: 3px;
   }
 
   /* Teaser Card & Metrics Strip */
@@ -1169,6 +1166,15 @@
     padding: 20px 22px;
     overflow-x: auto;
   }
+  #paper-citation { scroll-margin-top: 24px; }
+  .bib-source {
+    display: inline-block;
+    margin-bottom: 18px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  #mainBibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
   .bib-box pre {
     font-size: 12.6px;
     line-height: 1.62;
@@ -1482,10 +1488,6 @@
     </div>
 
     <nav class="resource-links" aria-label="Project resources">
-      <a href="#abstract">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Overview
-      </a>
       <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
         <svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
         GitHub
@@ -1494,15 +1496,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         Paper
       </a>
-      <a href="#explorer">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        Catalog
-      </a>
-      <a href="#figures">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-        Figures
-      </a>
-      <a href="#citation">
+      <a href="#paper-citation">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         Citation
       </a>
@@ -1878,13 +1872,17 @@
         </div>
     </div>
 
-    <div class="bib-box">
+    <div class="bib-box" id="paper-citation">
+      <a class="bib-source" href="https://arxiv.org/bibtex/2612.17181" target="_blank" rel="noopener">arXiv BibTeX</a>
       <button type="button" class="copy-btn" onclick="copyMainBib(this)">Copy BibTeX</button>
-<pre id="mainBibtex">@misc{he20263dcoding,
-  title  = {{3D Coding}: Foundations, Representations, Methods, Benchmarks, and Applications},
-  author = {He, Junwei and Ma, Hongbo and Xiao, Qinfeng and Hu, Jiakui and Li, Heyuan and Yin, Xiangchen and Luo, Meng and Yang, Runyi and Fan, Liaoyuan and Mi, Yapeng and Wang, Song and Zhao, Yanjun and Su, Yuanhao and Cui, Xiao and Huang, Jie and Cao, Zhe and Chen, Dubing and Wang, Sibo and Fang, Shuangkang and Dong, Guanting and Jiang, Guanyu and Huang, Rui and Zhong, Yiwu and Han, Xiaoguang and Jiang, Chenfanfu and Li, Houqiang and Luo, Ping and Pollefeys, Marc and Van Gool, Luc},
-  year   = {2026},
-  url    = {https://arxiv.org/abs/2612.17181}
+<pre id="mainBibtex">@misc{he20263dcodingfoundationsrepresentations,
+      title={3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
+      author={Junwei He and Hongbo Ma and Qinfeng Xiao and Jiakui Hu and Heyuan Li and Xiangchen Yin and Meng Luo and Runyi Yang and Liaoyuan Fan and Yapeng Mi and Song Wang and Yanjun Zhao and Yuanhao Su and Xiao Cui and Jie Huang and Zhe Cao and Dubing Chen and Sibo Wang and Shuangkang Fang and Guanting Dong and Guanyu Jiang and Rui Huang and Yiwu Zhong and Xiaoguang Han and Chenfanfu Jiang and Houqiang Li and Ping Luo and Marc Pollefeys and Luc Van Gool},
+      year={2026},
+      eprint={2612.17181},
+      archivePrefix={arXiv},
+      primaryClass={cs.GR},
+      url={https://arxiv.org/abs/2612.17181},
 }</pre>
     </div>
   </div>
@@ -2499,9 +2497,19 @@ function closeBibModal(e) {
     document.getElementById("bibModal").classList.remove("open");
   }
 }
-function copyMainBib(btn) {
-  navigator.clipboard.writeText(document.getElementById("mainBibtex").textContent.trim());
-  btn.textContent = "Copied!";
+async function copyMainBib(btn) {
+  const entry = document.getElementById("mainBibtex");
+  try {
+    await navigator.clipboard.writeText(entry.textContent.trim());
+    btn.textContent = "Copied!";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(entry);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    btn.textContent = "Text selected";
+  }
   setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
 }
 function copyPaperBib(btn) {
