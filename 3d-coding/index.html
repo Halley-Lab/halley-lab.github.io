@@ -433,9 +433,9 @@
   /* Resource links beneath the author list */
   .resource-links {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(6px, 1.5vw, 12px);
-    width: min(100%, 488px);
+    width: min(100%, 652px);
     margin: 16px auto 32px;
   }
   .resource-links a {
@@ -452,6 +452,9 @@
     box-shadow: var(--shadow-sm);
   }
   .resource-links svg { width: 18px; height: 18px; flex: none; }
+  @media (max-width: 580px) {
+    .resource-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   .resource-links a:hover { background: var(--brand); }
   .resource-links a:focus-visible {
     outline: 3px solid var(--brand-blue);
@@ -493,6 +496,14 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+  /* Register the static lettering to its crop in the 1920 × 756 video. */
+  .teaser-img-wrap .teaser-lettering {
+    position: absolute;
+    left: calc(100% * 760 / 1920);
+    top: calc(100% * 492 / 756);
+    width: calc(100% * 320 / 1920);
+    pointer-events: none;
   }
   .zoom-hint {
     position: absolute;
@@ -1496,6 +1507,10 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
         Paper
       </a>
+      <a href="https://huggingface.co/papers/2612.17181" target="_blank" rel="noopener">
+        <span aria-hidden="true">🤗</span>
+        Hugging Face
+      </a>
       <a href="#paper-citation">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         Citation
@@ -1503,8 +1518,9 @@
     </nav>
 
     <div class="teaser-card">
-      <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox('assets/figures/teaser.webp?v=c05a3bc195ad', this.querySelector('video').getAttribute('aria-label'))">
-        <video src="assets/figures/teaser.mp4?v=1ec3f15a47de" poster="assets/figures/teaser.webp?v=c05a3bc195ad" autoplay muted loop playsinline preload="auto" width="1920" height="756" aria-label="A factory scene illustrating executable programs being designed, edited, executed, and transformed into geometry, behavior, and interactive 3D worlds."></video>
+      <button type="button" class="teaser-img-wrap" aria-label="Enlarge the factory illustration" onclick="openLightbox('assets/figures/teaser.webp?v=5d5da9ab68ee', this.querySelector('video').getAttribute('aria-label'))">
+        <video src="assets/figures/teaser.mp4?v=8d699700ffe4" poster="assets/figures/teaser.webp?v=5d5da9ab68ee" autoplay muted loop playsinline preload="auto" width="1920" height="756" aria-label="A factory scene illustrating executable programs being designed, edited, executed, and transformed into geometry, behavior, and interactive 3D worlds."></video>
+        <img class="teaser-lettering" src="assets/figures/cadquery-lettering.png" alt="" width="320" height="120">
         <span class="zoom-hint">Click to zoom</span>
       </button>
       <p class="teaser-caption">
