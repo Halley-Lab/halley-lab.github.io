@@ -4,19 +4,21 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
-<meta name="description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
+<link rel="canonical" href="https://halley-lab.github.io/3d-coding/" />
+<meta name="description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
+<meta property="og:description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
+<meta property="og:image:alt" content="3D Coding survey cover showing robots building and testing 3D models in a digital factory." />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="The first dedicated survey of 3D coding, a paradigm for representing spatial and dynamic content as executable programs. Compare 71 benchmarks and browse 50 datasets." />
+<meta name="twitter:description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
-<link rel="stylesheet" href="assets/katex/katex.min.css" />
+<meta name="twitter:image:alt" content="3D Coding survey cover showing robots building and testing 3D models in a digital factory." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
 <style>
   @font-face {
@@ -49,17 +51,11 @@
     --brand-deep: #561d6d;
     --brand-blue: #3468b2;
     --brand-soft: #f5eef9;
-    --brand-line: #dec8ea;
     --teal: #1d695b;
     --teal-soft: #eaf5f2;
     --ochre: #8c5a18;
     --ochre-soft: #faf2e4;
-    --indigo: #2c4c8e;
-    --indigo-soft: #edf1fa;
-    --rust: #99392b;
-    --rust-soft: #fbeee9;
     --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --serif: "Iowan Old Style", "Source Serif 4", "Source Serif Pro", Charter, Georgia, serif;
     --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
     --shadow-sm: 0 2px 10px rgba(56, 22, 84, 0.045);
     --shadow-md: 0 12px 32px rgba(64, 26, 96, 0.08);
@@ -244,27 +240,6 @@
   .contents-panel a:hover, .contents-panel a:focus-visible { background: var(--brand-soft); color: var(--brand-deep); }
   .contents-panel > a:first-child { font-family: "ByteSans", var(--sans); font-weight: 700; color: var(--brand-deep); }
   .contents-external { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }
-  .nav-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 600;
-    border: 1px solid var(--border-strong);
-    background: var(--card);
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-  .nav-pill:hover { border-color: var(--brand); color: var(--brand); }
-  .nav-pill.primary {
-    background: var(--brand-deep);
-    color: #fff;
-    border-color: var(--brand-deep);
-  }
-  .nav-pill.primary:hover { background: var(--brand); border-color: var(--brand); color: #fff; }
-
   :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
   /* Flagship Survey Hero (Mirrors Paper Cover Typography & Gradient) */
@@ -331,7 +306,7 @@
 
   .title-stage {
     position: relative;
-    padding: clamp(26px, 3.5vw, 38px) 0 clamp(24px, 3.2vw, 34px);
+    padding: clamp(18px, 2.3vw, 30px) 0 18px;
   }
   h1.paper-title {
     font-family: "ByteSans", var(--sans);
@@ -347,12 +322,24 @@
     color: #161124;
   }
   .hero-positioning {
-    max-width: 780px;
-    margin: 0 auto;
+    margin-top: 10px;
     color: var(--brand-deep);
-    font: 600 15px/1.5 var(--sans);
-    letter-spacing: 0.01em;
+    font-size: clamp(15px, 1.4vw, 18px);
+    text-wrap: balance;
   }
+  .catalog-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 16px;
+    margin-top: 6px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .catalog-links a { padding: 4px 0; }
+  .catalog-links strong { color: var(--brand); }
+  .catalog-links a:hover, .catalog-links a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
   .grad-prefix {
     display: inline-block;
     background: linear-gradient(102deg, #a828f0 0%, #7b2d8b 28%, #5b54e8 60%, #2794f2 85%, #9b2de6 100%);
@@ -379,7 +366,7 @@
 
   /* Authors & Affiliations */
   .authors-stage {
-    padding: 20px 0 22px;
+    padding: 18px 0 6px;
   }
   .authors-block {
     font-family: "ByteSans", var(--sans);
@@ -426,9 +413,20 @@
     justify-content: center;
     gap: 2px 16px;
     font-size: 12.2px;
-    color: var(--faint);
+    color: var(--subtle);
   }
   .contrib-notes sup { margin-right: 2px; }
+
+  .authors-stage summary {
+    cursor: pointer;
+    color: var(--brand-deep);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+  @media (min-width: 701px) {
+    .authors-stage summary { display: none; }
+  }
 
   /* Resource links beneath the author list */
   .resource-links {
@@ -461,7 +459,7 @@
     outline-offset: 3px;
   }
 
-  /* Teaser Card & Metrics Strip */
+  /* Teaser */
   .teaser-card {
     position: relative;
     background: #ffffff;
@@ -526,32 +524,6 @@
   }
   .teaser-caption strong { color: var(--text); }
 
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
-    padding: 26px 0 4px;
-  }
-  .stat-box {
-    background: rgba(255, 255, 255, 0.88);
-    border: 1px solid #e4ddf0;
-    border-radius: 12px;
-    padding: 14px 16px;
-    text-align: left;
-    box-shadow: 0 2px 10px rgba(64, 24, 96, 0.04);
-  }
-  .stat-num {
-    font-family: "ByteSans", var(--sans);
-    font-weight: 700;
-    font-size: 31px;
-    line-height: 1.05;
-    background: linear-gradient(100deg, #7b2d8b 0%, #487ad1 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .stat-label { font-size: 12.8px; font-weight: 600; color: var(--muted); margin-top: 5px; }
-
   /* Page Sections */
   .section {
     padding: 56px 24px;
@@ -564,15 +536,6 @@
   }
   .sec-header {
     margin-bottom: 28px;
-  }
-  .sec-eyebrow {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--brand);
-    margin-bottom: 6px;
   }
   .sec-title {
     font-family: "ByteSans", var(--sans);
@@ -588,283 +551,126 @@
     font-size: 15px;
   }
 
-  /* Abstract & Formulation Two-Column */
-  .abstract-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
-    gap: 28px;
-    align-items: start;
-  }
-  @media (max-width: 920px) { .abstract-grid { grid-template-columns: 1fr; } }
-  .abstract-box {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 24px 26px;
-    box-shadow: var(--shadow-sm);
-  }
-  .abstract-box h3 {
-    font-family: var(--serif);
-    font-size: 19px;
-    margin-bottom: 12px;
-    color: var(--brand-deep);
-  }
-  .abstract-box p {
-    color: var(--muted);
-    font-size: 14.8px;
-    line-height: 1.72;
-    text-align: left;
-    hyphens: auto;
-  }
-  .wall-list {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    display: grid;
-    gap: 10px;
-  }
-  .wall-item {
+  /* Web adaptation of Figure 2 */
+  .roadmap-heading {
     display: flex;
-    gap: 10px;
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.52;
-  }
-  .wall-tag {
-    flex: none;
-    padding: 2px 8px;
-    border-radius: 5px;
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    background: var(--rust-soft);
-    color: var(--rust);
-    height: fit-content;
-    margin-top: 2px;
-  }
-
-  /* Display-Equation Cards (KaTeX) */
-  .eq-stack { display: grid; gap: 16px; }
-  .eq-card {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 22px 16px 26px;
-    box-shadow: var(--shadow-sm);
-    overflow: hidden;
-  }
-  .eq-card::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 16px;
-    bottom: 16px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: var(--brand);
-    opacity: 0.85;
-  }
-  .eq-card.teal::before { background: var(--teal); }
-  .eq-card.indigo::before { background: var(--indigo); }
-  .eq-head {
-    display: flex;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
-  }
-  .eq-kicker {
-    font-family: var(--mono);
-    font-size: 10.8px;
-    font-weight: 600;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--subtle);
-  }
-  .eq-num {
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 13px;
-    color: var(--faint);
-    white-space: nowrap;
-  }
-  .eq-display {
-    margin: 10px 0 12px;
-    padding: 15px 10px 13px;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    background: linear-gradient(180deg, var(--surface) 0%, transparent 100%);
-    text-align: center;
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-  .eq-display .katex-display { margin: 0; }
-  .eq-display .katex { font-size: 1.13em; }
-  .eq-note {
-    font-size: 13.2px;
-    color: var(--subtle);
-    line-height: 1.62;
-  }
-  .katex { color: inherit; }
-  .eq-note .katex { font-size: 1.04em; }
-  @media (max-width: 560px) {
-    .eq-display .katex { font-size: 0.98em; }
-    .eq-card { padding: 16px 16px 14px 20px; }
-  }
-
-  /* Figure gallery */
-  .gallery-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
-  .gallery-count { flex: none; color: var(--subtle); font: 12px/1.5 var(--mono); }
-  .figure-stage {
-    position: relative; display: grid; place-items: center; overflow: hidden;
-    height: clamp(180px, min(61vw, 60vh), 610px);
-    padding: 10px clamp(19px, 3vw, 44px);
-    background: #fff; border: 1px solid var(--border); border-radius: 8px;
-    touch-action: pan-y pinch-zoom;
-  }
-  .figure-stage img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-  .figure-turn {
-    position: absolute; top: 0; bottom: 0; width: 50%; display: flex; align-items: center;
-    padding: 0 clamp(4px, 1vw, 14px); border: 0; background: transparent; color: var(--subtle); cursor: pointer;
-  }
-  .figure-turn[hidden] { display: none; }
-  #figurePrev { left: 0; justify-content: flex-start; }
-  #figureNext { right: 0; justify-content: flex-end; }
-  .figure-turn::after {
-    content: ""; width: 9px; height: 9px;
-    border: solid currentColor; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg);
-  }
-  #figurePrev::after { transform: rotate(-135deg); }
-  .figure-turn:hover, .figure-turn:focus-visible { color: var(--brand); }
-  .figure-turn:focus-visible { outline-offset: -3px; }
-  .figure-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 12px; }
-  .figure-heading h3 { font: 600 clamp(17px, 2vw, 23px)/1.3 var(--serif); }
-  .figure-enlarge { display: inline-flex; flex: none; align-items: center; gap: 4px; padding: 5px 0; font-size: 13px; color: var(--brand-deep); }
-  .figure-enlarge:hover { text-decoration: underline; }
-  .gallery-caption { max-width: 85ch; margin-top: 4px; color: var(--muted); }
-  .fig-badge {
-    font-family: var(--mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 6px;
-    background: var(--brand-soft);
-    color: var(--brand-deep);
-  }
-
-  /* 8 Executable Representations Grid */
-  .band-filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-  }
-  .rep-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  @media (max-width: 860px) { .rep-grid { grid-template-columns: 1fr; } }
-  .rep-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow-sm);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    transition: border-color 0.15s, box-shadow 0.15s;
-  }
-  .rep-card:hover { border-color: var(--brand-line); box-shadow: var(--shadow-md); }
-  .rep-top {
-    display: flex;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 12px;
+    gap: 16px;
   }
-  .rep-title-wrap { display: flex; align-items: center; gap: 9px; }
-  .rep-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
+  .figure-source { font-size: 14px; font-weight: 600; color: var(--brand); white-space: nowrap; }
+  .figure-source:hover { text-decoration: underline; }
+  .eras {
+    list-style: none;
     display: grid;
-    place-items: center;
-    font-family: var(--mono);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin: 30px 0 36px;
+  }
+  .eras li { --era: #7348ae; }
+  .eras li:nth-child(2) { --era: #14796d; }
+  .eras li:nth-child(3) { --era: #a06021; }
+  .eras li:nth-child(4) { --era: #5248a2; }
+  .eras img { display: block; width: 86px; height: auto; margin-bottom: 8px; }
+  .eras span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--era);
+    font: 700 14px/1.5 "ByteSans", var(--sans);
+  }
+  .eras span::after { content: ""; flex: 1; margin-right: 10px; height: 2px; background: var(--border); }
+  .eras li:last-child span::after { display: none; }
+  .eras h3 { font: 700 clamp(16px, 1.6vw, 20px)/1.3 "ByteSans", var(--sans); margin: 7px 0 4px; }
+  .eras p { max-width: 250px; padding-right: 16px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+
+  .trajectory {
+    --foundation: #d6c5f1;
+    --native-code: #7043ab;
+    --trend: #9b5721;
+    padding: 26px 32px 50px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(110deg, #fcfaff, #f7f5fd);
+    font-variant-numeric: tabular-nums;
+  }
+  .trajectory h3 { font: 700 clamp(19px, 2vw, 24px)/1.25 "ByteSans", var(--sans); }
+  .trajectory figcaption p { margin-top: 6px; color: var(--muted); }
+  .trajectory strong { color: var(--brand-deep); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 12px; }
+  .legend li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+  .legend li::before { content: ""; width: 14px; height: 10px; border-radius: 2px; background: var(--foundation); }
+  .legend li:nth-child(2)::before { background: var(--native-code); }
+  .legend li:last-child::before { height: 3px; background: var(--trend); }
+  .plot { position: relative; margin-left: 32px; height: clamp(170px, 20vw, 236px); font-size: 14px; }
+  .grid-line {
+    position: absolute;
+    left: -32px;
+    right: 0;
+    transform: translateY(50%);
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 12px;
-    font-weight: 700;
-    color: #fff;
+    color: var(--subtle);
+  }
+  .grid-line::after { content: ""; flex: 1; border-top: 1px dashed #dcd6e7; }
+  .baseline { bottom: 0; padding-left: 14px; }
+  .baseline::after { border-top-style: solid; }
+  .bars {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    align-items: end;
+    list-style: none;
+    text-align: center;
+  }
+  .bars li {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    height: calc((var(--base) + var(--native)) * 100% / 300);
+  }
+  .bars li::after {
+    order: -1;
+    content: "";
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(to top, var(--foundation) calc(100% * var(--base) / (var(--base) + var(--native))), var(--native-code) 0);
+    border-radius: 5px 5px 0 0;
     flex: none;
   }
-  .rep-num.teal { background: var(--teal); }
-  .rep-num.ochre { background: var(--ochre); }
-  .rep-num.indigo { background: var(--indigo); }
-  .rep-card h3 { font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-  .host-icons { display: flex; align-items: center; gap: 6px; flex: none; }
-  .host-icons img { height: 20px; width: auto; max-width: 28px; object-fit: contain; }
-  .rep-kv {
-    display: grid;
-    grid-template-columns: 108px minmax(0, 1fr);
-    gap: 5px 10px;
-    font-size: 13px;
-    line-height: 1.5;
+  .bars strong { z-index: 1; padding-bottom: 2px; text-shadow: 0 0 3px white; }
+  .bars li:last-child strong { color: var(--trend); font-weight: 800; }
+  .bars span { position: absolute; top: calc(100% + 7px); color: var(--muted); font-size: 0.95em; }
+  .trend { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke-linecap: round; }
+  @media (max-width: 840px) {
+    .roadmap-heading { display: block; }
+    .figure-source { display: inline-block; margin-top: 8px; }
+    .eras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; margin: 18px 0 26px; }
+    .eras li:nth-child(even) span::after { display: none; }
+    .eras img { width: 68px; }
+    .eras p { padding-right: 4px; font-size: 13px; }
+    .trajectory { padding: 18px 14px 48px; }
+    .plot { margin-left: 0; font-size: clamp(11px, 2.9vw, 14px); }
+    .grid-line { left: 0; font-size: 0; gap: 0; }
+    .baseline { padding-left: 0; }
+    .legend { gap: 4px 16px; }
+    .legend li { font-size: 12px; line-height: 1.4; }
+    .legend li::before { flex: none; }
+    .bars span { line-height: 1.25; }
+    .bars li::after { border-radius: 3px 3px 0 0; }
   }
-  .rep-k { color: var(--subtle); font-weight: 600; }
-  .rep-v { color: var(--text); }
-  .rep-v.hazard { color: var(--rust); }
 
-  /* 10 Learning & Agent Paradigms */
-  .par-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+  @media (max-width: 480px) {
+    .trajectory { padding-bottom: 56px; }
+    .bars li:nth-last-child(2) strong { transform: translateX(-4px); }
+    .bars span { font-size: 11px; transform: translateY(8px) rotate(-45deg); white-space: nowrap; }
   }
-  @media (max-width: 860px) { .par-grid { grid-template-columns: 1fr; } }
-  .par-group {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    box-shadow: var(--shadow-sm);
+  .catalog-anchor { display: block; scroll-margin-top: 76px; }
+  @media (max-width: 840px) {
+    #roadmap, #explorer { scroll-margin-top: 40px; }
   }
-  .par-group-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .par-group-head h3 { font-family: var(--serif); font-size: 17.5px; font-weight: 700; }
-  .par-list { display: grid; gap: 10px; }
-  .par-item {
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-  .par-item-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 4px;
-  }
-  .par-name { font-size: 13.8px; font-weight: 700; color: var(--text); }
-  .par-cost {
-    font-family: var(--mono);
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 7px;
-    border-radius: 4px;
-    background: var(--brand-soft);
-    color: var(--brand-deep);
-    white-space: nowrap;
-  }
-  .par-desc { font-size: 12.8px; color: var(--muted); line-height: 1.48; }
-  .par-sys { margin-top: 5px; font-size: 12px; color: var(--subtle); }
-  .par-sys strong { color: var(--text); font-weight: 600; }
-
   /* Flagship Interactive Explorer */
   .explorer-shell {
     background: var(--card);
@@ -915,6 +721,7 @@
     padding: 16px 18px;
     border-bottom: 1px solid var(--border);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     background: var(--card);
   }
@@ -999,7 +806,7 @@
 
   .table-scroll {
     overflow-x: auto;
-    max-height: 660px;
+    max-height: min(56vh, 500px);
     overflow-y: auto;
   }
   table.data-table {
@@ -1055,7 +862,6 @@
     font-weight: 600;
     background: var(--surface-2);
     color: var(--muted);
-    white-space: nowrap;
   }
   .cur-tag {
     display: inline-block;
@@ -1066,7 +872,6 @@
     font-weight: 600;
     background: var(--brand-soft);
     color: var(--brand-deep);
-    white-space: nowrap;
   }
   .host-mini {
     display: inline-flex;
@@ -1086,7 +891,6 @@
     background: var(--card);
     color: var(--brand-deep);
     cursor: pointer;
-    white-space: nowrap;
   }
   .l-pill:hover { background: var(--brand-soft); border-color: var(--brand); }
   .sec-badges { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -1097,7 +901,35 @@
     border-radius: 4px;
     background: var(--surface-2);
     color: var(--muted);
-    white-space: nowrap;
+  }
+  .lineage { font-weight: 600; color: var(--brand-deep); }
+  .row-title a { color: var(--brand-deep); }
+  .row-title a:hover { text-decoration: underline; }
+  .data-table td { overflow-wrap: anywhere; }
+  .data-table .mono { white-space: nowrap; }
+  .data-table td:last-child { min-width: 92px; }
+  .data-table tbody td:first-child { min-width: 150px; }
+  .data-table th:first-child { width: 19%; }
+  .data-table[data-view="papers"] th:first-child { width: 46%; }
+  @media (min-width: 981px) {
+    table.data-table thead th, table.data-table td { padding-inline: 7px; }
+    table.data-table thead th.ch-col { padding-inline: 4px; }
+    .data-table td:last-child { max-width: 176px; }
+  }
+  @media (max-width: 980px) {
+    /* Stack the fields in each result so that links stay in view on narrow screens. */
+    table.data-table, .data-table tbody { display: block; }
+    .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .data-table tr { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 0; padding: 14px; }
+    table.data-table td { padding: 0 10px 0 0; max-width: 100%; }
+    .data-table td:first-child, .data-table td:last-child { width: 100%; }
+    .row-title { font-size: 15px; }
+    .lineage::before { content: "Lineage · "; color: var(--subtle); font-weight: 500; }
+    .data-table[data-view="benchmarks"] td:nth-last-child(2) { order: 1; width: 100%; }
+    table.data-table td.ch-cell { order: 2; width: 12.5%; padding: 0; }
+    .data-table td:last-child { order: 3; }
+    .ch-cell::before { content: attr(data-label); display: block; margin-bottom: 3px; font-size: 11px; color: var(--subtle); }
+    .l-pill { min-height: 32px; padding: 4px 12px; font-size: 13px; }
   }
   .show-more-bar {
     padding: 14px;
@@ -1116,59 +948,7 @@
   }
   .show-more-btn:hover { border-color: var(--brand); color: var(--brand-deep); }
 
-  /* Section 6: Empirical Audit & Counterfactual Protocol */
-  .audit-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 24px;
-  }
-  @media (max-width: 900px) { .audit-grid { grid-template-columns: 1fr; } }
-  .audit-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px 24px;
-    box-shadow: var(--shadow-sm);
-  }
-  .audit-card h3 {
-    font-family: var(--serif);
-    font-size: 19px;
-    margin-bottom: 14px;
-  }
-  .bar-list { display: grid; gap: 11px; }
-  .bar-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 56px; align-items: center; gap: 10px; font-size: 13px; }
-  .bar-name { font-weight: 600; color: var(--text); }
-  .bar-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #6e2988, #3b6db3); }
-  .bar-fill.warn { background: var(--rust); }
-  .bar-pct { font-family: var(--mono); font-size: 12px; font-weight: 700; text-align: right; color: var(--muted); }
-  .bar-pct.warn { color: var(--rust); }
-
-  .protocol-steps { display: grid; gap: 12px; margin-top: 8px; }
-  .p-step {
-    padding: 12px 14px;
-    border-radius: 9px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-  }
-  .p-step strong { color: var(--brand-deep); font-size: 13.8px; display: block; margin-bottom: 3px; }
-  .p-step p { font-size: 13px; color: var(--muted); line-height: 1.52; }
-
-  /* Dual Release & BibTeX */
-  .dual-card {
-    background: var(--card);
-    border: 1px solid var(--border-strong);
-    border-radius: 12px;
-    padding: 20px 22px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 14px;
-  }
-  .dual-card h3 { font-family: var(--serif); font-size: 19px; }
-  .dual-card p { font-size: 13.8px; color: var(--muted); }
-
+  /* Citation */
   .bib-box {
     position: relative;
     background: #17151f;
@@ -1185,7 +965,7 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  #mainBibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bib-box #mainBibtex { white-space: pre-wrap; overflow-wrap: anywhere; }
   .bib-box pre {
     font-size: 12.6px;
     line-height: 1.62;
@@ -1291,17 +1071,34 @@
     padding: 14px;
     border-radius: 8px;
   }
-  .inst-strip { border: 0; margin: 0; }
   .exp-select, .exp-search { min-width: 0; max-width: 100%; }
   @media (max-width: 700px) {
-    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .stat-box { padding: 12px 14px; }
-    .stat-num { font-size: 28px; }
-    .stat-label { font-size: 12px; }
-    .hero-wrap, .section { padding-inline: 16px; }
-    .abstract-grid, .rep-grid, .par-grid, .audit-grid { grid-template-columns: minmax(0, 1fr); }
-    .exp-top-tabs { flex-wrap: wrap; padding-inline: 4px; gap: 2px; }
-    .exp-tab { font-size: 13px; padding-inline: 7px; gap: 4px; }
+    .hero-wrap, .section { padding-inline: 16px; padding-bottom: 32px; }
+    .section { padding-top: 32px; }
+    .inst-strip { gap: 8px 11px; padding-bottom: 14px; }
+    .inst-strip img { height: 24px; }
+    .inst-strip img.inst-sm { height: 19px; }
+    .inst-strip img.inst-xs { height: 14px; }
+    .hero-positioning { line-height: 1.45; }
+    .title-stage { padding-bottom: 10px; }
+    .catalog-links { gap: 0 10px; font-size: clamp(11.5px, 3.45vw, 14px); }
+    .authors-stage { padding: 6px 0; }
+    .resource-links { margin: 4px auto 18px; }
+    .teaser-card { padding: 8px 8px 12px; }
+    .zoom-hint { display: none; }
+    .exp-top-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 6px 4px 0; gap: 2px; }
+    .exp-tab { flex-direction: column; font-size: clamp(12px, 3.3vw, 14px); padding: 8px 0; gap: 3px; }
+    .exp-tab.active { padding-bottom: 9px; }
+    .exp-controls { padding: 12px; }
+    .exp-search, .exp-select { font-size: 16px; }
+    .exp-select { flex: 1 1 130px; }
+    .exp-search { flex-basis: 100%; }
+    .modal-backdrop { padding: 10px; }
+    .bib-modal-card { max-height: 88vh; overflow: auto; padding: 16px; }
+    .bib-modal-card h4 { padding: 44px 0 0; }
+    .bib-box { padding: 18px 14px; }
+    .bib-box .copy-btn { right: 10px; padding-inline: 8px; }
+    .bib-box #mainBibtex { max-height: 240px; overflow: auto; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -1383,12 +1180,10 @@
   </summary>
   <nav class="contents-panel" aria-label="Page contents">
     <a href="#top">3D Coding</a>
-    <a href="#abstract">Overview</a>
-    <a href="#figures">Figures</a>
-    <a href="#representations">Representations</a>
-    <a href="#paradigms">Methods</a>
-    <a href="#explorer">Catalog</a>
-    <a href="#evaluation">Evaluation</a>
+    <a href="#roadmap">Research timeline</a>
+    <a href="#explorer">Benchmarks</a>
+    <a href="#datasets">Datasets</a>
+    <a href="#literature">Literature</a>
     <a href="#citation">Citation</a>
     <div class="contents-external">
       <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">GitHub</a>
@@ -1396,27 +1191,28 @@
   </nav>
 </details>
 
+<main>
 <!-- Hero Section -->
 <section class="hero-wrap" id="top">
   <div class="hero">
     <div class="inst-strip" aria-label="Participating Institutions">
-      <img src="assets/inst/thu.png" alt="Tsinghua University" title="Tsinghua University (THU)" />
-      <img src="assets/inst/pku.png" alt="Peking University" title="Peking University (PKU)" />
-      <img src="assets/inst/polyu.png" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
-      <img src="assets/inst/ustc.png" alt="USTC" title="University of Science and Technology of China (USTC)" />
-      <img src="assets/inst/cuhksz.png" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
-      <img src="assets/inst/nus.png" alt="National University of Singapore" title="National University of Singapore (NUS)" />
-      <img src="assets/inst/insait.png" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
-      <img src="assets/inst/hkust.png" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
-      <img src="assets/inst/zju.png" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
-      <img src="assets/inst/uiuc.png" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
-      <img src="assets/inst/nju.png" alt="Nanjing University" title="Nanjing University (NJU)" />
-      <img src="assets/inst/eth.png" class="inst-xs" alt="ETH Zurich" title="ETH Zurich" />
-      <img src="assets/inst/um.png" alt="University of Macau" title="University of Macau (UM)" />
-      <img src="assets/inst/ict.png" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
-      <img src="assets/inst/ruc.png" alt="Renmin University of China" title="Renmin University of China (RUC)" />
-      <img src="assets/inst/ucla.png" class="inst-xs" alt="UCLA" title="University of California, Los Angeles (UCLA)" />
-      <img src="assets/inst/hku.png" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
+      <img src="assets/inst/thu.png" width="160" height="160" alt="Tsinghua University" title="Tsinghua University (THU)" />
+      <img src="assets/inst/pku.png" width="160" height="160" alt="Peking University" title="Peking University (PKU)" />
+      <img src="assets/inst/polyu.png" width="160" height="160" alt="PolyU" title="The Hong Kong Polytechnic University (PolyU)" />
+      <img src="assets/inst/ustc.png" width="160" height="160" alt="USTC" title="University of Science and Technology of China (USTC)" />
+      <img src="assets/inst/cuhksz.png" width="201" height="160" class="inst-sm" alt="CUHK-Shenzhen" title="The Chinese University of Hong Kong, Shenzhen (CUHK-SZ)" />
+      <img src="assets/inst/nus.png" width="125" height="160" alt="National University of Singapore" title="National University of Singapore (NUS)" />
+      <img src="assets/inst/insait.png" width="302" height="149" class="inst-sm" alt="INSAIT" title="INSAIT, Sofia University" />
+      <img src="assets/inst/hkust.png" width="102" height="158" alt="HKUST" title="Hong Kong University of Science and Technology (HKUST)" />
+      <img src="assets/inst/zju.png" width="160" height="160" alt="Zhejiang University" title="Zhejiang University (ZJU)" />
+      <img src="assets/inst/uiuc.png" width="110" height="158" class="inst-sm" alt="UIUC" title="University of Illinois Urbana-Champaign (UIUC)" />
+      <img src="assets/inst/nju.png" width="127" height="158" alt="Nanjing University" title="Nanjing University (NJU)" />
+      <img src="assets/inst/eth.png" width="412" height="157" class="inst-xs" alt="ETH Zurich" title="ETH Zurich" />
+      <img src="assets/inst/um.png" width="160" height="160" alt="University of Macau" title="University of Macau (UM)" />
+      <img src="assets/inst/ict.png" width="195" height="160" class="inst-sm" alt="ICT, CAS" title="Institute of Computing Technology, Chinese Academy of Sciences (ICT, CAS)" />
+      <img src="assets/inst/ruc.png" width="160" height="160" alt="Renmin University of China" title="Renmin University of China (RUC)" />
+      <img src="assets/inst/ucla.png" width="497" height="160" class="inst-xs" alt="UCLA" title="University of California, Los Angeles (UCLA)" />
+      <img src="assets/inst/hku.png" width="135" height="152" alt="The University of Hong Kong" title="The University of Hong Kong (HKU)" />
     </div>
 
     <div class="grad-rule"></div>
@@ -1426,12 +1222,18 @@
         <span class="title-line"><span class="grad-prefix">3D Coding:</span> <span class="title-rest">Foundations, Representations,</span></span>
         <span class="title-line"><span class="title-rest">Methods, Benchmarks, and Applications</span></span>
       </h1>
-      <p class="hero-positioning">The first dedicated survey of 3D coding as a paradigm for representing spatial and dynamic content with executable programs.</p>
+      <p class="hero-positioning"><strong>The first dedicated survey of 3D coding</strong>, from parametric CAD to interactive worlds.</p>
+      <nav class="catalog-links" aria-label="Explore the research catalog">
+        <a href="#explorer"><strong>71</strong> benchmarks</a>
+        <a href="#datasets"><strong>50</strong> datasets</a>
+        <a href="#literature"><strong>650</strong> works</a>
+      </nav>
     </div>
 
     <div class="grad-rule"></div>
 
-    <div class="authors-stage">
+    <details class="authors-stage" open>
+      <summary>29 authors · 21 affiliations</summary>
       <div class="authors-block">
         <div>
           <span class="author">Junwei He<sup>1,*,&dagger;</sup></span>
@@ -1496,7 +1298,7 @@
         <span><sup>&dagger;</sup>Project lead &amp; corresponding author</span>
         <span><sup>&ddagger;</sup>Senior advisors</span>
       </div>
-    </div>
+    </details>
 
     <nav class="resource-links" aria-label="Project resources">
       <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
@@ -1524,282 +1326,131 @@
         <span class="zoom-hint">Click to zoom</span>
       </button>
       <p class="teaser-caption">
-        <strong>From design intent to executable 3D content.</strong> The factory represents 3D coding as a general paradigm. Programs encode structure, parameters, appearance, and behavior, can be revised and re-executed, and become editable geometry, materials, articulated motion, or interactive worlds.
+        <strong>What is 3D coding?</strong> A program describes a shape, material, or behavior. Edit the code and run it again to change the 3D world.
       </p>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-box">
-        <div class="stat-num">8</div>
-        <div class="stat-label">Representation Families</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">10</div>
-        <div class="stat-label">Learning &amp; Search Paradigms</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">71</div>
-        <div class="stat-label">Benchmarks</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-num">50</div>
-        <div class="stat-label">Datasets &amp; Corpora</div>
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- Section 1: Abstract & Unified Formulation -->
-<section class="section" id="abstract">
-  <div class="container">
-    <div class="sec-header">
-      <h2 class="sec-title">Why represent 3D worlds as code?</h2>
-    </div>
-    <div class="abstract-grid">
-      <div class="abstract-box">
-        <h3>Abstract</h3>
-        <p>
-          Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. <em>3D coding</em> instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior. The field is growing quickly yet remains scattered across communities, with no shared formulation or evaluation standard. This paper places 3D coding under a unified formulation and taxonomy covering sketches, parametric CAD, procedural geometry, shaders, articulated physics, interactive scenes, animation scripts, and world-state transitions. For generation, reconstruction, editing, and library learning, we relate code pretraining, supervised fine-tuning, execution-guided reinforcement learning, and differentiable or symbolic search to multi-turn coding agents and Code World Models. We catalog 50 datasets and 71 benchmarks, identify four factors that make reported scores hard to compare (execution filtering, extra target cues, shared procedural templates, and geometric normalization), and propose a counterfactual protocol that tests whether generated programs keep their design intent after edits. Finally, we analyze applications in engineering, BIM, robotics and autonomous driving, Web 3D and games, and visual media, and discuss open problems in frontier models, fast and deliberative inference, data scaling, evaluation, and links to native 3D generation, video world models, and embodied AI.
-        </p>
-        <div class="wall-list">
-          <div class="wall-item">
-            <span class="wall-tag">CAD Tolerance</span>
-            <span>Stretching a static mesh flange along one axis shears circular bolt holes into ellipses instead of preserving coaxial bores and margin clearances.</span>
-          </div>
-          <div class="wall-item">
-            <span class="wall-tag">PBR Relighting</span>
-            <span>Baked UV textures conflate cast shadows with surface albedo, breaking material reuse and look-development edits under novel illumination.</span>
-          </div>
-          <div class="wall-item">
-            <span class="wall-tag">Articulation</span>
-            <span>Swinging a cabinet door on a fused surface mesh tears vertices apart when no parent-local hinge axis, joint limit, or clearance envelope exists.</span>
-          </div>
-        </div>
+<section class="section" id="roadmap">
+  <div class="container" id="figures">
+    <div class="roadmap-heading" id="abstract">
+      <div>
+        <h2 class="sec-title">From symbolic models to coding agents</h2>
+        <p class="sec-desc">Our taxonomy unifies eight ways to represent 3D content and ten approaches to generating code.</p>
       </div>
-
-      <div class="eq-stack">
-        <div class="eq-card">
-          <div class="eq-head">
-            <span class="eq-kicker">Executable Spatial Programs &amp; Host Semantics</span>
-            <span class="eq-num">Eq. 1</span>
-          </div>
-          <div class="eq-display">\[ \mathcal{E}\!\left(P(\mathcal{S},\, \theta)\right) \;=\; \left(G,\; \mathcal{M},\; \Sigma\right) \]</div>
-          <p class="eq-note">
-            A symbolic program couples discrete structural operators \( \mathcal{S} \) (sketch constraints, Boolean trees, shader DAGs, kinematic chains, scene graphs) with continuous parameters \( \theta \in \mathbb{R}^{d_{\mathcal{S}}} \). Deterministic host execution \( \mathcal{E} \) compiles exact geometry \( G \), procedural appearance \( \mathcal{M} \), and physical/interactive state \( \Sigma \).
-          </p>
-        </div>
-
-        <div class="eq-card teal">
-          <div class="eq-head">
-            <span class="eq-kicker">Closed-Loop Coding Agents &amp; MCP Harnesses</span>
-            <span class="eq-num">Eq. 23</span>
-          </div>
-          <div class="eq-display">\[ o_t = \operatorname{Obs}_t\!\left(\mathcal{E}(P_t),\, x\right), \qquad P_{t+1} \sim \pi_{\mathrm{agent}}\!\left(\cdot \mid x,\, P_{1:t},\, o_{1:t}\right) \]</div>
-          <p class="eq-note">
-            Each round collects errors, measurements, or renders from the current program. Several tool calls can inform one revision. A revision budget limits how often the agent can change the code.
-          </p>
-        </div>
-
-        <div class="eq-card indigo">
-          <div class="eq-head">
-            <span class="eq-kicker">Persistent code world models</span>
-            <span class="eq-num">Eq. 24</span>
-          </div>
-          <div class="eq-display">\[ \begin{aligned}\Sigma_{t+1} &\sim p_{\mathrm{code}}(\cdot\mid\Sigma_t,a_t),\\ I_{t+1} &\sim p_{\mathrm{render}}(\cdot\mid\Pi(\Sigma_{t+1}),h_t^{\mathrm{vis}},c_t).\end{aligned} \]</div>
-          <p class="eq-note">
-            An action updates the stored world state. The renderer draws the next observation from a structural proxy, visual history \(h_t^{\mathrm{vis}}\), and conditioning inputs \(c_t\), such as a reference image or camera path.
-          </p>
-        </div>
-      </div>
+      <a class="figure-source" href="assets/figures/fig2_roadmap.svg" target="_blank" rel="noopener">Full roadmap (SVG) ↗</a>
     </div>
+
+    <ol class="eras" id="representations">
+      <li>
+        <img src="assets/figures/era1_symbolic.png" width="512" height="512" alt="" loading="lazy">
+        <span>1968–2016</span>
+        <h3>Symbolic modeling</h3>
+        <p>Designers write rules for solids and procedural shapes.</p>
+      </li>
+      <li>
+        <img src="assets/figures/era2_neural.png" width="512" height="512" alt="" loading="lazy">
+        <span>2017–2022</span>
+        <h3>Learned programs</h3>
+        <p>Neural networks infer construction steps from examples.</p>
+      </li>
+      <li>
+        <img src="assets/figures/era3_hostcode.png" width="512" height="512" alt="" loading="lazy">
+        <span>2023–2024</span>
+        <h3>Native code</h3>
+        <p>Models write scripts that run in tools like Blender.</p>
+      </li>
+      <li>
+        <img src="assets/figures/era4_robot.png" width="512" height="512" alt="" loading="lazy">
+        <span>2025–2026</span>
+        <h3>Coding agents</h3>
+        <p>Agents run code, inspect the result and revise the program.</p>
+      </li>
+    </ol>
+
+    <figure class="trajectory" id="publications">
+      <figcaption>
+        <h3>The 2023–2026 surge</h3>
+        <p>These four years account for <strong>507 of the 601 works (84%)</strong> in the survey’s timeline.</p>
+      </figcaption>
+      <ul class="legend">
+        <li>Foundations, surveys and custom languages</li>
+        <li>Native code, reinforcement learning and agents</li>
+        <li>Illustrative trend</li>
+      </ul>
+      <div class="plot">
+        <span class="grid-line" style="bottom: 66.667%" aria-hidden="true">200</span>
+        <span class="grid-line" style="bottom: 33.333%" aria-hidden="true">100</span>
+        <span class="grid-line baseline" aria-hidden="true">0</span>
+        <ol class="bars" aria-label="Number of works by publication year">
+          <li style="--base: 25; --native: 0"><span>≤2016</span><strong>25</strong></li>
+          <li style="--base: 18; --native: 0"><span>2017–19</span><strong>18</strong></li>
+          <li style="--base: 18; --native: 0"><span>2020</span><strong>18</strong></li>
+          <li style="--base: 13; --native: 0"><span>2021</span><strong>13</strong></li>
+          <li style="--base: 20; --native: 0"><span>2022</span><strong>20</strong></li>
+          <li style="--base: 22; --native: 24"><span>2023</span><strong>46</strong></li>
+          <li style="--base: 30; --native: 66"><span>2024</span><strong>96</strong></li>
+          <li style="--base: 22; --native: 83"><span>2025</span><strong>105</strong></li>
+          <li style="--base: 22; --native: 238"><span>2026</span><strong>260</strong></li>
+        </ol>
+        <!-- Figure 2b uses an illustrative exponential curve, not a fitted model. -->
+        <svg class="trend" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="trendInk">
+              <stop stop-color="#9269cc" />
+              <stop offset="1" stop-color="#ad601e" />
+            </linearGradient>
+            <marker id="growthArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
+              <path d="M0 0L5 2.5L0 5L1 2.5Z" fill="#ad601e" />
+            </marker>
+            <path id="growthLine" vector-effect="non-scaling-stroke" d="M350 287 C385.4 286.1 420.8 284.8 456.2 282.5 C491.6 280.3 527 277.2 562.4 271.8 C597.8 266.5 633.2 259 668.6 246.3 C704 233.6 739.4 215.8 774.8 185.4 C810.2 155 845.6 112.6 881 40" />
+          </defs>
+          <use href="#growthLine" stroke="white" stroke-width="6" />
+          <use href="#growthLine" stroke="url(#trendInk)" stroke-width="3" marker-end="url(#growthArrow)" />
+        </svg>
+      </div>
+    </figure>
   </div>
 </section>
 
-<!-- Section 2: Interactive Visual Tour -->
-<section class="section alt" id="figures">
+<section class="section alt" id="explorer">
   <div class="container">
-    <div id="figureGallery" role="region" aria-roledescription="carousel" aria-labelledby="galleryTitle">
-      <div class="gallery-heading">
-        <h2 class="sec-title" id="galleryTitle">The paper in figures</h2>
-        <span class="gallery-count" id="galleryCount">01 / 10</span>
-      </div>
-      <figure>
-        <div class="figure-stage" id="figureStage">
-          <img id="figImage" src="assets/figures/previews/landscape.webp" alt="3D coding from input to verification" loading="lazy" draggable="false">
-          <button class="figure-turn" id="figurePrev" type="button" aria-label="Previous figure" aria-controls="figImage" hidden></button>
-          <button class="figure-turn" id="figureNext" type="button" aria-label="Next figure" aria-controls="figImage" hidden></button>
-        </div>
-        <figcaption>
-          <div class="figure-heading">
-            <h3 id="figTitle" aria-live="polite" aria-atomic="true">3D coding from input to verification</h3>
-            <a class="figure-enlarge" id="figEnlarge" href="assets/figures/landscape.webp">Enlarge <span aria-hidden="true">↗</span></a>
-          </div>
-          <p class="gallery-caption" id="figCaption"></p>
-        </figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- Section 3: Eight families of executable representations -->
-<section class="section" id="representations">
-  <div class="container">
-    <div class="sec-header">
-      <h2 class="sec-title">Eight families of executable representations</h2>
-      <p class="sec-desc">Spanning 2D constrained sketches and B-rep CAD kernels to shader DAGs, articulated physics specs, interactive Web/game scenes, 4D cinematography, and persistent world-state code.</p>
-    </div>
-
-    <div class="band-filters" id="repFilters">
-      <button class="filter-chip active" type="button" onclick="filterReps('all', this)">All 8 families</button>
-      <button class="filter-chip" type="button" onclick="filterReps('geom', this)">Geometric &amp; Solid Construction</button>
-      <button class="filter-chip" type="button" onclick="filterReps('phys', this)">Appearance, Articulation &amp; Physics</button>
-      <button class="filter-chip" type="button" onclick="filterReps('world', this)">Scenes, 4D Animation &amp; World State</button>
-    </div>
-
-    <div class="rep-grid" id="repGrid"></div>
-  </div>
-</section>
-
-<!-- Section 4: Learning, Search & Agentic Paradigms -->
-<section class="section alt" id="paradigms">
-  <div class="container">
-    <div class="sec-header">
-      <h2 class="sec-title">Learning, search and coding agents</h2>
-      <p class="sec-desc">Organizing how foundation models acquire 3D programmatic priors, align with execution verifiers via RL, search hybrid discrete–continuous spaces at test time, and close runtime loops over MCP.</p>
-    </div>
-
-    <div class="par-grid">
-      <div class="par-group">
-        <div class="par-group-head">
-          <h3>Pretraining, SFT &amp; Distillation</h3>
-          <span class="fig-badge">Feed-Forward O(1)</span>
-        </div>
-        <div class="par-list">
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">1. Code Pretraining &amp; Multimodal Encoders</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">Transfers general Python/JS/XML priors while aligning point-cloud, B-rep, drawing, and multi-view encoders to symbolic tokens.</div>
-            <div class="par-sys"><strong>Systems:</strong> CAD-Llama, CWM, CAD-Recode, CAD-MLLM, Img2CAD</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">2. Supervised Fine-Tuning (SFT)</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">Token cross-entropy on curated prompt/render/mesh-to-code corpora; fast deployment but sensitive to many-to-one program equivalence.</div>
-            <div class="par-sys"><strong>Systems:</strong> DeepCAD, Text2CAD, MeshCoder, FlexCAD, OmniSVG</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">3. Agentic Trajectory &amp; Rollout Distillation</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">Compresses verified multi-turn agent repair traces and procedural factory rollouts into compact student policies.</div>
-            <div class="par-sys"><strong>Systems:</strong> Zero-to-CAD, BlenderLLM, PLAD, SIRI, PLLM, GIFT</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="par-group">
-        <div class="par-group-head">
-          <h3>Execution RL &amp; Post-Training</h3>
-          <span class="fig-badge">Verifiable Rewards</span>
-        </div>
-        <div class="par-list">
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">4. Autoregressive RLVR &amp; Preference (GRPO / DPO)</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">PPO and GRPO can use execution rewards, while DPO learns from preference pairs. A reward based only on resting overlap can favor a hardcoded model.</div>
-            <div class="par-sys"><strong>Systems:</strong> CSGNet, CAD-Coder, cadrille, PartPO, Reason-SVG, MesaTask</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">5. Diffusion &amp; Flow Trajectory RL</span><span class="par-cost">\(O(T_{\mathrm{den}})\) steps</span></div>
-            <div class="par-desc">Casts continuous parameter, layout, and 3D latent denoising as an MDP optimized via Diff-DPO and Flow-GRPO.</div>
-            <div class="par-sys"><strong>Systems:</strong> DreamReward, DreamDPO, Nabla-R2D3, Flow-GRPO, Flow3D-Pro</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">6. Beyond-RL Model Merging &amp; Steering</span><span class="par-cost">\(O(1)\) pass</span></div>
-            <div class="par-desc">Training-free task-vector / null-space merging and activation steering to fuse spatial reasoning and curb API hallucinations.</div>
-            <div class="par-sys"><strong>Systems:</strong> S³, VLM-Merge, Code-Merge, Code-Steer, VLM-3DShape</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="par-group">
-        <div class="par-group-head">
-          <h3>Differentiable &amp; Symbolic Search</h3>
-          <span class="fig-badge">Test-Time Scaling</span>
-        </div>
-        <div class="par-list">
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">7. Differentiable &amp; Surrogate Fitting</span><span class="par-cost">\(O(K)\) grad steps</span></div>
-            <div class="par-desc">Refines continuous parameters \( \theta \) through differentiable renderers, material evaluators, or smooth SDF/CSG surrogates \( \tilde{\mathcal{E}} \).</div>
-            <div class="par-sys"><strong>Systems:</strong> DiffVG, MATch, LayoutVLM, UCSG-Net, SECAD-Net, SweepNet</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">8. Probabilistic &amp; Equivalence Search</span><span class="par-cost">\(O(K)\)–\(O(B^{D})\)</span></div>
-            <div class="par-desc">RJMCMC/SMC posterior sampling and e-graph equality saturation for loop synthesis and MDL CAD refactoring.</div>
-            <div class="par-sys"><strong>Systems:</strong> Metropolis-Proc, SMC-Proc, Szalinski, CarpentryCompiler</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">9. Hybrid &amp; Execution-Guided Search</span><span class="par-cost">\(O(K)\)–\(O(B^{D})\)</span></div>
-            <div class="par-desc">Couples discrete tree/genetic search, SAT stability checks, and MCTS pruning with live CAD/Blender/brick kernel verification.</div>
-            <div class="par-sys"><strong>Systems:</strong> PyTorchGeoNodes, PhyScene, CADFit, StepCAD, BrickGPT, CAD-Consensus</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="par-group">
-        <div class="par-group-head">
-          <h3>Coding Agents &amp; World Models</h3>
-          <span class="fig-badge">Closed-Loop O(T)</span>
-        </div>
-        <div class="par-list">
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">10a. Multi-Turn MCP Agents &amp; Skill Libraries</span><span class="par-cost">\(O(T)\) turns</span></div>
-            <div class="par-desc">An agent can query the host, inspect a render or measurement, and revise its program. On 3DCodeBench the tested agent harness raised execution rates to 98.6–100% across nine backbones.</div>
-            <div class="par-sys"><strong>Systems:</strong> MCP-Blender, CADCodeVerify, CADSmith, VIGA, BlenderAlchemy, SceneCraft, ShapeLib</div>
-          </div>
-          <div class="par-item">
-            <div class="par-item-top"><span class="par-name">10b. Persistent Code World Models</span><span class="par-cost">Stateful rollout</span></div>
-            <div class="par-desc">Executable transition rules track entities and update their state after an action. A structural proxy can guide the next video frame. State accuracy and visual consistency can be evaluated separately.</div>
-            <div class="par-sys"><strong>Systems:</strong> WorldCoder, CodeWM, CodeWM 2.0, Programmable World Model, Video2Game, PhysTalk</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section 5: Flagship Interactive Explorer -->
-<section class="section" id="explorer">
-  <div class="container">
+    <span class="catalog-anchor" id="datasets"></span>
+    <span class="catalog-anchor" id="literature"></span>
     <div class="sec-header">
       <h2 class="sec-title">Research catalog</h2>
-      <p class="sec-desc">Compare what each benchmark tests, trace how datasets were built, or search the literature. The catalog includes 605 works cited in the paper and 45 additional readings.</p>
+      <p class="sec-desc">Compare evaluation criteria, check dataset sources or find a paper and copy its BibTeX.</p>
     </div>
 
     <div class="explorer-shell">
-      <div class="exp-top-tabs" role="tablist">
-        <button class="exp-tab active" type="button" id="tabBtnBench" onclick="switchExpTab('benchmarks')">
+      <div class="exp-top-tabs" role="group" aria-label="Catalog view">
+        <button class="exp-tab active" type="button" id="tabBtnBench" data-mode="benchmarks" data-hash="#explorer" aria-pressed="true">
           Benchmarks <span class="exp-count" id="cntBench">71</span>
         </button>
-        <button class="exp-tab" type="button" id="tabBtnCorp" onclick="switchExpTab('corpora')">
+        <button class="exp-tab" type="button" id="tabBtnCorp" data-mode="corpora" data-hash="#datasets" aria-pressed="false">
           Datasets <span class="exp-count" id="cntCorp">50</span>
         </button>
-        <button class="exp-tab" type="button" id="tabBtnPapers" onclick="switchExpTab('papers')">
+        <button class="exp-tab" type="button" id="tabBtnPapers" data-mode="papers" data-hash="#literature" aria-pressed="false">
           Literature <span class="exp-count" id="cntPapers">650</span>
         </button>
       </div>
 
       <div class="exp-controls">
         <div class="exp-search-row">
-          <input type="search" id="expSearch" class="exp-search" placeholder="Search benchmarks by name, host (e.g. Blender, CadQuery, Three.js), task, or bottleneck..." oninput="renderExplorer(true)" />
-          <select id="expSelect1" class="exp-select" onchange="renderExplorer(true)"></select>
-          <select id="expSelect2" class="exp-select" onchange="renderExplorer(true)" style="display:none;"></select>
+          <input type="search" id="expSearch" class="exp-search" aria-label="Search the catalog" placeholder="Search benchmarks…" oninput="renderExplorer(true)" disabled />
+          <select id="expSelect1" class="exp-select" aria-label="Filter results" onchange="renderExplorer(true)" disabled></select>
           <button type="button" class="exp-reset" onclick="resetExplorerFilters()">Reset Filters</button>
         </div>
         <div class="chip-bar" id="expChipBar"></div>
         <div class="exp-status">
-          <span id="expStatusText">Loading interactive database...</span>
-          <span> Want to add a new benchmark, dataset, or paper? <a href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener" style="color:var(--brand-deep);font-weight:600;text-decoration:underline;">Open a PR on Awesome-3D-Coding &rarr;</a></span>
+          <span id="expStatusText" role="status">Loading interactive database...</span>
+          <span> <a href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener" style="color:var(--brand-deep);font-weight:600;text-decoration:underline;">Contribute on GitHub &rarr;</a></span>
         </div>
       </div>
 
-      <div class="table-scroll">
+      <div class="table-scroll" role="region" aria-label="Catalog results" tabindex="0">
         <table class="data-table">
           <thead id="expThead"></thead>
           <tbody id="expTbody"></tbody>
@@ -1812,85 +1463,14 @@
   </div>
 </section>
 
-<!-- Section 6: Empirical Audit Highlights & Counterfactual Editability Protocol -->
-<section class="section alt" id="evaluation">
-  <div class="container" id="audit">
-    <div class="sec-header">
-      <h2 class="sec-title">What do 71 benchmarks actually measure?</h2>
-      <p class="sec-desc">All 65 suites that produce executable programs check whether the output runs. Six of the 71 benchmarks check topology. Only CADEngBench tests a newly generated program across multiple parameter settings.</p>
-    </div>
-
-    <div class="audit-grid">
-      <div class="audit-card">
-        <h3>How many benchmarks test each property?</h3>
-        <div class="bar-list">
-          <div class="bar-row" title="65 of 65"><span class="bar-name">Execution (65 applicable)</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-pct">100%</span></div>
-          <div class="bar-row" title="44 of 71"><span class="bar-name">Rendered appearance</span><div class="bar-track"><div class="bar-fill" style="width:61.97%"></div></div><span class="bar-pct">62%</span></div>
-          <div class="bar-row" title="43 of 71"><span class="bar-name">Resting 3D geometry</span><div class="bar-track"><div class="bar-fill" style="width:60.56%"></div></div><span class="bar-pct">61%</span></div>
-          <div class="bar-row" title="29 of 71"><span class="bar-name">Runtime or physics state</span><div class="bar-track"><div class="bar-fill" style="width:40.85%"></div></div><span class="bar-pct">41%</span></div>
-          <div class="bar-row" title="27 of 71"><span class="bar-name">Cost or efficiency</span><div class="bar-track"><div class="bar-fill" style="width:38.03%"></div></div><span class="bar-pct">38%</span></div>
-          <div class="bar-row" title="15 of 71"><span class="bar-name">Edits to supplied code</span><div class="bar-track"><div class="bar-fill" style="width:21.13%"></div></div><span class="bar-pct">21%</span></div>
-          <div class="bar-row" title="6 of 71"><span class="bar-name">Mesh or B-rep topology</span><div class="bar-track"><div class="bar-fill warn" style="width:8.45%"></div></div><span class="bar-pct warn">8%</span></div>
-          <div class="bar-row" title="1 of 71"><span class="bar-name">Counterfactual edits*</span><div class="bar-track"><div class="bar-fill warn" style="width:1.41%"></div></div><span class="bar-pct warn">1 / 71*</span></div>
-        </div>
-        <p style="margin-top:16px;font-size:13px;color:var(--subtle);line-height:1.55;">
-          *Partial coverage: CADEngBench rebuilds each generated program at several parameter settings. Two further examples outside the set of 71 are DepthBenchCAD and PhysCodeGym, which test changes to CAD parameters and physical conditions, respectively.
-        </p>
-        <p style="margin-top:10px;font-size:13px;color:var(--muted);">
-          <strong>Four factors change how scores should be read.</strong> Averaging only successful runs changes the test population. Access to target dimensions can improve a score even with the same agent. Edits from the same template are correlated. Rescaling or rotating a part before scoring can hide errors in size or orientation.
-        </p>
-      </div>
-
-      <div class="audit-card">
-        <h3>Counterfactual Design-Intent Protocol</h3>
-        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
-          A flange can match every measurement at its original size and still break when resized. The paper proposes four stages for testing whether the inferred program preserves the intended behavior.
-        </p>
-        <div class="protocol-steps">
-          <div class="p-step">
-            <strong>1. Log budget and target access</strong>
-            <p>Report execution rate, time, tokens, cost, and which target measurements or feedback the system could query.</p>
-          </div>
-          <div class="p-step">
-            <strong>2. Score the resting output</strong>
-            <p>State the scale and alignment conventions. Score geometry, topology, and appearance over all tasks and on the subset where both systems produced valid outputs.</p>
-          </div>
-          <div class="p-step">
-            <strong>3. Declare the design intent</strong>
-            <p>Specify what should change, what must stay fixed, and the interface for the edit. Hold the test intervention out during generation.</p>
-          </div>
-          <div class="p-step">
-            <strong>4. Intervene and check</strong>
-            <p>Apply the edit to the generated program, rerun it, and compare the result with a reference or a physical specification. A missing edit interface counts as a failure.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section 7: Dual Release & Citation -->
 <section class="section" id="citation">
   <div class="container">
     <div class="sec-header">
-      <h2 class="sec-title">Citation and community</h2>
+      <h2 class="sec-title">Cite the survey</h2>
     </div>
-
-    <div class="dual-card">
-        <div>
-          <div class="sec-eyebrow">Continuously Updated GitHub Catalog</div>
-          <h3>Halley-Lab / Awesome-3D-Coding</h3>
-          <p style="margin-top:6px;">Living open-source repository tracking newly released 3D coding benchmarks, datasets, foundation models, MCP modeling harnesses, and Code World Models. Community Pull Requests are warmly welcome.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="nav-pill" style="background:#18161f;color:#fff;border-color:#18161f;" href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">Browse on GitHub &rarr;</a>
-          <a class="nav-pill" href="https://github.com/Halley-Lab/Awesome-3D-Coding/blob/main/how-to-PR.md" target="_blank" rel="noopener">Contribution guide</a>
-        </div>
-    </div>
-
     <div class="bib-box" id="paper-citation">
       <a class="bib-source" href="https://arxiv.org/bibtex/2612.17181" target="_blank" rel="noopener">arXiv BibTeX</a>
-      <button type="button" class="copy-btn" onclick="copyMainBib(this)">Copy BibTeX</button>
+      <button type="button" class="copy-btn" onclick="copyBib(this, 'mainBibtex')">Copy BibTeX</button>
 <pre id="mainBibtex">@misc{he20263dcodingfoundationsrepresentations,
       title={3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
       author={Junwei He and Hongbo Ma and Qinfeng Xiao and Jiakui Hu and Heyuan Li and Xiangchen Yin and Meng Luo and Runyi Yang and Liaoyuan Fan and Yapeng Mi and Song Wang and Yanjun Zhao and Yuanhao Su and Xiao Cui and Jie Huang and Zhe Cao and Dubing Chen and Sibo Wang and Shuangkang Fang and Guanting Dong and Guanyu Jiang and Rui Huang and Yiwu Zhong and Xiaoguang Han and Chenfanfu Jiang and Houqiang Li and Ping Luo and Marc Pollefeys and Luc Van Gool},
@@ -1904,6 +1484,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <div>
     <strong>Halley-Lab</strong> &nbsp;&middot;&nbsp; Open-Source Physical &amp; Spatial Intelligence Research
@@ -1929,7 +1510,7 @@
 <!-- Per-Paper BibTeX Modal -->
 <div class="modal-backdrop" id="bibModal" onclick="closeBibModal(event)">
   <div class="bib-modal-card" onclick="event.stopPropagation()">
-    <button type="button" class="copy-btn" id="modalCopyBtn" onclick="copyPaperBib(this)">Copy BibTeX</button>
+    <button type="button" class="copy-btn" id="modalCopyBtn" onclick="copyBib(this, 'bibModalPre')">Copy BibTeX</button>
     <h4 id="bibModalTitle">BibTeX Entry</h4>
     <pre id="bibModalPre"></pre>
     <div style="margin-top:12px;text-align:right;">
@@ -1938,283 +1519,22 @@
   </div>
 </div>
 
-<script src="assets/katex/katex.min.js"></script>
-<script src="assets/katex/contrib/auto-render.min.js"></script>
 <script>
-/* --- 0. Math Typesetting (KaTeX) --- */
-const KATEX_OPTS = {
-  delimiters: [
-    { left: "\\[", right: "\\]", display: true },
-    { left: "\\(", right: "\\)", display: false }
-  ],
-  throwOnError: false,
-  strict: false,
-  ignoredClasses: ["katex"]
-};
-function typeset(el) {
-  if (window.renderMathInElement) {
-    try { renderMathInElement(el || document.body, KATEX_OPTS); } catch (e) { /* keep text as-is */ }
-  }
+// Preserve older shared links after consolidating the long-form sections.
+const legacySections = { "#paradigms": "#roadmap", "#audit": "#explorer", "#evaluation": "#explorer" };
+function resolveSection() {
+  const target = legacySections[location.hash];
+  if (target) location.replace(target);
 }
+resolveSection();
+window.addEventListener("hashchange", resolveSection);
 
-/* --- 1. Visual Tour Figures --- */
-const FIGURES = [
-  {
-    title: "3D coding from input to verification",
-    src: "assets/figures/landscape.webp",
-    caption: "Follow a generation, reconstruction, or editing request from input to running code. Five examples pair each program with its output and runtime, from a CAD kernel cutting a bore to a simulator moving a joint."
-  },
-  {
-    title: "From symbolic CAD to agents and world models",
-    src: "assets/figures/fig2_roadmap.webp",
-    caption: "The timeline tracks symbolic modeling (1968–2016), learned domain-specific programs (2017–2022), native host code (2023–2024), and agents and world models (2025–2026). The chart tracks 601 references by publication year, including 46 works in 2023 and 260 in 2026."
-  },
-  {
-    title: "A taxonomy of 3D coding",
-    src: "assets/figures/fig3_taxonomy.webp",
-    caption: "The tree starts with a program and the host that executes it. Its six branches connect representations and tasks to learning methods, agents, evaluation, and applications. The leaves give examples such as CAD-Recode, CodeWM, and WorldBench."
-  },
-  {
-    title: "What each program can control",
-    src: "assets/figures/fig4_representations.webp",
-    caption: "Eight examples pair program operations with the structures they control. Follow a constraint in a sketch, a dependency in a material graph, or a state update in an interactive world."
-  },
-  {
-    title: "A cabinet door and camera on a shared clock",
-    src: "assets/figures/scene_animation_programs.webp",
-    caption: "A click starts a two-second animation. The door eases through a 90° hinge rotation while the camera orbits a fixed target at a constant angular speed. Views at 0, 1, and 2 seconds show how the scene hierarchy and the two motion tracks work together."
-  },
-  {
-    title: "Where execution enters learning and search",
-    src: "assets/figures/fig5_paradigms.webp",
-    caption: "The return arrows distinguish three uses of execution feedback. Training updates a policy, search refines a candidate program, and a runtime agent inspects the result before its next revision."
-  },
-  {
-    title: "Program repair and persistent world state",
-    src: "assets/figures/fig7_coding_agent.webp",
-    caption: "An agent plans a scene, runs its code, and inspects the result. The chair example shows what a Code World Model keeps between actions: moving the chair updates its stored location and the structural proxy used for the next render."
-  },
-  {
-    title: "How benchmark failures guide data collection",
-    src: "assets/figures/sec6_data_bench_flywheel.webp",
-    caption: "Across six domains, 71 benchmarks reveal problems that guide the curation of 50 datasets. For CAD, failures on unseen part families point to gaps in training data. The next evaluation holds out entire families to test whether the update helped."
-  },
-  {
-    title: "What the harness measures",
-    src: "assets/figures/fig6_empirical_audit.webp",
-    caption: "Only one of 71 benchmarks partially tests edits to newly inferred code. On 3DCodeBench, an agent raises execution rates for nine backbones, yet mean SigLIP-2 on executable outputs falls for eight. A separate 3DHarnessBench ablation shows how much access to target measurements changes the score."
-  },
-  {
-    title: "A resize reveals a hidden design error",
-    src: "assets/figures/plate.webp",
-    caption: "Two programs produce the same 40 mm flange. At 64 mm, holes tied to the flange length move with it, while holes fixed at ±10 mm cut 6 mm into the ribs. The other panels test a blocked bore, relighting, and a moving joint before setting out the four-stage evaluation protocol."
-  }
-];
+const authors = document.querySelector(".authors-stage");
+const compact = window.matchMedia("(max-width: 700px)");
+authors.open = !compact.matches;
+compact.addEventListener("change", () => { authors.open = !compact.matches; });
 
-function initFigures() {
-  const gallery = document.getElementById("figureGallery");
-  const stage = document.getElementById("figureStage");
-  const image = document.getElementById("figImage");
-  const enlarge = document.getElementById("figEnlarge");
-  const prev = document.getElementById("figurePrev");
-  const next = document.getElementById("figureNext");
-  let index = 0;
-  let direction = 0;
-
-  image.addEventListener("load", () => {
-    if (!direction || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    image.animate([
-      { opacity: .72, transform: `translateX(${direction * 8}px)` },
-      { opacity: 1, transform: "translateX(0)" }
-    ], { duration: 150, easing: "ease-out" });
-  });
-
-  function show(position) {
-    direction = Math.sign(position - index);
-    index = (position + FIGURES.length) % FIGURES.length;
-    const figure = FIGURES[index];
-    image.src = figure.src.replace("assets/figures/", "assets/figures/previews/");
-    image.alt = figure.title;
-    enlarge.href = figure.src;
-    document.getElementById("galleryCount").textContent = String(index + 1).padStart(2, "0") + " / " + FIGURES.length;
-    document.getElementById("figTitle").textContent = figure.title;
-    document.getElementById("figCaption").textContent = figure.caption;
-  }
-  prev.hidden = next.hidden = false;
-  prev.addEventListener("click", () => show(index - 1));
-  next.addEventListener("click", () => show(index + 1));
-  enlarge.addEventListener("click", event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const figure = FIGURES[index];
-    openLightbox(figure.src, `Figure ${index + 1} — ${figure.title}. ${figure.caption}`);
-  });
-  gallery.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const positions = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: FIGURES.length - 1 };
-    if (!Object.hasOwn(positions, event.key)) return;
-    event.preventDefault();
-    show(positions[event.key]);
-  });
-
-  let start = null;
-  stage.addEventListener("touchstart", event => {
-    start = event.touches.length === 1 ? event.touches[0] : null;
-  }, { passive: true });
-  stage.addEventListener("touchcancel", () => { start = null; });
-  stage.addEventListener("touchend", event => {
-    if (!start) return;
-    const dx = event.changedTouches[0].clientX - start.clientX;
-    const dy = event.changedTouches[0].clientY - start.clientY;
-    start = null;
-    if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy) * 1.5) return;
-    event.preventDefault(); // A swipe must not also activate the button beneath it.
-    show(index - Math.sign(dx));
-  }, { passive: false });
-  show(0);
-}
-
-/* --- 2. Eight Representation Ecosystems --- */
-const REPS = [
-  {
-    num: 1,
-    band: "geom",
-    color: "teal",
-    name: "2D Sketches & Vector Graphics",
-    hosts: ["constraint", "svg"],
-    apis: "Constrained CAD sketches, SVG paths, TikZ / PGF diagrams",
-    runtimes: "Onshape/SolveSpace, browser/Cairo, LaTeX",
-    transfer: "High (XML/TeX)",
-    diff: "Vector rasterization (DiffVG)",
-    handles: "Coincidence/tangent constraints, Bézier handles, diagram nodes",
-    hazard: "Over-constrained loops fail solver; ungrouped raw paths hinder edits."
-  },
-  {
-    num: 2,
-    band: "geom",
-    color: "teal",
-    name: "Parametric & Implicit CAD",
-    hosts: ["cad", "openscad"],
-    apis: "CSG, CadQuery, FeatureScript, OpenSCAD, F-Rep/SDF (Libfive, OpenVCAD)",
-    runtimes: "OpenCASCADE, Parasolid, CGAL, Libfive",
-    transfer: "High (Python/C)",
-    diff: "Interval / surrogate",
-    handles: "2D constraints, coaxial bores, implicit lattices",
-    hazard: "Reordered cuts yield identical B-rep; invalid loop or fillet crashes kernel."
-  },
-  {
-    num: 3,
-    band: "geom",
-    color: "teal",
-    name: "Procedural Geometry & Assembly Programs",
-    hosts: ["blender", "code"],
-    apis: "L-systems, CGA rules, assembly DSLs, Geometry Nodes, host scripts",
-    runtimes: "Grammar/DSL interpreters, Blender, Houdini",
-    transfer: "Depends on model",
-    diff: "Node subset (PyTorchGeoNodes)",
-    handles: "Repetition counts, attachment coordinates, shared dimensions",
-    hazard: "Missing dependencies limit edits; disconnected parts."
-  },
-  {
-    num: 4,
-    band: "phys",
-    color: "ochre",
-    name: "Appearance & Material Programs",
-    hosts: ["material", "glsl"],
-    apis: "Material graphs, MaterialX, GLSL/OSL, graph-construction scripts",
-    runtimes: "Cycles, Substance, OpenGL, Mitsuba",
-    transfer: "Depends on model",
-    diff: "Backend-specific (Mitsuba)",
-    handles: "Pattern scales, coordinate mappings, shared material signals",
-    hazard: "Incorrect coordinate binding; albedo–lighting ambiguity."
-  },
-  {
-    num: 5,
-    band: "phys",
-    color: "ochre",
-    name: "Articulation & Physics Programs",
-    hosts: ["urdf", "mujoco"],
-    apis: "URDF, MJCF, host API models, numerical simulation kernels",
-    runtimes: "MuJoCo, SAPIEN, DiffTaichi, Warp, MPM solvers",
-    transfer: "High (XML/Py)",
-    diff: "Per kernel (DiffTaichi, Warp)",
-    handles: "Joint frames and limits, inertial/contact parameters, update rules",
-    hazard: "An initial pose does not determine motion constraints or physical response."
-  },
-  {
-    num: 6,
-    band: "world",
-    color: "indigo",
-    name: "Scene Composition & Interaction Programs",
-    hosts: ["scenegraph", "threejs"],
-    apis: "Layout DSLs, scene hierarchies, host scripts, event handlers",
-    runtimes: "DSL interpreters, Blender, browser runtimes, Unity/Godot",
-    transfer: "Model / language dependent",
-    diff: "Runtime / operator dependent",
-    handles: "Entity references, parent-local transforms, placement rules, behavior bindings",
-    hazard: "Relative placements can drift after edits, or events can address stale entities."
-  },
-  {
-    num: 7,
-    band: "world",
-    color: "indigo",
-    name: "Animation & Camera Programs",
-    hosts: ["spline", "python"],
-    apis: "Property tracks, Manim scripts, camera DSLs, keyframes/rigs",
-    runtimes: "Animation engines, Blender, Manim, control-video renderers",
-    transfer: "Model / language dependent",
-    diff: "Runtime / operator dependent",
-    handles: "Target properties, time origins and durations, camera paths and scene references",
-    hazard: "Misaligned clocks, stale camera targets, or invalid intermediate configurations."
-  },
-  {
-    num: 8,
-    band: "world",
-    color: "indigo",
-    name: "World State & Transition Programs",
-    hosts: ["trace", "video"],
-    apis: "Entity-state schemas, transition functions, renderer-control programs (Programmable World Model, Code World Model)",
-    runtimes: "Code runtimes, physics engines, video generators",
-    transfer: "Varies with language",
-    diff: "Varies with runtime",
-    handles: "Entity identities, relations, transition rules, rendering bindings",
-    hazard: "Persistent state and generated observations may disagree."
-  }
-];
-
-function filterReps(band, btn) {
-  if (btn) {
-    document.querySelectorAll("#repFilters .filter-chip").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-  const items = band === "all" ? REPS : REPS.filter(r => r.band === band);
-  document.getElementById("repGrid").innerHTML = items.map(r => `
-    <article class="rep-card">
-      <div class="rep-top">
-        <div class="rep-title-wrap">
-          <span class="rep-num ${r.color}">${r.num}</span>
-          <div>
-            <h3>${r.name}</h3>
-          </div>
-        </div>
-        <div class="host-icons">
-          ${r.hosts.map(h => `<img src="assets/hosts/${h}.png" alt="${h}" title="${h}" />`).join("")}
-        </div>
-      </div>
-      <div class="rep-kv">
-        <span class="rep-k">Program forms</span><span class="rep-v">${r.apis}</span>
-        <span class="rep-k">Runtimes</span><span class="rep-v">${r.runtimes}</span>
-        <span class="rep-k">Pretraining transfer</span><span class="rep-v">${r.transfer}</span>
-        <span class="rep-k">Differentiability</span><span class="rep-v">${r.diff}</span>
-        <span class="rep-k">Edit handles</span><span class="rep-v">${r.handles}</span>
-        <span class="rep-k">Failure mode</span><span class="rep-v hazard">${r.hazard}</span>
-      </div>
-    </article>
-  `).join("");
-  typeset(document.getElementById("repGrid"));
-}
-
-/* --- 3. Interactive Explorer --- */
+/* Research catalog */
 let DB = { benchmarks: [], corpora: [], papers: [] };
 let expMode = "benchmarks";
 let activeChannels = new Set();
@@ -2238,28 +1558,48 @@ function esc(s) {
   return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+const catalogTabs = [...document.querySelectorAll(".exp-tab")];
+function syncCatalog() {
+  const tab = catalogTabs.find(btn => btn.dataset.hash === location.hash);
+  if (tab) switchExpTab(tab.dataset.mode);
+}
+catalogTabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    history.replaceState(null, "", tab.dataset.hash);
+    switchExpTab(tab.dataset.mode);
+  });
+});
+window.addEventListener("hashchange", syncCatalog);
+
 async function loadDatabase() {
   try {
-    const res = await fetch("data.json");
+    const res = await fetch("data.json?v=2");
+    if (!res.ok) throw new Error("HTTP " + res.status);
     DB = await res.json();
     document.getElementById("cntBench").textContent = DB.benchmarks.length;
     document.getElementById("cntCorp").textContent = DB.corpora.length;
     document.getElementById("cntPapers").textContent = DB.papers.length;
-    switchExpTab("benchmarks");
+    document.getElementById("expSearch").disabled = false;
+    document.getElementById("expSelect1").disabled = false;
+    switchExpTab(expMode);
   } catch (e) {
-    document.getElementById("expStatusText").textContent = "Failed to load data.json: " + e.message;
+    console.error(e);
+    document.getElementById("expStatusText").innerHTML =
+      'Catalog unavailable. <a href="https://github.com/Halley-Lab/Awesome-3D-Coding">Browse on GitHub</a>.';
   }
 }
 
 function switchExpTab(mode) {
   expMode = mode;
-  document.getElementById("tabBtnBench").classList.toggle("active", mode === "benchmarks");
-  document.getElementById("tabBtnCorp").classList.toggle("active", mode === "corpora");
-  document.getElementById("tabBtnPapers").classList.toggle("active", mode === "papers");
+  catalogTabs.forEach(tab => {
+    const active = tab.dataset.mode === mode;
+    tab.classList.toggle("active", active);
+    tab.setAttribute("aria-pressed", active);
+  });
+  if (!DB.benchmarks.length) return;
 
   const search = document.getElementById("expSearch");
   const sel1 = document.getElementById("expSelect1");
-  const sel2 = document.getElementById("expSelect2");
   const chipBar = document.getElementById("expChipBar");
   search.value = "";
   activeChannels.clear();
@@ -2267,36 +1607,33 @@ function switchExpTab(mode) {
   activeTopic = "all";
 
   if (mode === "benchmarks") {
-    search.placeholder = "Search benchmarks by name, host, task, or bottleneck…";
+    search.placeholder = "Search benchmarks, tools or tasks…";
+    sel1.setAttribute("aria-label", "Benchmark tier");
     const tiers = [...new Set(DB.benchmarks.map(b => b.tier))];
-    sel1.innerHTML = `<option value="all">All 6 Benchmark Tiers (${DB.benchmarks.length})</option>` +
+    sel1.innerHTML = `<option value="all">All benchmark tiers (${DB.benchmarks.length})</option>` +
       tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-    sel1.style.display = "";
-    sel2.style.display = "none";
-    chipBar.innerHTML = `<span class="chip-label">Require Channel:</span>` +
+    chipBar.innerHTML = `<span class="chip-label">Tested properties</span>` +
       CH_KEYS.map(c => `<button type="button" class="filter-chip" title="${esc(c.tip)}" onclick="toggleChannel('${c.k}', this)">${c.label}</button>`).join("");
   } else if (mode === "corpora") {
-    search.placeholder = "Search datasets by name, format, benchmark, or lineage…";
+    search.placeholder = "Search datasets, formats or sources…";
+    sel1.setAttribute("aria-label", "Dataset domain");
     const tiers = [...new Set(DB.corpora.map(c => c.tier))];
-    sel1.innerHTML = `<option value="all">All Dataset Domains (${DB.corpora.length})</option>` +
+    sel1.innerHTML = `<option value="all">All dataset domains (${DB.corpora.length})</option>` +
       tiers.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
-    sel1.style.display = "";
-    sel2.style.display = "none";
     const stages = ["all", "1 · Human / 3D Seed", "2 · Multimodal Relabel", "3 · Procedural Factory", "4 · Agent / Trace Rollout"];
-    chipBar.innerHTML = `<span class="chip-label">Curation Stage:</span>` +
+    chipBar.innerHTML = `<span class="chip-label">Curation stage</span>` +
       stages.map(st => `<button type="button" class="filter-chip${st === "all" ? " active" : ""}" onclick="setCuration('${st}', this)">${st === "all" ? "All 4 Stages" : st}</button>`).join("");
   } else {
-    search.placeholder = "Search by title, author, venue, or BibTeX key...";
+    search.placeholder = "Search by title, author, venue or BibTeX key…";
+    sel1.setAttribute("aria-label", "Publication year");
     sel1.innerHTML = `
-      <option value="all">All Years (1968–2026)</option>
+      <option value="all">All years</option>
       <option value="2026">2026</option>
       <option value="2025">2025</option>
       <option value="2023-2024">2023 – 2024</option>
       <option value="2019-2022">2019 – 2022</option>
       <option value="classic">Classic (&le; 2018)</option>
     `;
-    sel1.style.display = "";
-    sel2.style.display = "none";
     const topics = [...new Set(DB.papers.flatMap(paperTopics))].sort();
     chipBar.innerHTML = '<span class="chip-label">Topic</span>' +
       ["all", ...topics].map(topic => `<button type="button" class="filter-chip${topic === "all" ? " active" : ""}" data-topic="${esc(topic)}">${topic === "all" ? "All topics" : esc(topic)}</button>`).join("");
@@ -2304,7 +1641,6 @@ function switchExpTab(mode) {
       btn.onclick = () => setTopic(btn.dataset.topic, btn);
     });
   }
-  typeset(chipBar);
   renderExplorer(true);
 }
 
@@ -2335,6 +1671,12 @@ function loadMoreRows() {
   renderExplorer(false);
 }
 
+function resultTitle(entry) {
+  const title = esc(entry.name || entry.title);
+  const url = entry.links?.[0]?.url;
+  return url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${title}</a>` : title;
+}
+
 function renderLinks(links, bibIdx) {
   const pills = (links || []).map(l =>
     `<a class="l-pill" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`
@@ -2353,22 +1695,26 @@ function renderChBadge(v) {
 }
 
 function renderExplorer(resetLimit) {
-  if (resetLimit) visibleLimit = 80;
+  if (resetLimit) {
+    visibleLimit = 80;
+    document.querySelector(".table-scroll").scrollTo(0, 0);
+  }
   const q = document.getElementById("expSearch").value.trim().toLowerCase();
   const sel1 = document.getElementById("expSelect1").value;
   const thead = document.getElementById("expThead");
   const tbody = document.getElementById("expTbody");
   const moreBar = document.getElementById("showMoreBar");
+  tbody.closest("table").dataset.view = expMode;
 
   if (expMode === "benchmarks") {
     thead.innerHTML = `<tr>
       <th>Benchmark</th>
       <th>Year</th>
       <th>Host</th>
-      <th>Input &rarr; Task</th>
-      <th>Scale (GT)</th>
+      <th>Task</th>
+      <th>Scale</th>
       ${CH_KEYS.map(c => `<th class="ch-col" title="${esc(c.tip)}">${c.label}</th>`).join("")}
-      <th>Primary Bottleneck Diagnosed</th>
+      <th>Key finding</th>
       <th>Links</th>
     </tr>`;
 
@@ -2388,14 +1734,14 @@ function renderExplorer(resetLimit) {
 
     tbody.innerHTML = lastFiltered.map(b => `<tr>
       <td>
-        <div class="row-title">${esc(b.name)}</div>
+        <div class="row-title">${resultTitle(b)}</div>
         <div class="row-sub"><span class="tier-tag">${esc(b.tier)}</span></div>
       </td>
       <td class="mono">${esc(b.year)}</td>
       <td><div class="host-mini">${b.hosts.map(h => `<img src="assets/hosts/${esc(h)}.png" alt="${esc(h)}" title="${esc(h)}" />`).join("")}</div></td>
       <td>${esc(b.task)}</td>
-      <td style="white-space:nowrap;">${esc(b.scale)}</td>
-      ${CH_KEYS.map(c => `<td class="ch-cell">${renderChBadge(b.channels[c.k])}</td>`).join("")}
+      <td>${esc(b.scale)}</td>
+      ${CH_KEYS.map(c => `<td class="ch-cell" data-label="${c.label}">${renderChBadge(b.channels[c.k])}</td>`).join("")}
       <td>${esc(b.note)}</td>
       <td>${renderLinks(b.links)}</td>
     </tr>`).join("");
@@ -2404,11 +1750,11 @@ function renderExplorer(resetLimit) {
     thead.innerHTML = `<tr>
       <th>Dataset / Corpus</th>
       <th>Year</th>
-      <th>Scale &amp; Unit</th>
+      <th>Scale</th>
       <th>Format</th>
-      <th>Curation Stage</th>
-      <th>Bottleneck Addressed &amp; Target Benchmark</th>
-      <th>Natural Lineage Unit</th>
+      <th>Curation</th>
+      <th>Coverage</th>
+      <th>Lineage</th>
       <th>Links</th>
     </tr>`;
 
@@ -2421,12 +1767,12 @@ function renderExplorer(resetLimit) {
     });
 
     document.getElementById("expStatusText").textContent =
-      `Showing ${lastFiltered.length} of ${DB.corpora.length} training corpora & structural reference datasets`;
+      `Showing ${lastFiltered.length} of ${DB.corpora.length} datasets`;
     moreBar.style.display = "none";
 
     tbody.innerHTML = lastFiltered.map(c => `<tr>
       <td>
-        <div class="row-title">${esc(c.name)}</div>
+        <div class="row-title">${resultTitle(c)}</div>
         <div class="row-sub"><span class="tier-tag">${esc(c.tier)}</span></div>
       </td>
       <td class="mono">${esc(c.year)}</td>
@@ -2434,7 +1780,7 @@ function renderExplorer(resetLimit) {
       <td><div class="host-mini">${c.hosts.map(h => `<img src="assets/hosts/${esc(h)}.png" alt="${esc(h)}" title="${esc(h)}" />`).join("")}</div></td>
       <td><span class="cur-tag">${esc(c.curation)}</span></td>
       <td>${esc(c.scope)}</td>
-      <td style="font-weight:600;color:var(--brand-deep);">${esc(c.lineage)}</td>
+      <td class="lineage">${esc(c.lineage)}</td>
       <td>${renderLinks(c.links)}</td>
     </tr>`).join("");
 
@@ -2476,7 +1822,7 @@ function renderExplorer(resetLimit) {
 
     tbody.innerHTML = slice.map(({ p, idx }) => `<tr>
       <td>
-        <div class="row-title">${p.links && p.links[0] ? `<a href="${esc(p.links[0].url)}" target="_blank" rel="noopener" style="text-decoration:none;">${esc(p.title)}</a>` : esc(p.title)}</div>
+        <div class="row-title">${resultTitle(p)}</div>
         <div class="row-sub">${esc(p.authors)}</div>
       </td>
       <td class="mono">${p.year || "—"}</td>
@@ -2485,10 +1831,9 @@ function renderExplorer(resetLimit) {
       <td>${renderLinks(p.links, idx)}</td>
     </tr>`).join("");
   }
-  typeset(tbody);
 }
 
-/* --- 4. Modals & Clipboard --- */
+/* Modals and clipboard */
 function openLightbox(src, cap) {
   document.getElementById("lightboxFull").href = src;
   document.getElementById("lightboxImg").src = src;
@@ -2513,8 +1858,8 @@ function closeBibModal(e) {
     document.getElementById("bibModal").classList.remove("open");
   }
 }
-async function copyMainBib(btn) {
-  const entry = document.getElementById("mainBibtex");
+async function copyBib(btn, id) {
+  const entry = document.getElementById(id);
   try {
     await navigator.clipboard.writeText(entry.textContent.trim());
     btn.textContent = "Copied!";
@@ -2526,11 +1871,6 @@ async function copyMainBib(btn) {
     selection.addRange(range);
     btn.textContent = "Text selected";
   }
-  setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
-}
-function copyPaperBib(btn) {
-  navigator.clipboard.writeText(document.getElementById("bibModalPre").textContent.trim());
-  btn.textContent = "Copied!";
   setTimeout(() => { btn.textContent = "Copy BibTeX"; }, 1800);
 }
 const contentsMenu = document.getElementById("contentsMenu");
@@ -2655,10 +1995,8 @@ document.addEventListener("keydown", e => {
   }
 });
 
-initFigures();
-filterReps("all");
+syncCatalog();
 loadDatabase();
-typeset(document.body);
 </script>
 </body>
 </html>
