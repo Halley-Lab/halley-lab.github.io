@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</title>
 <link rel="canonical" href="https://halley-lab.github.io/3d-coding/" />
-<meta name="description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
+<meta name="description" content="The first dedicated survey of 3D coding. A unified perspective on executable 3D representations, program synthesis, coding agents, and Code World Models." />
 <meta property="og:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta property="og:description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
+<meta property="og:description" content="The first dedicated survey of 3D coding. A unified perspective on executable 3D representations, program synthesis, coding agents, and Code World Models." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://halley-lab.github.io/3d-coding/" />
 <meta property="og:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications" />
-<meta name="twitter:description" content="The first dedicated survey of 3D coding, from parametric CAD to interactive worlds. Compare 71 benchmarks and explore 50 datasets and 650 works." />
+<meta name="twitter:description" content="The first dedicated survey of 3D coding. A unified perspective on executable 3D representations, program synthesis, coding agents, and Code World Models." />
 <meta name="twitter:image" content="https://halley-lab.github.io/3d-coding/assets/og.png?v=factory" />
 <meta name="twitter:image:alt" content="3D Coding survey cover showing robots building and testing 3D models in a digital factory." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235D2173'/%3E%3Cpath d='M7.35 16c0-2.7 2-4.7 4.4-4.7 3.5 0 5 9.4 8.5 9.4 2.4 0 4.4-2 4.4-4.7s-2-4.7-4.4-4.7c-3.5 0-5 9.4-8.5 9.4-2.4 0-4.4-2-4.4-4.7z' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E" />
@@ -327,6 +327,13 @@
     font-size: clamp(15px, 1.4vw, 18px);
     text-wrap: balance;
   }
+  .hero-summary {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: clamp(14px, 1.3vw, 16px);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
   .catalog-links {
     display: flex;
     flex-wrap: wrap;
@@ -552,14 +559,6 @@
   }
 
   /* Web adaptation of Figure 2 */
-  .roadmap-heading {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .figure-source { font-size: 14px; font-weight: 600; color: var(--brand); white-space: nowrap; }
-  .figure-source:hover { text-decoration: underline; }
   .eras {
     list-style: none;
     display: grid;
@@ -645,8 +644,6 @@
   .bars span { position: absolute; top: calc(100% + 7px); color: var(--muted); font-size: 0.95em; }
   .trend { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke-linecap: round; }
   @media (max-width: 840px) {
-    .roadmap-heading { display: block; }
-    .figure-source { display: inline-block; margin-top: 8px; }
     .eras { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; margin: 18px 0 26px; }
     .eras li:nth-child(even) span::after { display: none; }
     .eras img { width: 68px; }
@@ -1222,7 +1219,8 @@
         <span class="title-line"><span class="grad-prefix">3D Coding:</span> <span class="title-rest">Foundations, Representations,</span></span>
         <span class="title-line"><span class="title-rest">Methods, Benchmarks, and Applications</span></span>
       </h1>
-      <p class="hero-positioning"><strong>The first dedicated survey of 3D coding</strong>, from parametric CAD to interactive worlds.</p>
+      <p class="hero-positioning"><strong>The first dedicated survey of 3D coding</strong></p>
+      <p class="hero-summary">A unified perspective on executable 3D representations, program synthesis, coding agents, and Code World Models.</p>
       <nav class="catalog-links" aria-label="Explore the research catalog">
         <a href="#explorer"><strong>71</strong> benchmarks</a>
         <a href="#datasets"><strong>50</strong> datasets</a>
@@ -1335,12 +1333,9 @@
 
 <section class="section" id="roadmap">
   <div class="container" id="figures">
-    <div class="roadmap-heading" id="abstract">
-      <div>
-        <h2 class="sec-title">From symbolic models to coding agents</h2>
-        <p class="sec-desc">Our taxonomy unifies eight ways to represent 3D content and ten approaches to generating code.</p>
-      </div>
-      <a class="figure-source" href="assets/figures/fig2_roadmap.svg" target="_blank" rel="noopener">Full roadmap (SVG) ↗</a>
+    <div id="abstract">
+      <h2 class="sec-title">From symbolic models to coding agents</h2>
+      <p class="sec-desc">Our taxonomy unifies eight ways to represent 3D content and ten approaches to generating code.</p>
     </div>
 
     <ol class="eras" id="representations">
