@@ -424,17 +424,6 @@
   }
   .contrib-notes sup { margin-right: 2px; }
 
-  .authors-stage summary {
-    cursor: pointer;
-    color: var(--brand-deep);
-    font-size: 14px;
-    font-weight: 600;
-    padding: 8px 0;
-  }
-  @media (min-width: 701px) {
-    .authors-stage summary { display: none; }
-  }
-
   /* Resource links beneath the author list */
   .resource-links {
     display: grid;
@@ -1079,7 +1068,7 @@
     .hero-positioning { line-height: 1.45; }
     .title-stage { padding-bottom: 10px; }
     .catalog-links { gap: 0 10px; font-size: clamp(11.5px, 3.45vw, 14px); }
-    .authors-stage { padding: 6px 0; }
+    .authors-stage { padding: 12px 0; }
     .resource-links { margin: 4px auto 18px; }
     .teaser-card { padding: 8px 8px 12px; }
     .zoom-hint { display: none; }
@@ -1230,8 +1219,7 @@
 
     <div class="grad-rule"></div>
 
-    <details class="authors-stage" open>
-      <summary>29 authors · 21 affiliations</summary>
+    <section class="authors-stage" aria-label="Authors and affiliations">
       <div class="authors-block">
         <div>
           <span class="author">Junwei He<sup>1,*,&dagger;</sup></span>
@@ -1296,7 +1284,7 @@
         <span><sup>&dagger;</sup>Project lead &amp; corresponding author</span>
         <span><sup>&ddagger;</sup>Senior advisors</span>
       </div>
-    </details>
+    </section>
 
     <nav class="resource-links" aria-label="Project resources">
       <a href="https://github.com/Halley-Lab/Awesome-3D-Coding" target="_blank" rel="noopener">
@@ -1523,11 +1511,6 @@ function resolveSection() {
 }
 resolveSection();
 window.addEventListener("hashchange", resolveSection);
-
-const authors = document.querySelector(".authors-stage");
-const compact = window.matchMedia("(max-width: 700px)");
-authors.open = !compact.matches;
-compact.addEventListener("change", () => { authors.open = !compact.matches; });
 
 /* Research catalog */
 let DB = { benchmarks: [], corpora: [], papers: [] };
