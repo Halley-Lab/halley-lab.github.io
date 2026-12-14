@@ -574,7 +574,7 @@
   .trajectory {
     --foundation: #d6c5f1;
     --native-code: #7043ab;
-    --trend: #9b5721;
+    --trend: #ce4732;
     padding: 26px 32px 50px;
     border: 1px solid var(--border);
     border-radius: 16px;
@@ -589,7 +589,7 @@
   .legend li::before { content: ""; width: 14px; height: 10px; border-radius: 2px; background: var(--foundation); }
   .legend li:nth-child(2)::before { background: var(--native-code); }
   .legend li:last-child::before { height: 3px; background: var(--trend); }
-  .plot { position: relative; margin-left: 32px; height: clamp(170px, 20vw, 236px); font-size: 14px; }
+  .plot { --plot-h: clamp(170px, 20vw, 236px); position: relative; margin-left: 32px; height: var(--plot-h); font-size: 14px; }
   .grid-line {
     position: absolute;
     left: -32px;
@@ -628,8 +628,10 @@
     border-radius: 5px 5px 0 0;
     flex: none;
   }
-  .bars strong { z-index: 1; padding-bottom: 2px; text-shadow: 0 0 3px white; }
-  .bars li:last-child strong { color: var(--trend); font-weight: 800; }
+  .bars strong { z-index: 1; line-height: 1.2; padding-bottom: 3px; text-shadow: 0 0 3px white; }
+  .bars li:nth-child(5) strong { margin-bottom: calc(var(--plot-h) * 0.015 + 3px); }
+  .bars li:nth-child(8) strong { margin-bottom: calc(var(--plot-h) * 0.118 + 4px); transform: translateX(-3px); }
+  .bars li:last-child strong { color: #b83b2a; font-weight: 800; margin-bottom: calc(var(--plot-h) * 0.028 + 4px); transform: translateX(-6px); }
   .bars span { position: absolute; top: calc(100% + 7px); color: var(--muted); font-size: 0.95em; }
   .trend { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: none; stroke-linecap: round; }
   @media (max-width: 840px) {
@@ -1213,7 +1215,7 @@
       <nav class="catalog-links" aria-label="Explore the research catalog">
         <a href="#explorer"><strong>71</strong> benchmarks</a>
         <a href="#datasets"><strong>50</strong> datasets</a>
-        <a href="#literature"><strong>650</strong> works</a>
+        <a href="#literature"><strong>665</strong> works</a>
       </nav>
     </div>
 
@@ -1243,15 +1245,19 @@
           <span class="author">Shuangkang Fang<sup>17</sup></span>
           <span class="author">Guanting Dong<sup>18</sup></span>
           <span class="author">Guanyu Jiang<sup>10</sup></span>
-          <span class="author">Rui Huang<sup>19</sup></span>
+          <span class="author">Rui Huang<sup>12</sup></span>
         </div>
         <div class="senior-row">
           <span class="author">Yiwu Zhong<sup>5,&ddagger;</sup></span>
+          <span class="author">Yanye Lu<sup>5,&ddagger;</sup></span>
           <span class="author">Xiaoguang Han<sup>6,&ddagger;</sup></span>
-          <span class="author">Chenfanfu Jiang<sup>20,&ddagger;</sup></span>
+          <span class="author">Chenfanfu Jiang<sup>19,&ddagger;</sup></span>
+          <span class="author">Hao Zhang<sup>20,&ddagger;</sup></span>
+          <span class="author">Peter Wonka<sup>21,&ddagger;</sup></span>
+          <span class="author">Yizhou Yu<sup>12,&ddagger;</sup></span>
           <span class="author">Houqiang Li<sup>7,&ddagger;</sup></span>
-          <span class="author">Ping Luo<sup>19,&ddagger;</sup></span>
-          <span class="author">Marc Pollefeys<sup>21,&ddagger;</sup></span>
+          <span class="author">Ping Luo<sup>12,&ddagger;</sup></span>
+          <span class="author">Marc Pollefeys<sup>22,&ddagger;</sup></span>
           <span class="author">Luc Van Gool<sup>9,&ddagger;</sup></span>
         </div>
       </div>
@@ -1268,16 +1274,17 @@
         <span class="affil-item"><sup>9</sup>INSAIT</span>
         <span class="affil-item"><sup>10</sup>HKUST</span>
         <span class="affil-item"><sup>11</sup>ZJU</span>
-        <span class="affil-item"><sup>12</sup>FZU</span>
+        <span class="affil-item"><sup>12</sup>HKU</span>
         <span class="affil-item"><sup>13</sup>OpenEnvision</span>
         <span class="affil-item"><sup>14</sup>NJU</span>
         <span class="affil-item"><sup>15</sup>UM</span>
         <span class="affil-item"><sup>16</sup>ICT, CAS</span>
         <span class="affil-item"><sup>17</sup>EITECH</span>
         <span class="affil-item"><sup>18</sup>RUC</span>
-        <span class="affil-item"><sup>19</sup>HKU</span>
-        <span class="affil-item"><sup>20</sup>UCLA</span>
-        <span class="affil-item"><sup>21</sup>ETH Zurich</span>
+        <span class="affil-item"><sup>19</sup>UCLA</span>
+        <span class="affil-item"><sup>20</sup>SFU</span>
+        <span class="affil-item"><sup>21</sup>KAUST</span>
+        <span class="affil-item"><sup>22</sup>ETH Zurich</span>
       </div>
       <div class="contrib-notes">
         <span><sup>*</sup>Core contributors</span>
@@ -1356,12 +1363,12 @@
     <figure class="trajectory" id="publications">
       <figcaption>
         <h3>The 2023–2026 surge</h3>
-        <p>These four years account for <strong>507 of the 601 works (84%)</strong> in the survey’s timeline.</p>
+        <p>These four years account for <strong>516 of the 612 dated works (84%)</strong> in the survey’s timeline.</p>
       </figcaption>
       <ul class="legend">
         <li>Foundations, surveys and custom languages</li>
         <li>Native code, reinforcement learning and agents</li>
-        <li>Illustrative trend</li>
+        <li>Exponential fit (R&sup2; = 0.96)</li>
       </ul>
       <div class="plot">
         <span class="grid-line" style="bottom: 66.667%" aria-hidden="true">200</span>
@@ -1370,25 +1377,26 @@
         <ol class="bars" aria-label="Number of works by publication year">
           <li style="--base: 25; --native: 0"><span>≤2016</span><strong>25</strong></li>
           <li style="--base: 18; --native: 0"><span>2017–19</span><strong>18</strong></li>
-          <li style="--base: 18; --native: 0"><span>2020</span><strong>18</strong></li>
-          <li style="--base: 13; --native: 0"><span>2021</span><strong>13</strong></li>
+          <li style="--base: 17; --native: 0"><span>2020</span><strong>17</strong></li>
+          <li style="--base: 16; --native: 0"><span>2021</span><strong>16</strong></li>
           <li style="--base: 20; --native: 0"><span>2022</span><strong>20</strong></li>
-          <li style="--base: 22; --native: 24"><span>2023</span><strong>46</strong></li>
-          <li style="--base: 30; --native: 66"><span>2024</span><strong>96</strong></li>
-          <li style="--base: 22; --native: 83"><span>2025</span><strong>105</strong></li>
-          <li style="--base: 22; --native: 238"><span>2026</span><strong>260</strong></li>
+          <li style="--base: 15; --native: 31"><span>2023</span><strong>46</strong></li>
+          <li style="--base: 24; --native: 75"><span>2024</span><strong>99</strong></li>
+          <li style="--base: 18; --native: 87"><span>2025</span><strong>105</strong></li>
+          <li style="--base: 28; --native: 238"><span>2026</span><strong>266</strong></li>
         </ol>
-        <!-- Figure 2b uses an illustrative exponential curve, not a fitted model. -->
+        <!-- Figure 2b NLS exponential fit over 2021–2026: y_hat(t) = 16.0 + 7.730316 * (exp(0.696 * t) - 1), R^2 = 0.9607. -->
         <svg class="trend" viewBox="0 0 900 300" preserveAspectRatio="none" aria-hidden="true">
           <defs>
-            <linearGradient id="trendInk">
-              <stop stop-color="#9269cc" />
-              <stop offset="1" stop-color="#ad601e" />
+            <linearGradient id="trendInk" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#8b62d0" stop-opacity="0.78" />
+              <stop offset="52%" stop-color="#b0467a" stop-opacity="0.94" />
+              <stop offset="100%" stop-color="#ce4732" />
             </linearGradient>
             <marker id="growthArrow" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto">
-              <path d="M0 0L5 2.5L0 5L1 2.5Z" fill="#ad601e" />
+              <path d="M0 0L5 2.5L0 5L1 2.5Z" fill="#ce4732" />
             </marker>
-            <path id="growthLine" vector-effect="non-scaling-stroke" d="M350 287 C385.4 286.1 420.8 284.8 456.2 282.5 C491.6 280.3 527 277.2 562.4 271.8 C597.8 266.5 633.2 259 668.6 246.3 C704 233.6 739.4 215.8 774.8 185.4 C810.2 155 845.6 112.6 881 40" />
+            <path id="growthLine" vector-effect="non-scaling-stroke" d="M350.0 284.0 C366.9 283.1 383.9 282.0 400.8 280.7 C417.7 279.4 434.7 277.9 451.6 276.1 C468.5 274.2 485.5 272.0 502.4 269.4 C519.3 266.8 536.3 263.7 553.2 259.9 C570.1 256.2 587.1 251.8 604.0 246.4 C620.9 241.1 637.9 234.8 654.8 227.2 C671.7 219.6 688.7 210.7 705.6 199.9 C722.5 189.1 739.5 176.3 756.4 160.9 C773.3 145.5 790.3 127.4 807.2 105.4 C824.1 83.5 841.1 57.7 858.0 26.4" />
           </defs>
           <use href="#growthLine" stroke="white" stroke-width="6" />
           <use href="#growthLine" stroke="url(#trendInk)" stroke-width="3" marker-end="url(#growthArrow)" />
@@ -1416,7 +1424,7 @@
           Datasets <span class="exp-count" id="cntCorp">50</span>
         </button>
         <button class="exp-tab" type="button" id="tabBtnPapers" data-mode="papers" data-hash="#literature" aria-pressed="false">
-          Literature <span class="exp-count" id="cntPapers">650</span>
+          Literature <span class="exp-count" id="cntPapers">665</span>
         </button>
       </div>
 
@@ -1456,7 +1464,7 @@
       <button type="button" class="copy-btn" onclick="copyBib(this, 'mainBibtex')">Copy BibTeX</button>
 <pre id="mainBibtex">@misc{he20263dcodingfoundationsrepresentations,
       title={3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications},
-      author={Junwei He and Hongbo Ma and Qinfeng Xiao and Jiakui Hu and Heyuan Li and Xiangchen Yin and Meng Luo and Runyi Yang and Liaoyuan Fan and Yapeng Mi and Song Wang and Yanjun Zhao and Yuanhao Su and Xiao Cui and Jie Huang and Zhe Cao and Dubing Chen and Sibo Wang and Shuangkang Fang and Guanting Dong and Guanyu Jiang and Rui Huang and Yiwu Zhong and Xiaoguang Han and Chenfanfu Jiang and Houqiang Li and Ping Luo and Marc Pollefeys and Luc Van Gool},
+      author={Junwei He and Hongbo Ma and Qinfeng Xiao and Jiakui Hu and Heyuan Li and Xiangchen Yin and Meng Luo and Runyi Yang and Liaoyuan Fan and Yapeng Mi and Song Wang and Yanjun Zhao and Yuanhao Su and Xiao Cui and Jie Huang and Zhe Cao and Dubing Chen and Sibo Wang and Shuangkang Fang and Guanting Dong and Guanyu Jiang and Rui Huang and Yiwu Zhong and Yanye Lu and Xiaoguang Han and Chenfanfu Jiang and Hao Zhang and Peter Wonka and Yizhou Yu and Houqiang Li and Ping Luo and Marc Pollefeys and Luc Van Gool},
       year={2026},
       eprint={2612.17181},
       archivePrefix={arXiv},
@@ -1529,7 +1537,7 @@ const CH_KEYS = [
   { k: "edit", label: "Edit", tip: "Editing supplied code with invariant retention" },
   { k: "state",label: "State",tip: "Runtime interaction or physics state" },
   { k: "eff",  label: "Eff",  tip: "Token, latency, or compute cost reported" },
-  { k: "cf",   label: "CF*",  tip: "Counterfactual interventions on newly inferred code" }
+  { k: "cf",   label: "CF*",  tip: "Parameter or interface interventions on newly generated code without source rewriting" }
 ];
 
 function esc(s) {
@@ -1551,7 +1559,7 @@ window.addEventListener("hashchange", syncCatalog);
 
 async function loadDatabase() {
   try {
-    const res = await fetch("data.json?v=2");
+    const res = await fetch("data.json?v=3");
     if (!res.ok) throw new Error("HTTP " + res.status);
     DB = await res.json();
     document.getElementById("cntBench").textContent = DB.benchmarks.length;
